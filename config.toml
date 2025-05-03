@@ -146,21 +146,3 @@ disableInlineCSS = true
     disable = true
   [privacy.youtube]
     disable = true
-
-[languages]
-  [languages.en]
-  title = "Open Source Sweden"
-  weight = 1
-  contentDir = "content/en"
-
-    [[languages.en.menu.main]]
-      name = "About us"
-      identifier = "omoss"
-      weight = 1
-
-    [[languages.en.menu.main]]
-      parent = "omoss"
-      name = "About us"
-      pageRef = "omforeningen"
-      weight = 1
-
