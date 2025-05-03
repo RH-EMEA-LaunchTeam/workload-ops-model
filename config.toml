@@ -19,34 +19,15 @@ buildFuture = false
 buildExpired = false
 enableEmoji = true
 pygmentsUseClasses = true
-sectionPagesMenu = 'main'
 
 [minify]
 disableXML = true
 
 [menus]
   [[menus.main]]
-  name = 'MVP'
+  name = 'Minimal Viable Product'
+  url = '/mvp'
   weight = 10
-  identifier = 'mvp'
-
-  [[menus.main]]
-  name = 'People'
-  parent = 'mvp'
-  url = '/people-mvp'
-  weight = 20
-
-  [[menus.main]]
-  name = 'Process'
-  parent = 'mvp'
-  url = '/process-mvp'
-  weight = 30
-
-  [[menus.main]]
-  name = 'Technology'
-  parent = 'mvp'
-  url = '/technology-mvp'
-  weight = 30
 
   [[menu.main]]
   name = "Search"
