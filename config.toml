@@ -28,11 +28,6 @@ disableXML = true
 languageName = "English"
 weight = 1
 
-[languages.en.taxonomies]
-category = "categories"
-tag = "tags"
-series = "series"
-
 [[languages.en.menu.main]]
 name = "Search"
 url = "search/"
@@ -51,19 +46,19 @@ weight = 1
 [[languages.en.menu.main]]
 parent = "mvp"
 name = "People"
-pageRef = "people/mvp.md"
+pageRef = "posts/people/mvp.md"
 weight = 1
 
 [[languages.en.menu.main]]
 parent = "mvp"
 name = "Process"
-pageRef = "process/mvp.md"
+pageRef = "posts/process/mvp.md"
 weight = 2
 
 [[languages.en.menu.main]]
 parent = "mvp"
 name = "Technology"
-pageRef = "technology/mvp.md"
+pageRef = "posts/technology/mvp.md"
 weight = 3
 
 [outputs]
