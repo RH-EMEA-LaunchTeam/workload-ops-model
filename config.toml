@@ -19,7 +19,7 @@ buildFuture = false
 buildExpired = false
 enableEmoji = true
 pygmentsUseClasses = true
-mainsections = ["posts", "process", "people", "technology"]
+sectionPagesMenu = 'main'
 
 [minify]
 disableXML = true
@@ -33,19 +33,19 @@ disableXML = true
   [[menus.main]]
   name = 'People'
   parent = 'mvp'
-  pageRef = '/people/people-mvp.md'
+  pageRef = '/people-mvp'
   weight = 20
 
   [[menus.main]]
   name = 'Process'
   parent = 'mvp'
-  pageRef = '/process/process-mvp.md'
+  pageRef = '/process-mvp'
   weight = 30
 
   [[menus.main]]
   name = 'Technology'
   parent = 'mvp'
-  pageRef = '/technology/technology-mvp.md'
+  pageRef = '/technology-mvp'
   weight = 30
 
   [[menu.main]]
