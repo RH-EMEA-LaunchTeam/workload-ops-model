@@ -1,1 +1,1 @@
-# This is a test
+![Overview](images/aap-operational-model.jpg)
