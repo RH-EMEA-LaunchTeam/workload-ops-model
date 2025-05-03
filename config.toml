@@ -7,7 +7,7 @@
 baseURL = "https://ansible-ssa.gitlab.io/operational-model/"
 title = "Operational model for Ansible Automation Platform"
 copyright = "© [PaperMod Contributors](https://github.com/adityatelange/hugo-PaperMod/graphs/contributors)"
-theme = ["github.com/dillonzq/LoveIt"]
+theme = ["github.com/adityatelange/hugo-PaperMod"]
 
 [pagination]
 pagerSize = 5
