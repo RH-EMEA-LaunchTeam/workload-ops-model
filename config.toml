@@ -24,19 +24,12 @@ mainsections = ["posts"]
 [minify]
 disableXML = true
 
+[languages]
+
 [languages.en]
-languageName = "English"
+title = "AAP Operational model"
 weight = 1
-
-[[languages.en.menu.main]]
-name = "Search"
-url = "search/"
-weight = 10
-
-[[languages.en.menu.main]]
-name = "Platform definitions"
-url = "tags/"
-weight = 10
+contentDir = "content"
 
 [[languages.en.menu.main]]
 name = "MVP"
@@ -60,6 +53,16 @@ parent = "mvp"
 name = "Technology"
 pageRef = "technology/technology-mvp.md"
 weight = 3
+
+[[languages.en.menu.main]]
+name = "Tags"
+url = "tags/"
+weight = 11
+
+[[languages.en.menu.main]]
+name = "Search"
+url = "search/"
+weight = 12
 
 [outputs]
 home = ["HTML", "RSS", "JSON"]
