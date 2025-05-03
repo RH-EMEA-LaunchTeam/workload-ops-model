@@ -39,19 +39,19 @@ weight = 1
 [[languages.en.menu.main]]
 parent = "mvp"
 name = "People"
-pageRef = "people/people-mvp.md"
+pageRef = "people-mvp.md"
 weight = 1
 
 [[languages.en.menu.main]]
 parent = "mvp"
 name = "Process"
-pageRef = "process/process-mvp.md"
+pageRef = "process-mvp.md"
 weight = 2
 
 [[languages.en.menu.main]]
 parent = "mvp"
 name = "Technology"
-pageRef = "technology/technology-mvp.md"
+pageRef = "technology-mvp.md"
 weight = 3
 
 [[languages.en.menu.main]]
@@ -82,7 +82,6 @@ ShowRssButtonInSectionTermList = true
 ShowAllPagesInArchive = true
 ShowPageNums = true
 ShowToc = true
-images = ["images/papermod-cover.png"]
 showdate = false
 
 [params.profileMode]
