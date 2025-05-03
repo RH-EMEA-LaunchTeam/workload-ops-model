@@ -1,8 +1,11 @@
 ---
+author: ["ansible-ssa"]
 title: "Technology: Minimal Viable Product (MVP) definition"
 date: 2000-01-01
 description: "Description of elements related to technology."
 tags: ["technology"]
+categories: ["mvp"]
+series: ["mvp"]
 ---
 
 Ansible Automation Platform infrastructure meets the basic requirements for security and availability.
