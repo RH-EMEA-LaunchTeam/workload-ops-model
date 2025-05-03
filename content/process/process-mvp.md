@@ -1,11 +1,8 @@
 ---
 author: ["ansible-ssa"]
 title: "Process: Minimal Viable Product (MVP) definition"
-date: 2000-01-01
 description: "Description of elements related to process."
 tags: ["process"]
-categories: ["mvp"]
-series: ["mvp"]
 ---
 
 We ensure processes relating to product management are in place, such as:
