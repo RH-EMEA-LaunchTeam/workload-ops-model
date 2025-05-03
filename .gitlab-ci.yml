@@ -14,7 +14,7 @@ image: hugomods/hugo:exts
 
 variables:
   HUGO_ENV: production
-  THEME_URL: "github.com/adityatelange/hugo-PaperMod"
+  THEME_URL: "github.com/halogenica/beautifulhugo"
 
 default:
   before_script:
