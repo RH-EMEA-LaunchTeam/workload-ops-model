@@ -24,45 +24,28 @@ mainsections = ["posts", "process", "people", "technology"]
 [minify]
 disableXML = true
 
-[languages]
+[menus]
+  [[menus.main]]
+    name = 'MVP'
+    pageRef = '/'
+    weight = 10
+  [[menus.main]]
+    name = 'People'
+    pageRef = '/people/people-mvp.md'
+    weight = 20
+  [[menus.main]]
+    name = 'Process'
+    pageRef = '/process/process-mvp.md'
+    weight = 30
+  [[menus.main]]
+    name = 'Technology'
+    pageRef = '/technology/technology-mvp.md'
+    weight = 30
 
-[languages.en]
-title = "AAP Operational model"
-weight = 1
-contentDir = "content"
-
-[[languages.en.menu.main]]
-name = "MVP"
-identifier = "mvp"
-weight = 1
-
-[[languages.en.menu.main]]
-parent = "mvp"
-name = "People"
-pageRef = "people-mvp.md"
-weight = 1
-
-[[languages.en.menu.main]]
-parent = "mvp"
-name = "Process"
-pageRef = "process-mvp.md"
-weight = 2
-
-[[languages.en.menu.main]]
-parent = "mvp"
-name = "Technology"
-pageRef = "technology-mvp.md"
-weight = 3
-
-[[languages.en.menu.main]]
-name = "Tags"
-url = "tags/"
-weight = 11
-
-[[languages.en.menu.main]]
-name = "Search"
-url = "search/"
-weight = 12
+  [[menu.main]]
+  name = "Search"
+  url = "search/"
+  weight = 12
 
 [outputs]
 home = ["HTML", "RSS", "JSON"]
