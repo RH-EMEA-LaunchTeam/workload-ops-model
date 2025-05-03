@@ -26,21 +26,27 @@ disableXML = true
 
 [menus]
   [[menus.main]]
-    name = 'MVP'
-    pageRef = '/'
-    weight = 10
+  name = 'MVP'
+  weight = 10
+  identifier = 'mvp'
+
   [[menus.main]]
-    name = 'People'
-    pageRef = '/people/people-mvp.md'
-    weight = 20
+  name = 'People'
+  parent = 'mvp'
+  pageRef = '/people/people-mvp.md'
+  weight = 20
+
   [[menus.main]]
-    name = 'Process'
-    pageRef = '/process/process-mvp.md'
-    weight = 30
+  name = 'Process'
+  parent = 'mvp'
+  pageRef = '/process/process-mvp.md'
+  weight = 30
+
   [[menus.main]]
-    name = 'Technology'
-    pageRef = '/technology/technology-mvp.md'
-    weight = 30
+  name = 'Technology'
+  parent = 'mvp'
+  pageRef = '/technology/technology-mvp.md'
+  weight = 30
 
   [[menu.main]]
   name = "Search"
