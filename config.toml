@@ -20,6 +20,25 @@ buildExpired = false
 enableEmoji = true
 pygmentsUseClasses = true
 sectionPagesMenu = 'main'
+DefaultContentLanguage = "en"
+
+[languages]
+  [languages.en]
+  title = "Operational Model"
+  weight = 1
+  contentDir = "content/en"
+
+    [[languages.en.menu.main]]
+      name = "Minimal Viable Product"
+      pageRef = "mvp"
+      weight = 1
+
+    [[languages.en.menu.main]]
+      name = "Search"
+      url = "search/"
+      weight = 2
+
+
 
 [minify]
 disableXML = true
