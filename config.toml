@@ -46,19 +46,19 @@ weight = 1
 [[languages.en.menu.main]]
 parent = "mvp"
 name = "People"
-pageRef = "people/mvp.md"
+pageRef = "people/people-mvp.md"
 weight = 1
 
 [[languages.en.menu.main]]
 parent = "mvp"
 name = "Process"
-pageRef = "process/mvp.md"
+pageRef = "process/process-mvp.md"
 weight = 2
 
 [[languages.en.menu.main]]
 parent = "mvp"
 name = "Technology"
-pageRef = "technology/mvp.md"
+pageRef = "technology/technology-mvp.md"
 weight = 3
 
 [outputs]
