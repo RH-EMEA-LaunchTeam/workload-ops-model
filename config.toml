@@ -34,20 +34,37 @@ tag = "tags"
 series = "series"
 
 [[languages.en.menu.main]]
-name = "Archive"
-url = "archives"
-weight = 5
-[[languages.en.menu.main]]
 name = "Search"
 url = "search/"
 weight = 10
+
 [[languages.en.menu.main]]
-name = "Tags"
+name = "Platform definitions"
 url = "tags/"
 weight = 10
+
 [[languages.en.menu.main]]
-name = "WiKi"
-url = "https://github.com/adityatelange/hugo-PaperMod/wiki/"
+name = "MVP"
+identifier = "mvp"
+weight = 1
+
+[[languages.en.menu.main]]
+parent = "mvp"
+name = "People"
+pageRef = "people/mvp.md"
+weight = 1
+
+[[languages.en.menu.main]]
+parent = "mvp"
+name = "Process"
+pageRef = "process/mvp.md"
+weight = 2
+
+[[languages.en.menu.main]]
+parent = "mvp"
+name = "Technology"
+pageRef = "technology/mvp.md"
+weight = 3
 
 [outputs]
 home = ["HTML", "RSS", "JSON"]
@@ -68,6 +85,7 @@ ShowAllPagesInArchive = true
 ShowPageNums = true
 ShowToc = true
 images = ["images/papermod-cover.png"]
+showdate = false
 
 [params.profileMode]
 enabled = false
@@ -128,4 +146,21 @@ disableInlineCSS = true
     disable = true
   [privacy.youtube]
     disable = true
+
+[languages]
+  [languages.en]
+  title = "Open Source Sweden"
+  weight = 1
+  contentDir = "content/en"
+
+    [[languages.en.menu.main]]
+      name = "About us"
+      identifier = "omoss"
+      weight = 1
+
+    [[languages.en.menu.main]]
+      parent = "omoss"
+      name = "About us"
+      pageRef = "omforeningen"
+      weight = 1
 
