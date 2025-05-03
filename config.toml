@@ -7,7 +7,7 @@
 baseURL = "https://ansible-ssa.gitlab.io/operational-model/"
 title = "Operational model for Ansible Automation Platform"
 copyright = "© [PaperMod Contributors](https://github.com/adityatelange/hugo-PaperMod/graphs/contributors)"
-theme = ["github.com/adityatelange/hugo-PaperMod"]
+theme = ["github.com/halogenica/beautifulhugo"]
 
 [pagination]
 pagerSize = 5
@@ -97,25 +97,10 @@ url = "archives"
 name = "Tags"
 url = "tags"
 
-[params.homeInfoParams]
-Title = "Operational model - Ansible Automation Platform"
-Content = """
-Welcome to this operational model for Ansible Automation Platform, it includes people, process and technology.
-
-This model is ment to help people who wonder what's useful when you run a central automation platform, based on Ansible Automation Platform. Feel free to contribute your own good practices for the model.
-
-To view details of the model, use the menu above.
-"""
-
 [[params.socialIcons]]
 name = "gitlab"
 title = "Contribute to the model at GitLab"
 url = "https://gitlab.com/ansible-ssa/operational-model"
-
-[params.editPost]
-URL = "https://github.com/adityatelange/hugo-PaperMod/tree/exampleSite/content"
-Text = "Suggest Changes"
-appendFilePath = true
 
 [params.assets]
 disableHLJS = true
