@@ -3,8 +3,6 @@ title: "Technology: Minimal Viable Product (MVP) definition"
 date: "2000-01-01"
 description: "Description of elements related to technology."
 tags: ["technology"]
-categories: ["technology"]
-series: ["MVP"]
 ShowToc: true
 TocOpen: true
 ---

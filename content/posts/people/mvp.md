@@ -3,8 +3,6 @@ title: "People: Minimal Viable Product (MVP) definition"
 date: "2000-01-01"
 description: "Description of elements related to people."
 tags: ["people"]
-categories: ["people"]
-series: ["MVP"]
 ShowToc: true
 TocOpen: true
 ---
