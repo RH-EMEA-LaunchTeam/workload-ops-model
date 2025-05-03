@@ -116,8 +116,6 @@ disableInlineCSS = true
 disableInlineCSS = true
 
 [privacy]
-  [privacy.disqus]
-    disable = true
   [privacy.googleAnalytics]
     disable = true
   [privacy.instagram]
