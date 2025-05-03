@@ -24,17 +24,6 @@ sectionPagesMenu = 'main'
 [minify]
 disableXML = true
 
-[menus]
-  [[menus.main]]
-  name = 'Minimal Viable Product'
-  url = '/mvp'
-  weight = 10
-
-  [[menu.main]]
-  name = "Search"
-  url = "search/"
-  weight = 12
-
 [outputs]
 home = ["HTML", "RSS", "JSON"]
 

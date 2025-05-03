@@ -1,6 +1,6 @@
 ---
 author: ["ansible-ssa"]
-title: "Minimal Viable Product (MVP) definitions"
+title: "Minimal Visable Product definitions"
 description: "People, process and technology."
 tags: ["mvp"]
 ---
