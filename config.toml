@@ -19,6 +19,7 @@ buildFuture = false
 buildExpired = false
 enableEmoji = true
 pygmentsUseClasses = true
+sectionPagesMenu = 'main'
 
 [minify]
 disableXML = true
