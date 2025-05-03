@@ -3,8 +3,6 @@ title: "People: Minimal Viable Product (MVP) definition"
 date: "2000-01-01"
 description: "Description of elements related to people."
 tags: ["people"]
-ShowToc: true
-TocOpen: true
 ---
 
 There are people who works with Ansible Automation Platform in a more dedicated fashion, but these people often also have "other jobs" which are not "automation platform engineer", "platform owner" or etc.

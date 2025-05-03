@@ -1,10 +1,8 @@
 ---
 title: "Process: Minimal Viable Product (MVP) definition"
-date: "2000-01-01"
+date: 2000-01-01
 description: "Description of elements related to process."
 tags: ["process"]
-ShowToc: true
-TocOpen: true
 ---
 
 We ensure processes relating to product management are in place, such as:
