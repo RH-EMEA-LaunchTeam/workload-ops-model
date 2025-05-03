@@ -33,19 +33,19 @@ disableXML = true
   [[menus.main]]
   name = 'People'
   parent = 'mvp'
-  pageRef = '/people-mvp'
+  url = '/people-mvp'
   weight = 20
 
   [[menus.main]]
   name = 'Process'
   parent = 'mvp'
-  pageRef = '/process-mvp'
+  url = '/process-mvp'
   weight = 30
 
   [[menus.main]]
   name = 'Technology'
   parent = 'mvp'
-  pageRef = '/technology-mvp'
+  url = '/technology-mvp'
   weight = 30
 
   [[menu.main]]
