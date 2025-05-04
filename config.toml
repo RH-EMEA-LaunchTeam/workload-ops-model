@@ -39,8 +39,8 @@ DefaultContentLanguage = "en"
       weight = 2
 
     [[languages.en.menu.main]]
-      name = "Future"
-      pageRef = "future"
+      name = "Advanced"
+      pageRef = "advanced"
       weight = 3
 
     [[languages.en.menu.main]]
