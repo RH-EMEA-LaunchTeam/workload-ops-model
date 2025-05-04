@@ -1,31 +1,5 @@
-Example [Hugo](https://gohugo.io) website using [GitLab Pages](https://about.gitlab.com/stages-devops-lifecycle/pages/).
-
-Learn more about GitLab Pages at the [official documentation](https://docs.gitlab.com/ce/user/project/pages/).
-
-## Deprecation of container registry
-
-As of 2025-01-16 ([MR](https://gitlab.com/pages/hugo/-/merge_requests/206)), this project relies on the Docker image of <https://docker.hugomods.com>.
-The last version of Hugo uploaded in the
-[container registry](https://gitlab.com/pages/hugo/container_registry)
-is 0.140.2. You're advised to replace `registry.gitlab.com/pages/hugo/hugo_extended:latest`
-with `hugomods/hugo:exts`.
-
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-
-- [GitLab CI/CD](#gitlab-cicd)
-- [Set `baseURL` in `config.toml`](#set-baseurl-in-configtoml)
-- [Building locally](#building-locally)
-- [Use a custom theme](#use-a-custom-theme)
-    - [Use a custom theme using a Hugo module](#use-a-custom-theme-using-a-hugo-module)
-- [`hugo` vs `hugo_extended`](#hugo-vs-hugo_extended)
-- [GitLab User or Group Pages](#gitlab-user-or-group-pages)
-- [Did you fork this project?](#did-you-fork-this-project)
-- [Troubleshooting](#troubleshooting)
-    - [CSS is missing!](#css-is-missing)
-    - [Minify the assets](#minify-the-assets)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+# Operational Model for Red Hat Ansible Automation Platform
+This repository is maintained by the Red Hat EMEA Launch team, a group of technology adoption specialists. 
 
 ## GitLab CI/CD
 
