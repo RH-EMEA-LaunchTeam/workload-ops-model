@@ -6,23 +6,66 @@ tags: ["mvp"]
 ---
 
 # Introduction
-The MVP version of a platform definition is a common good practice starting point, which we can build on, as adoption scales. We are weighing things such as ease-of-adoption and standardization against effort to implement. This is as hands-on experience of the platform is a paramount component of successful adoption. Instead of creating a so-called “big bang release”, which requires significant investments in regards to effort and people, we ensure we have just enough platform features to start getting experience with automating real life use-cases.
+The MVP version of a platform definition is a common good practice starting point, which we can build on as adoption scales. We are weighing things such as ease-of-adoption and standardization against effort to implement. This is as hands-on experience of the platform is a paramount component of successful adoption. Instead of creating a so-called “big bang release”, which requires significant investments in regards to effort and people, we ensure we have just enough platform features to start getting experience with automating real life use-cases.
 
 # Overview
+Zoom into this picture for details.
+
 ![Overview](images/aap-operational-model.jpg)
 
 # People
-* We do not yet require a dedicated platform owner or platform engineering team, but should already start thinking about that.
+* It is common that the people who operate and maintain the platform has other jobs and do not work dedicated on the platform. Even though we do not yet require a dedicated platform owner or platform engineering team, we should already start thinking about that.
 
 # Process
-* We ensure processes relating to product management such as Life Cycle Management, Backup and Recovery, Incident Management, Upgrades are in place. Development processes do not yet have to be defined.
-* There is a basic onboarding process which commonly is completely or partially manual.
+
+## AAP Platform processes
+* **Manual onboarding** - The onboarding process is commonly not automated. When new people or teams get onboarded, the people who works with the platform creates resources and configures RBAC in a mainly manual fashion. As this process is very simple in its nature, lacking assessment of who and what is onboarded - our onboarding throughput is very limited. If you need to onboard more than a few teams, you need something more advanced. 
+* **Incident management** - We need a standard process for managing technical incidents for the platform. What will we do if something breaks? 
+* **Life Cycle Management** - It is important that we communicate when we plan to update our platform. This in a form of a life-cycle management plan. At this point, if you do not know much about this, you can copy the Ansible Automation Platform life-cycle management plan, which you find here: [Red Hat Ansible Automation Platform Life Cycle](https://access.redhat.com/support/policy/updates/ansible-automation-platform)
+* **Backup and recovery** - We need to have a standard process for doing backups and recovering from those backups. Life cycle management and incident management depends on this.
+* **Upgrading** - We need a process for how to perform upgrades of our platform. This may also include how to handle updates of Red Hat Enterprise Linux or Red Hat OpenShift Container Platform.
+* **Capacity management** - How do we monitor the capacity of the platform and act as we need to expand the capacity? Put in place a process to deal with this. It's normal that the process at this point is manual.
+
+## Development processes
+* There are no standardized processes yet. That also puts some limitations for how much we should scale at this point, as that would risk racking up a lot of technical debt.
 
 # Technology
-* Ansible Automation Platform infrastructure meets the basic requirements for security and availability.
-* Ansible Automation Platform features such as organizations, projects, inventories, credentials, secrets and authentication mappings are standardized.
-* The development tool-chain standardization is limited making git repositories readable for everyone, to ensure easy collaboration,  and does not include further standardization. 
+
+## AAP architecture
+Architectural decisions related to Ansible Automation Platform.
+
+### Infrastructure design
+Infrastructure related decisions.
+
+* **Availability** - We need to design our platform so that it can meet our requirements for availability. If you want some tips, look at the [Ansible Automation Platform - Tested topologies documentation](https://docs.redhat.com/en/documentation/red_hat_ansible_automation_platform/2.5/html/tested_deployment_models/container-topologies#cont-b-env-a)
+* **Security** - We need to design our platform so that it also meets requirements for security, that includes hardening practices for operating systems or Kubernetes, network planning, etc.
+* **Monitoring** - To ensure availability and security, some type of monitoring needs to be put in place.
+
+## Onboarding
+Technology implementations related to onboarding.
+
+* **Landing page** - When someone gets onboarded to your platform. They need a place to start their onboarding process. This is typically a wiki page or webpage maintained by the core platform team.
+* **Platform documentation** - A common part of a technical platform implementation, you have documentation which decribes to other people how the platform works.
+* **Link collection** - A good way to help people who get onboarded is by maintaining a list of useful links.
+
+### AAP design
+Design of how to use Ansible Automation Platform features
+
+* **Organizations** - Give some thought how to use organizations. One team per organization is a popular choice.
+* **Projects** - How to use a project in AAP? Perhaps everyone should use "sync on launch", etc.
+* **Inventories** - How to use inventories? Perhaps it's best to let different teams decide on this for themselves at start. Allowing freedom is also a decision.
+* **Credentials** - How should people use credentials? Should everyone use a central credentials store? Or can you use locally defined credentials?
+* **Secrets** - How to hide secret information in Ansible automation? Ansible vaults or a central secrets store?
+* **Templates** - Starting off, people can probably decide, but there are many things here which can be standardized, such as naming of templates.
+* **RBAC** - How do you configure RBAC? This much relates to onboarding, so give it some thought.
+
+## Development tool chain
+Design related to the development tool chain.
+
+* **Git organization** - How do you organize the automation in your version control system? Do you gather all repositories in the same group, or something else?
+* **Git repository structure** - When people start developing Ansible, they will wonder how to structure things. Do you put all things in a single gigantic repository or do you have some type of standard here to follow? One role, one collection often maps to one git repository. One collection of playbooks maintained by a single team often also maps to a single git repository. If you have something which is somehow sensitive, it's often better to put it in it's own repository, so you can maximize transparancy for everything else.
+* **Best practice organization** - It's a good idea to create some standard repositories, to show people how things can look like in regards to structure and documentation.
 
 # Service management
-* We have a Service Level Agreement and an Operational Level Agreement in place.
-
+* **Service Level Agreement** - Select what the SLA for your platform should look like.
+* **Operational Level Agreement** - Select what the OLA for your platform should look like (if you use OLAs).
