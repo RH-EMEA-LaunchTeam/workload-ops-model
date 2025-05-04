@@ -9,6 +9,6 @@ The MVP version of a platform definition is a common good practice starting poin
 ## 2. Two point zero (2.0)
 Once there has been some real degree of success and adoption of the platform, it’s time to fine tune the definition for it to be able to meet the requirements of the future. Focus is on more advanced platforms and adoption related capabilities. We spend more time standardizing things such as the development experience, an investment which pays-off in the long term, allowing for less effort regarding maintenance and a higher adoption rate.
 
-## Future
+## 3. Future
 A lot of focus now goes into making sure the platform can grow on an organization-wide scale and make real business impact. To cater for organization-wide advanced end-to-end automation, we need to complete the puzzle with things such as an overarching automation strategy and advanced platform features. At the same time we need to spend increased effort on the community we have built around automation. Some final technical capabilities are put in place to ensure we can meet any type of business requirements.
 
