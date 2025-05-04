@@ -18,6 +18,15 @@ Zoom into this picture for details.
 # People
 * You may now have a dedicated service owner for the platform, that person may also be overall service responsible for automation in the organization.
 
+## Community of Practice
+There are many different names for this, for example Centre of Excellence, DevOps Dojo, or etc. It's simply a community which you build around your platform. Here we describe resources related to people and your community.
+
+* **Gamification** - You have implemented gamification practices which boosts contribution in your community.
+* **Contribution princes** - You celibrate contribution to the degree that you have a small budget for contribution prices.
+* **Chat channels per domain** - Your community has grown so large that you now need to split chat channels per technical domain.
+* **Re-ocurring meetings per domain** - Your community is too large for a single community of practice meeting. You also now have meeting specific for special technical domains.
+* **SLA for responses** - To ensure that people are not left in a vaccum with their problems, you aim to answer all questions in your chat chanels within a specific time.
+
 # Process
 
 ## AAP platform processes
@@ -53,18 +62,6 @@ Infrastructure related decisions.
 Design of how to use Ansible Automation Platform features
 
 * **IDP/Automation** - Configuration items in Ansible Automation Platform are bootstapped using an Integrated Development Platform (IDP) or other automation. This means developers spend very little time on setting setup new development resources for automation.
-
-# People
-
-
-## Community of Practice
-There are many different names for this, for example Centre of Excellence, DevOps Dojo, or etc. It's simply a community which you build around your platform. Here we describe resources related to people and your community.
-
-* **Gamification** - You have implemented gamification practices which boosts contribution in your community.
-* **Contribution princes** - You celibrate contribution to the degree that you have a small budget for contribution prices.
-* **Chat channels per domain** - Your community has grown so large that you now need to split chat channels per technical domain.
-* **Re-ocurring meetings per domain** - Your community is too large for a single community of practice meeting. You also now have meeting specific for special technical domains.
-* **SLA for responses** - To ensure that people are not left in a vaccum with their problems, you aim to answer all questions in your chat chanels within a specific time.  
 
 # Automation strategy
 You are now at the point where it is very difficult to progress any further without a proper automation strategy. The strategy is owned by the highest leadership in your organization and is what ensure that the automation you do connects to your overall business strategies.
