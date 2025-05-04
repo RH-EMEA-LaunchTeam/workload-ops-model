@@ -1,1 +1,14 @@
-![Overview](images/aap-operational-model.jpg)
+# An operational model for Ansible Automation Platform
+
+Hello and welcome. This is a good practice based operational model for Ansible Automation Platform.
+The model, which covers people, process and technology, is divided between three different advancement levels (1-3). Access these different levels via the menu above.
+
+## 1. Minimal Viable Product (MVP)
+The MVP version of a platform definition is a common good practice starting point, which we can build on, as adoption scales. We are weighing things such as ease-of-adoption and standardization against effort to implement. This is as hands-on experience of the platform is a paramount component of successful adoption. Instead of creating a so-called “big bang release”, which requires significant investments in regards to effort and people, we ensure we have just enough platform features to start getting experience with automating real life use-cases.
+
+## 2. Two point zero (2.0)
+Once there has been some real degree of success and adoption of the platform, it’s time to fine tune the definition for it to be able to meet the requirements of the future. Focus is on more advanced platforms and adoption related capabilities. We spend more time standardizing things such as the development experience, an investment which pays-off in the long term, allowing for less effort regarding maintenance and a higher adoption rate.
+
+## Future
+A lot of focus now goes into making sure the platform can grow on an organization-wide scale and make real business impact. To cater for organization-wide advanced end-to-end automation, we need to complete the puzzle with things such as an overarching automation strategy and advanced platform features. At the same time we need to spend increased effort on the community we have built around automation. Some final technical capabilities are put in place to ensure we can meet any type of business requirements.
+
