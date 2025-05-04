@@ -34,10 +34,19 @@ DefaultContentLanguage = "en"
       weight = 1
 
     [[languages.en.menu.main]]
-      name = "Search"
-      url = "search/"
+      name = "2.0"
+      pageRef = "twozero"
       weight = 2
 
+    [[languages.en.menu.main]]
+      name = "Advanced"
+      pageRef = "advanced"
+      weight = 3
+
+    [[languages.en.menu.main]]
+      name = "Search"
+      url = "search/"
+      weight = 4
 
 
 [minify]
