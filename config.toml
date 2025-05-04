@@ -24,7 +24,7 @@ DefaultContentLanguage = "en"
 
 [languages]
   [languages.en]
-  title = "Operational Model"
+  title = "Operational Model for Ansible Automation Platform"
   weight = 1
   contentDir = "content/en"
 
