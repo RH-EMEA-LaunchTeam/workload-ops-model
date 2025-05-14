@@ -6,7 +6,7 @@ This model covers good practices and should not be read as a list of things you 
 
 The model, which covers people, process, technology, service management and strategy is divided between three different advancement levels (1-3). Access these different levels via the menu on the top of this page.
 
-It's likely that your best fit is a mix of the different advancement level.
+It's likely that your best fit is a mix of the different levels (MVP, 2.0, Advanced).
 
 ## 1. Minimal Viable Product (MVP)
 The MVP version of a platform definition is a common good practice starting point, which we can build on as adoption scales. We are weighing things such as ease-of-adoption and standardization against effort to implement. This is as hands-on experience of the platform is a paramount component of successful adoption. Instead of creating a so-called “big bang release”, which requires significant investments in regards to effort and people, we ensure we have just enough platform features to start getting experience with automating real life use-cases.
