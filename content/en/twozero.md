@@ -80,7 +80,16 @@ Design related to the development tool chain.
 * **CD, Security gates** - You have some type of security checks before deploying things, such as scanning execution environments for security issues.
 * **CD, Deployment** - You have a standardized approach to deploying automation in production. Perhaps you have test and production organizations, project, repositories, etc or completely separate environments throughout the development tool chain.  
 
-# Service management
+# Platform management
+Administrative features which helps with the development or maintenence of the platform.
+
 * **AAP Success Plan** - There is a basic success plan in place for the platform, outlining what KPIs we want to impact. We are often lacking performance monitoring for these KPIs.
 * **KPIs (Master doc)** - You have a document describing KPIs which we monitor, if they are not a part of the overall AAP success plan.
+
+## Brand
+Features related to building branding and identity of the platform.
+
+* **Name** - Give your platform a catchy name which people can refer to. Gather key stakeholders and brainstorm a list of qualities your project's name should have. Then develop a list of possible names. Identify your top choices. Determine if any of your favorites are already in use.
+* **Logo** - Your platform will benefit from a visual identity. Follow a process similar to the one you followed when developing a name. Sketch some ideas. Seek stakeholder input. Don't forget to research prior art.
+* **Merchendise** - Common type of merchendise which can help make your platform popular are: stickers, t-shirts, and digital badges.
 
