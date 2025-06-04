@@ -48,6 +48,11 @@ DefaultContentLanguage = "en"
       url = "search/"
       weight = 4
 
+    [[languages.en.menu.main]]
+      name = "Contributing"
+      pageRef = "contribute"
+      weight = 3
+
 
 [minify]
 disableXML = true
