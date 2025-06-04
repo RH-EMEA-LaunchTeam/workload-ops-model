@@ -22,3 +22,10 @@ Once there has been some real degree of success and adoption of the platform, it
 A lot of focus now goes into making sure the platform can grow on an organization-wide scale and make more signficant business impact. To cater for organization-wide advanced end-to-end automation, we need to complete the puzzle with things such as an overarching automation strategy and advanced platform features. At the same time we need to spend increased effort on the community we have built around automation. Some final technical capabilities are put in place to ensure we can meet any type of business requirements.
 
 [Read more here.](https://ansible-ops-model.gitlab.io/advanced/)
+
+# Contribute to the model!
+This model is open source. The aim of this project is that it is maintained by people who have firs
+t hand experience with that works, and what does not work. If you thought this model was very usefu
+l, please consider contributing to it.
+
+[Get more information about contributing to the model, here.](https://ansible-ops-model.gitlab.io/contribute/)
