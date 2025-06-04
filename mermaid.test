@@ -1,0 +1,116 @@
+mindmap;
+  %%{
+    init: {
+      'config': 'elk',
+      'theme': 'neutral'    }
+  }%%
+  root((AAP Platform))
+  Process
+    ::icon(fa fa-book)
+      AAP Platform processes
+        AAP integration process
+        Incident Management
+        Life Cycle Management
+          Create plan based on Red Hat LCM plan
+        Backup and recovery
+        Upgrading
+        Capacity management
+        Disaster recovery
+        Manual onboarding
+          Automated onboarding
+          Assessment of teams and workloads
+            Training
+              Onboarding for experienced
+              Onboarding for un-experienced
+      Development process
+        Documentation
+        Contribution to other's repositories
+        Contribution to your own repositories
+        Ansible best practices
+        Automation integration process
+        Testing
+          Complete test coverage. Unit, Functional, Integration
+        CI/CD
+          Automated Execution Environment Builds
+          Advanced Supply Chain security
+    
+  Platform management
+      Feature planning
+      Operational Level Agreement
+      Service Level Agreement
+      AAP Success plan
+        KPI master doc
+      Brand
+        Logo
+        Name
+        Merchendise. Stickers, t-shirts, etc.
+    
+  People
+    ::icon(fas fa-user-circle)
+      Platform engineers
+      Product owner
+      Community of Practice
+        Community of Practice members
+        Community of Practice core-teams
+        Chat channel
+        Chat channels per domain
+          SLA for responses
+        Re-occurring meeting
+          Re-occuring meetings per domain
+        Gamification
+          Contribution prices
+    
+  Technology
+    ::icon(fas fa-hdd)
+      Development tool chain
+        Git organization
+          Git repository structure
+            Best practice examples
+        IDE
+          CI
+        CI/CD
+          CI
+            Testing. Molecule, etc.
+              Complete test coverage
+            Building
+              Automated execution environment builds
+            Security gates
+              Advanced supply chain security
+          CD
+            Security gates
+            Deployment
+              infra.controller_confuration collection
+        AAP architecture
+          Infrastructure design
+            Availability
+              Monitoring
+                Automation
+            Security
+              Monitoring
+                Automation
+              Military grade security
+            EDA standard source
+          AAP design
+            Organizations
+            Projects
+            Job templates
+            Inventories
+            Credentials
+            Secrets
+            Templates
+            RBAC. Authentication mappings, etc.
+            Event Driven Ansible
+      Onboarding
+        Landing page
+          Platform Documentation
+            FAQ
+          Link collection
+            Learning path
+              Internal training
+              External training
+                Automation skill Assessment
+                Paid Red Hat Online training
+                Free Red Hat Online training
+                Launch team training
+              Online resources
+
