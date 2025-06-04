@@ -1,6 +1,8 @@
 # Operational Model for Red Hat Ansible Automation Platform
 This repository is maintained by the Red Hat EMEA Launch team, a group of technology adoption specialists. 
 
+It's available at: https://ansible-ops-model.gitlab.io/
+
 ## GitLab CI/CD
 
 This project's static Pages are built by [GitLab CI/CD](https://about.gitlab.com/stages-devops-lifecycle/continuous-integration/),
