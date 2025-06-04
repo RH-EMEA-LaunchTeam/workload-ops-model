@@ -32,9 +32,17 @@ There are many different names for this, for example Centre of Excellence, DevOp
 ## AAP platform processes
 Processes tightly coupled with your Ansible Automation Platform.
 
-* **Onboarding for experienced** - There is a specific onboarding process for people who are already experienced with Ansible and Ansible Automation Platform.
-* **Oboarding for non-experienced** - There is a specific onboarding process for people who do not have experience of Ansible and perhaps not development overall. These people need special guidence to be able to apply their domain specialities in an automated fashion, that includes why we do automation, and things like basic development methods and tools.
 * **AAP Integration process** - Due to the amount of incoming and outgoing integrations to Ansible Automation Platform, we now need some standard process for doing integrations. You may even be involved some type of API management platform.
+
+## Onboarding process
+You will discover that the further you go along your automation journey, the more things will be about people. This is further reflected in your onboarding process, where you build your future success and reduce the time from getting onboarded to a new team delivering business value.
+
+An overview of a common onboarding process can be viewed below. Please note that the graphics describes all three advancement levels of onboarding.
+![Overview](images/aap-onboarding.jpg)
+
+* **Skill based training** (Onboarding for experienced/un-experienced) There is a specific onboarding process for people who are already experienced with modern development practices and Ansible and Ansible Automation Platform. This allows highly experienced individuals to get started more quickly.
+
+There is also a specific onboarding process for people who do not have experience of Ansible and perhaps not development overall. These people need special guidence to be able to apply their domain specialities in an automated fashion, that includes why we do automation, and things like basic development methods and tools. This can include internal automation conslutants sitting together with the team as they implement their first automation use-cases.
 
 ## Development process
 Processes related to the development of automation.

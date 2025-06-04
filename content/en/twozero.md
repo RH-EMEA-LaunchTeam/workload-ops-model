@@ -35,6 +35,21 @@ Processes tightly coupled with your Ansible Automation Platform.
 * **Assessment of teams and workloads** - When you onboard new teams it's important that you do some type of assessment of what type of automation this team will create. Automation workloads are an important source of requirements for things such as availability, capacity and security. You can start small and simply just interview new teams, or have them submit some standard information as a part of the onboarding process.
 * **Training** - You now do standard training for people who you onboard. What is that standard training? You decide.
 
+## Onboarding process
+It's time to improve the onbording process so that the throughput of new teams can be increased.
+
+An overview of a common onboarding process can be viewed below. Please note that the graphics describes all three advancement levels of onboarding.
+![Overview](images/aap-onboarding.jpg)
+
+* **Automated onboarding** - In order to speed up the onboarding process, it is key that you automate as much as possible. This will also decrease the risk that something is not properly configured, such as RBAC configuration in AAP. It's important that people do not have to wait to long to get onboarded, as having to wait for long periods when you are motivated to get something done can easily demotivate people.
+
+* **Initial assessment of workload** - As new team are onboarded you need to do assessments of the team and their workloads to be able to provide a good service and speed up adoption.
+* **Resource assessment** - Ask the team some simple questions related to how many things they think they will automate and what type of automation they are considering. This will help you do capacity management. As an example, if the new team to be onboarded wants to automate 5000 new network switches, you may have to add new Execution Nodes in your Ansible Automation Platform cluster.
+* **Training assessment** - Just providing someone a tool, without any instructions about how to use it will hurt adoption and can create all sorts of long term challenges. Assess what type of training the new team needs.
+* **DevOps training required** - It is common that newly onboarded teams needs training related to why we automate, modern development practices, version control, testing, CI/CD and such. This will be key for them to understand. If you fail to catch this type of training requirement that will negatively impact overall adoption of your platform.
+* **Ansible training required** - Does the team getting onboarded need training related to the Ansible language, how to create roles, Molecule and Ansible Automation Platform? It's good if you have some hands-on training regarding these things.
+* **Training** - This is the delivery of the training. If you cannot deliver this yourself, many companies, including Red Hat - has training available.
+
 ## Development processes
 Processes related to the development of automation.
 
