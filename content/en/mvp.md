@@ -69,4 +69,4 @@ Design related to the development tool chain.
 # Service management
 * **Service Level Agreement** - Select what the SLA for your platform should look like.
 * **Operational Level Agreement** - Select what the OLA for your platform should look like (if you use OLAs).
-* **Feature planning** - Make sure that as you plan and prioritize the different capabilities of your platform. A good start is to benchmark yourself against the model and then prioritize the different features across the MVP, 2.0 and Advanced levels. Except for create more structure in the building of your platform, this allows you to communicate detailed information about future feature, to the users of the platform.
+* **Feature planning** - Make sure that as you plan and prioritize the different capabilities of your platform. A good start is to benchmark yourself against the model and then prioritize the different features across the MVP, 2.0 and Advanced levels. Except for creating more structure for the platform building process - this allows you to communicate detailed information about future feature, to the users of the platform.
