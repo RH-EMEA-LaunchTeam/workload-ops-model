@@ -66,7 +66,9 @@ Design related to the development tool chain.
 * **Git repository structure** - When people start developing Ansible, they will wonder how to structure things. Do you put all things in a single gigantic repository or do you have some type of standard here to follow? One role, one collection often maps to one git repository. One collection of playbooks maintained by a single team often also maps to a single git repository. If you have something which is somehow sensitive, it's often better to put it in it's own repository, so you can maximize transparancy for everything else.
 * **Best practice organization** - It's a good idea to create some standard repositories, to show people how things can look like in regards to structure and documentation.
 
-# Service management
+# Platform management 
+Administrative features which helps with the development or maintenence of the platform.
+
 * **Service Level Agreement** - Select what the SLA for your platform should look like.
 * **Operational Level Agreement** - Select what the OLA for your platform should look like (if you use OLAs).
 * **Feature planning** - Make sure that as you plan and prioritize the different capabilities of your platform. A good start is to benchmark yourself against the model and then prioritize the different features across the MVP, 2.0 and Advanced levels. Except for creating more structure for the platform building process - this allows you to communicate detailed information about future feature, to the users of the platform.
