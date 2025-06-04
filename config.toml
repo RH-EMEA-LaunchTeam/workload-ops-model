@@ -4,7 +4,7 @@
 # If you use go mod to install your theme, you must use the URL of the theme.
 # If your theme is in the themes directory, you just need to specify its name.
 #
-baseURL = "https://ansible.gitlab.io/"
+baseURL = "https://ansible-operational-model.gitlab.io/"
 title = "Operational model for Ansible Automation Platform"
 copyright = "© [PaperMod Contributors](https://github.com/adityatelange/hugo-PaperMod/graphs/contributors)"
 theme = ["github.com/adityatelange/hugo-PaperMod"]
@@ -88,7 +88,7 @@ url = "tags"
 [[params.socialIcons]]
 name = "gitlab"
 title = "Contribute to the model at GitLab"
-url = "https://gitlab.com/emea-ansible-launch-team/ansible.gitlab.io"
+url = "https://ansible-operational-model.gitlab.io/"
 
 [params.assets]
 disableHLJS = true
