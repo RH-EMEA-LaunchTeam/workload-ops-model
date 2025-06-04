@@ -50,6 +50,8 @@ Processes related to the development of automation.
 ## AAP architecture
 Architectural decisions related to Ansible Automation Platform.
 
+* **Custom features** - Sometimes it is required or makes sense to create custom features for the platform. Examples of custom features you may develop yourself are: inventory plugins, authentication features, collections and Ansible plugins. 
+
 ### Infrastructure design
 Infrastructure related decisions.
 
