@@ -24,8 +24,6 @@ A lot of focus now goes into making sure the platform can grow on an organizatio
 [Read more here.](https://ansible-ops-model.gitlab.io/advanced/)
 
 # Contribute to the model!
-This model is open source. The aim of this project is that it is maintained by people who have firs
-t hand experience with that works, and what does not work. If you thought this model was very usefu
-l, please consider contributing to it.
+This model is open source. The aim of this project is that it is maintained by people who have first hand experience with that works, and what does not work. If you thought this model was very useful, please consider contributing to it.
 
 [Get more information about contributing to the model, here.](https://ansible-ops-model.gitlab.io/contribute/)
