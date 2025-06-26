@@ -42,7 +42,7 @@ An overview of a common onboarding process can be viewed below. Please note that
 
 * **Skill based training** (Onboarding for experienced/un-experienced) There is a specific onboarding process for people who are already experienced with modern development practices and Ansible and Ansible Automation Platform. This allows highly experienced individuals to get started more quickly.
 
-There is also a specific onboarding process for people who do not have experience of Ansible and perhaps not development overall. These people need special guidence to be able to apply their domain specialities in an automated fashion, that includes why we do automation, and things like basic development methods and tools. This can include internal automation conslutants sitting together with the team as they implement their first automation use-cases.
+There is also a specific onboarding process for people who do not have experience of Ansible and perhaps not development overall. These people need special guidence to be able to apply their domain specialities in an automated fashion, that includes why we do automation, and things like basic development methods and tools. This can include internal automation consultants sitting together with the team as they implement their first automation use-cases.
 
 ## Development process
 Processes related to the development of automation.
