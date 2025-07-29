@@ -27,3 +27,10 @@ A lot of focus now goes into making sure the platform can grow on an organizatio
 This model is open source. The aim of this project is that it is maintained by people who have first hand experience with that works, and what does not work. If you thought this model was very useful, please consider contributing to it.
 
 [Get more information about contributing to the model, here.](https://ansible-ops-model.gitlab.io/contribute/)
+
+## About us
+This initiative was created by the Red Hat EMEA Ansible Launch Team to help customers and partners navigate their journey to automation excellence with the Red Hat Ansible Automation Platform. Through our daily conversations, we've identified recurring patterns for success — and common pitfalls — in adopting Ansible. These insights consistently revolve around three key pillars: People, Processes and Technology.
+
+In the spirit of open collaboration, we've created this resource to share what we've learned. The most important thing to remember is that every organization's path is unique. Please treat everything here as a source of inspiration — a set of proposals to be discussed, not rules to be followed. The ultimate measure of success is what works for you. We provide the ideas; you build the future.
+
+If you want to get in touch, you can find us on LinkedIn: [Magnus Glantz](https://www.linkedin.com/in/magnus-glantz/), [Christian Jung](https://www.linkedin.com/in/cjungcloud).
