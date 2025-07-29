@@ -3,7 +3,7 @@
 #
 # If you use go mod to install your theme, you must use the URL of the theme.
 # If your theme is in the themes directory, you just need to specify its name.
-# 
+#
 baseURL = "https://ansible-ops-model.gitlab.io/"
 title = "Operational model for Ansible Automation Platform"
 copyright = "© [PaperMod Contributors](https://github.com/adityatelange/hugo-PaperMod/graphs/contributors)"
@@ -65,8 +65,8 @@ env = "production"
 description = "Operational model - Ansible Automation Platform"
 author = "ansible-ssa"
 defaultTheme = "auto"
-ShowShareButtons = true
-ShowReadingTime = true
+ShowShareButtons = false
+ShowReadingTime = false
 displayFullLangName = true
 ShowPostNavLinks = true
 ShowBreadCrumbs = true
