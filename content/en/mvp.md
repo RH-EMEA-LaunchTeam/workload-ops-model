@@ -90,6 +90,7 @@ Design of how to use Ansible Automation Platform features
 
 Design related to the development tool chain.
 
+* **Git** - Creating Ansible automation is simply to do development, that means we need the basic foundation for doing development - and the first foundation is version control. Git is the overwelming industry standard as it relates to version control, so the system we choose should use git. If you have thoughts about other version control systems, you should reconsider as that massively complicates the goal of doing automation and obstructs adoption. 
 * **Git organization** - How do you organize the automation in your version control system? Do you gather all repositories in the same group, or something else?
 * **Git repository structure** - When people start developing Ansible, they will wonder how to structure things. Do you put all things in a single gigantic repository or do you have some type of standard here to follow? One role, one collection often maps to one git repository. One collection of playbooks maintained by a single team often also maps to a single git repository. If you have something which is somehow sensitive, it's often better to put it in it's own repository, so you can maximize transparency for everything else.
 * **Best practice organization** - It's a good idea to create some standard repositories, to show people how things can look like in regards to structure and documentation.
