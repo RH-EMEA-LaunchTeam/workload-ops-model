@@ -13,7 +13,7 @@ The MVP version of a platform definition is a common good practice starting poin
 
 Zoom into this picture for details.
 
-![Overview](images/aap-operational-model.jpg)
+![Overview](images/aap-operational-model.png)
 
 ## People
 
