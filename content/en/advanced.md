@@ -26,8 +26,8 @@ Zoom into this picture for details.
 
 There are many different names for this, for example Centre of Excellence, DevOps Dojo, or etc. It's simply a community which you build around your platform. Here we describe resources related to people and your community.
 
-* **Gamification** - You have implemented gamification practices which boosts contribution in your community.
-* **Contribution princes** - You celebrate contribution to the degree that you have a small budget for contribution prices.
+* **Gamification** - You have implemented gamification practices which boosts contribution in your community. Perhaps people can earn digital badges displayed on based on some performance metric?
+* **Contribution prices** - You celebrate contribution to the degree that you have a small budget for contribution prices. Perhaps you make a t-shirt which says "Automation guru" or similiar.
 * **Chat channels per domain** - Your community has grown so large that you now need to split chat channels per technical domain.
 * **Re-occurring meetings per domain** - Your community is too large for a single community of practice meeting. You also now have meeting specific for special technical domains.
 * **SLA for responses** - To ensure that people are not left in a vacuum with their problems, you aim to answer all questions in your chat channels within a specific time.
@@ -38,7 +38,7 @@ There are many different names for this, for example Centre of Excellence, DevOp
 
 Processes tightly coupled with your Ansible Automation Platform.
 
-* **AAP Integration process** - Due to the amount of incoming and outgoing integrations to Ansible Automation Platform, we now need some standard process for doing integrations. You may even be involved some type of API management platform.
+* **AAP Integration process** - Due to the amount of incoming and outgoing integrations to Ansible Automation Platform, we now need some standard process for doing integrations, this typically involves some type of API management platform.
 
 ### Onboarding process
 
