@@ -19,6 +19,9 @@ Zoom into this picture for details.
 
 * **Product owner** - We have a person who is overall responsible for our automation platform. This role is commonly called a product or platform owner. This is the person who plans the development and implementation of this very operational model which you are now looking at.
 * **Platform engineers** - This role is called many different things in different organizations. SRE, platform engineers, system engineer, system administrators, etc. These are the people who makes sure that the platform works as it should. They also work together with the product owner to develop the platform. In some cases they are doing all the technical heavy lifting.
+* **Architect for automation** - It may be a good idea to have a dedicated architect who is responsible for your platfor
+m or perhaps even automation more generally. As you scale your platform, have a more dedicated resource which makes sure
+ that the platform fits snugly into the overall IT architecture can be very useful.
 
 ### Community of practice
 
