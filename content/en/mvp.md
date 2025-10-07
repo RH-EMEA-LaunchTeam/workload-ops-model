@@ -36,7 +36,7 @@ Processes related to the AAP platform itself.
 * **Manual onboarding** - The onboarding process is commonly not automated. When new people or teams get onboarded, the people who works with the platform are responsible for this process. This process is very simple in its nature, lacking assessment of who and what is onboarded and training. Because of this - our onboarding throughput is very limited. If you need to onboard more than a few teams, you need something more advanced.
 
 An overview of a common onboarding process can be viewed below. Please note that the graphics describes all three advancement levels of onboarding.
-![Overview](images/aap-onboarding.jpg)
+![Overview](images/aap-onboarding.png)
 
 The steps for the MVP version of the onboarding process follows:
 
