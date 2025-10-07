@@ -19,7 +19,8 @@ Zoom into this picture for details.
 
 ## People
 
-* You may now have a dedicated service owner for the platform, that person may also be overall service responsible for automation in the organization.
+* **Service owner** - You may now have a dedicated service owner for the platform, that person may also be overall service responsible for automation in the organization.
+* **Solution architects** - In order to speed up both adoption and time-to-market for new automation it is common that organizations hire dedicated solution architects. These people are specialized in challenges related to onboarding, developing automation and scaling and hardening it. Sometimes these people also deliver internal trainings, help organize events and support your community of practice, etc.
 
 ### Community of ...?
 
