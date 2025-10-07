@@ -48,7 +48,7 @@ Processes tightly coupled with your Ansible Automation Platform.
 It's time to improve the onboarding process so that the throughput of new teams can be increased.
 
 An overview of a common onboarding process can be viewed below. Please note that the graphics describes all three advancement levels of onboarding.
-![Overview](images/aap-onboarding.jpg)
+![Overview](images/aap-onboarding.png)
 
 * **Automated onboarding** - In order to speed up the onboarding process, it is key that you automate as much as possible. This will also decrease the risk that something is not properly configured, such as RBAC configuration in AAP. It's important that people do not have to wait to long to get onboarded, as having to wait for long periods when you are motivated to get something done can easily demotivate people.
 

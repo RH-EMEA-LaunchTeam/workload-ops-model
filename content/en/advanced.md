@@ -45,7 +45,7 @@ Processes tightly coupled with your Ansible Automation Platform.
 You will discover that the further you go along your automation journey, the more things will be about people. This is further reflected in your onboarding process, where you build your future success and reduce the time from getting onboarded to a new team delivering business value.
 
 An overview of a common onboarding process can be viewed below. Please note that the graphics describes all three advancement levels of onboarding.
-![Overview](images/aap-onboarding.jpg)
+![Overview](images/aap-onboarding.png)
 
 * **Skill based training** (Onboarding for experienced/un-experienced) There is a specific onboarding process for people who are already experienced with modern development practices and Ansible and Ansible Automation Platform. This allows highly experienced individuals to get started more quickly.
 
