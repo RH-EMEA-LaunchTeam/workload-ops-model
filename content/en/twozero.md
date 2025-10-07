@@ -13,7 +13,7 @@ Once there has been some real degree of success and adoption of the platform, it
 
 Zoom into this picture for details.
 
-![Overview](images/aap-operational-model.jpg)
+![Overview](images/aap-operational-model.png)
 
 ## People
 

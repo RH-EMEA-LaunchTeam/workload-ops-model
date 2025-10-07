@@ -15,7 +15,7 @@ A lot of focus now goes into making sure the platform can grow on an organizatio
 
 Zoom into this picture for details.
 
-![Overview](images/aap-operational-model.jpg)
+![Overview](images/aap-operational-model.png)
 
 ## People
 
