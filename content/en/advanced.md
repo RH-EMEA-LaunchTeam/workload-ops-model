@@ -1,5 +1,5 @@
 ---
-author: "Launch Team"
+author: ["ansible-ssa"]
 title: "Advanced definitions"
 description: "People, process and technology."
 tags: ["advanced"]
