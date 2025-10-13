@@ -1,5 +1,5 @@
 ---
-author: "Launch Team"
+author: ["ansible-ssa"]
 title: "2.0 definitions"
 description: "People, process and technology."
 tags: ["2.0"]
