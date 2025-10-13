@@ -63,7 +63,7 @@ home = ["HTML", "RSS", "JSON"]
 [params]
 env = "production"
 description = "Operational model - Ansible Automation Platform"
-author = "ansible-ssa"
+author = "Ansible Launch Team"
 defaultTheme = "auto"
 ShowShareButtons = false
 ShowReadingTime = false

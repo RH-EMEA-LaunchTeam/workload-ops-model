@@ -1,5 +1,5 @@
 ---
-author: "Launch Team"
+author: "Ansible Launch Team"
 title: "Minimal Viable Product definitions"
 description: "People, process and technology."
 tags: ["mvp"]
