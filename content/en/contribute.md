@@ -1,5 +1,5 @@
 ---
-author: ["ansible-ssa"]
+author: "Launch Team"
 title: "Contributing"
 description: "How to contribute to the AAP Operational Model"
 tags: ["contribution"]
