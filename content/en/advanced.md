@@ -1,5 +1,5 @@
 ---
-author: ["ansible-ssa"]
+author: "Ansible Launch Team"
 title: "Advanced definitions"
 description: "People, process and technology."
 tags: ["advanced"]
@@ -56,7 +56,7 @@ There is also a specific onboarding process for people who do not have experienc
 Processes related to the development of automation.
 
 * **Integrated Development Platform (IDP), ex Backstage** - Your development process leans heavily on an Integrated Development Environment to offload what developers need to know and to speed up the time it takes for someone to become an efficient automation developer.
-* **Complete test coverage (Unit, functional, integration)** - Yes, every line of Ansible automation you are using has complete test coverage. This requires a lot from developers of automation and is therefor not recommended to start with, but after this, you will have supercharged confidence in your automation, as well as simplified who can contribute to automation they did not author.
+* **Complete test coverage (Unit, functional, integration)** - Yes, every line of Ansible automation you are using has complete test coverage. This requires a lot from developers of automation and is therefor not recommended to start with, but after this, you will have supercharged confidence in your automation, as well as simplified who can contribute to automation they did not author: "Ansible Launch Team"
 * **Automated Execution Environments builds** - Execution environments are built automatically and continuously.
 * **Advanced supply chain security** - You know that the code you run in your organization can be trusted. This as you have a process for auditing and signing any code which is not already audited and signed. Private Automation Hub is key in this process.
 * **Infra.controller_configuration** - You have come to the point where it starts to make sense for developers to define the automation created in Ansible Automation Platform as code. That is best done using the [infra.controller_configuration collection](https://galaxy.ansible.com/ui/repo/published/infra/controller_configuration/). Having automation create automation which perhaps creates more automation is a difficult thing to wrap your head around, so this is not something which is advisable if automation maturity is not high.
