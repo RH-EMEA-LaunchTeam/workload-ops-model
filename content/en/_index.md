@@ -4,9 +4,11 @@ Hello and welcome. This is a good practice based operational model for Ansible A
 
 This model covers good practices and should not be read as a list of things you always need to do. Different organizations are different.
 
-The model, which covers people, process, technology, service management and strategy is divided between three different advancement levels (1-3). Access these different levels via the menu on the top of this page.
+The model, which covers people, process, technology, platform management and strategy is divided between three different advancement levels (1-3). Access these different levels via the menu on the top of this page.
 
 It's likely that your best fit is a mix of the different levels (MVP, 2.0, Advanced).
+
+For instructions on how you can benchmark yourself against this model, go to the bottom of this page.
 
 ## 1. Minimal Viable Product (MVP)
 
@@ -32,10 +34,28 @@ This model is open source. The aim of this project is that it is maintained by p
 
 [Get more information about contributing to the model, here.](/contribute/)
 
+## Benchmarking yourself against the model.
+
+You can compare what you have yourself today against this model of good practices. Do so by:
+
+1. [Download the draw.io file to your computer](https://gitlab.com/ansible-ops-model/ansible-ops-model.gitlab.io/-/blob/main/assets/images/aap-operational-model-drawio.drawio.xml?ref_type=heads) - it contains the graphical model.
+
+2. Create a free account on https://www.draw.io
+
+3. Upload the file into draw.io.
+
+4. Using coloring (green for DONE, yellow for PLANNED) to mark what is already done or what you already have planned to do.
+![Overview](images/benchmark.png)
+
+5. Put the resulting gap into the prioritization tab and prioritize the outstanding items.
+![Overview](images/prioritization.png)
+
+6. Use the prioritized outstanding items to inspire you, help prioritize or plan for your platform. If you have no idea how you to do something - [Red Hat consulting can help implement the outstanding items](https://www.redhat.com/en/services/consulting).
+
 ## About us
 
 This initiative was created by the Red Hat EMEA Ansible Launch Team to help customers and partners navigate their journey to automation excellence with the Red Hat Ansible Automation Platform. Through our daily conversations, we've identified recurring patterns for success — and common pitfalls — in adopting Ansible. These insights consistently revolve around three key pillars: People, Processes and Technology.
 
 In the spirit of open collaboration, we've created this resource to share what we've learned. The most important thing to remember is that every organization's path is unique. Please treat everything here as a source of inspiration — a set of proposals to be discussed, not rules to be followed. The ultimate measure of success is what works for you. We provide the ideas; you build the future.
 
-If you want to get in touch, you can find us on LinkedIn: [Magnus Glantz](https://www.linkedin.com/in/magnus-glantz/), [Christian Jung](https://www.linkedin.com/in/cjungcloud).
+If you want to get in touch, you can find us on LinkedIn: [Magnus Glantz](https://www.linkedin.com/in/magnus-glantz/), [Christian Jung](https://www.linkedin.com/in/cjungcloud), [Alessandro Grassi](https://www.linkedin.com/in/alessandrograssi/).
