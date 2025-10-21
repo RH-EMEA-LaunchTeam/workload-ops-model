@@ -36,7 +36,9 @@ This model is open source. The aim of this project is that it is maintained by p
 
 ## Benchmarking yourself against the model.
 
-You can compare what you have yourself today against this model of good practices. Do so by:
+You can compare what you have yourself today against this model of good practices. [Do so by opening this draw.io link.](https://app.diagrams.net/#Uhttps%3A%2F%2Fgitlab.com%2Fansible-ops-model%2Fansible-ops-model.gitlab.io%2F-%2Fraw%2Fmain%2Fassets%2Fimages%2Faap-operational-model-drawio.drawio.xml%3Fref_type%3Dheads#%7B%22pageId%22%3A%22JVPEgFXUjpPdqGMR4ERy%22%7D)
+
+If the link doesn't work, you can also following below instructions.
 
 1. [Download the draw.io file to your computer](https://gitlab.com/ansible-ops-model/ansible-ops-model.gitlab.io/-/blob/main/assets/images/aap-operational-model-drawio.drawio.xml?ref_type=heads) - it contains the graphical model.
 
