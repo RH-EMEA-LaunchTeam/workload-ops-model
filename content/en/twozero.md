@@ -19,9 +19,7 @@ Zoom into this picture for details.
 
 * **Product owner** - We have a person who is overall responsible for our automation platform. This role is commonly called a product or platform owner. This is the person who plans the development and implementation of this very operational model which you are now looking at.
 * **Platform engineers** - This role is called many different things in different organizations. SRE, platform engineers, system engineer, system administrators, etc. These are the people who makes sure that the platform works as it should. They also work together with the product owner to develop the platform. In some cases they are doing all the technical heavy lifting.
-* **Architect for automation** - It may be a good idea to have a dedicated architect who is responsible for your platfor
-m or perhaps even automation more generally. As you scale your platform, have a more dedicated resource which makes sure
- that the platform fits snugly into the overall IT architecture can be very useful.
+* **Architect** - It may be a good idea to have a dedicated architect who is responsible for your platform or perhaps even automation more generally. As you scale your platform, have a more dedicated resource which makes sure that the platform fits snugly into the overall IT architecture can be very useful.
 
 ### Community of practice
 
@@ -70,6 +68,7 @@ Processes related to the development of automation.
 * **CI/CD** - In order to automate your development processes, you need CI/CD. But how do you work with CI/CD?
 * **Ansible best practices** - It's common that you have a standard for how to write a programming language. If you have no idea, perhaps just let ansible-lint decide what is acceptable.
 * **Automation integration process** - This is a very important process. In order to prevent that various people in your organization simply say "NO" to automating something - you need a process. This process will put people who wants to automate, automation experts and typically the corporate security team - in the same room. The process allows for people to raise concerns in an orderly way - and then have those concerns addressed. At the end of the process, something is automated. It's important that this process is backed by the organizations leadership.
+* **Change management** - Mentioned by many as the most important process for automation - the change management process controls any changes performed in the IT landscape. That this process supports automation is a prerequisite for successful large scale automation. It is not uncommon that this process demands various human approval steps, such as a Change Advisory Board (CAB) - and if that is the case, you need to change the process so that automated changes can be allowed. A good tip is to put in some requirements such as having solid testing of automated changes which bypasses human approval. That automated changes are allowed to sidestep heavy manual processes such as a CAB review may motivate more people to automate overall.
 
 ## Technology
 
