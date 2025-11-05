@@ -40,11 +40,11 @@ You can compare what you have yourself today against this model of good practice
 
 If the link doesn't work, you can also following below instructions.
 
-1. [Download the draw.io file to your computer](https://gitlab.com/ansible-ops-model/ansible-ops-model.gitlab.io/-/blob/main/assets/images/aap-operational-model-drawio.drawio.xml?ref_type=heads) - it contains the graphical model.
+1. [Download the draw.io file to your computer](https://gitlab.com/ansible-ops-model/ansible-ops-model.gitlab.io/-/raw/main/assets/images/aap-operational-model-drawio.drawio.xml?ref_type=heads&inline=false) - it contains the graphical model.
 
-2. Create a free account on https://www.draw.io
+2. Create a free account on [https://www.draw.io](https://www.draw.io) or you can [download and install it locally](https://www.drawio.com/).
 
-3. Upload the file into draw.io.
+3. Upload the file into draw.io or open it with your locally installed application.
 
 4. Using coloring (green for DONE, yellow for PLANNED) to mark what is already done or what you already have planned to do.
 ![Overview](images/benchmark.png)
