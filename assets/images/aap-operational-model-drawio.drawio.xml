@@ -36,7 +36,7 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="tNMFG03-JBOrHdrOYTIN-14" value="&lt;font style=&quot;font-size: 27px;&quot;&gt;Process&lt;/font&gt;" style="whiteSpace=wrap;html=1;fillColor=#ffcc99;strokeColor=none;shadow=1;fontFamily=Verdana;" parent="tNMFG03-JBOrHdrOYTIN-13" vertex="1">
-          <mxGeometry x="1590" y="2115" width="120" height="60" as="geometry" />
+          <mxGeometry x="1627" y="2115" width="120" height="60" as="geometry" />
         </mxCell>
         <mxCell id="tNMFG03-JBOrHdrOYTIN-22" value="" style="edgeStyle=orthogonalEdgeStyle;shape=connector;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Verdana;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=classic;" parent="tNMFG03-JBOrHdrOYTIN-13" source="tNMFG03-JBOrHdrOYTIN-16" target="tNMFG03-JBOrHdrOYTIN-21" edge="1">
           <mxGeometry relative="1" as="geometry" />
@@ -244,8 +244,9 @@
         <mxCell id="tNMFG03-JBOrHdrOYTIN-79" value="" style="edgeStyle=orthogonalEdgeStyle;shape=connector;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Verdana;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=classic;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="tNMFG03-JBOrHdrOYTIN-13" source="tNMFG03-JBOrHdrOYTIN-73" target="tNMFG03-JBOrHdrOYTIN-78" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1650" y="1770" />
-              <mxPoint x="1390" y="1770" />
+              <mxPoint x="1687" y="1812" />
+              <mxPoint x="1393" y="1812" />
+              <mxPoint x="1393" y="1630" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -264,7 +265,7 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="tNMFG03-JBOrHdrOYTIN-73" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;AAP platform processes&lt;/font&gt;" style="whiteSpace=wrap;html=1;fillColor=#ffcc99;strokeColor=none;shadow=1;fontFamily=Verdana;" parent="tNMFG03-JBOrHdrOYTIN-13" vertex="1">
-          <mxGeometry x="1590" y="1950" width="120" height="60" as="geometry" />
+          <mxGeometry x="1627" y="1950" width="120" height="60" as="geometry" />
         </mxCell>
         <mxCell id="tNMFG03-JBOrHdrOYTIN-75" value="&lt;font style=&quot;font-size: 17px;&quot;&gt;Manual onboarding&lt;/font&gt;" style="whiteSpace=wrap;html=1;fillColor=#ffcc99;strokeColor=#36393d;shadow=1;fontFamily=Verdana;" parent="tNMFG03-JBOrHdrOYTIN-13" vertex="1">
           <mxGeometry x="1150" y="1760" width="120" height="60" as="geometry" />
@@ -293,8 +294,9 @@
         <mxCell id="tNMFG03-JBOrHdrOYTIN-95" value="" style="edgeStyle=orthogonalEdgeStyle;shape=connector;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Verdana;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=classic;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" parent="tNMFG03-JBOrHdrOYTIN-13" source="tNMFG03-JBOrHdrOYTIN-73" target="tNMFG03-JBOrHdrOYTIN-94" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1650" y="1763" />
-              <mxPoint x="1417" y="1763" />
+              <mxPoint x="1681" y="1950" />
+              <mxPoint x="1681" y="1795" />
+              <mxPoint x="1417" y="1795" />
               <mxPoint x="1417" y="1531" />
               <mxPoint x="1332" y="1531" />
             </Array>
@@ -316,7 +318,7 @@
           <mxGeometry x="1272" y="1395" width="120" height="60" as="geometry" />
         </mxCell>
         <mxCell id="tNMFG03-JBOrHdrOYTIN-96" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;Service Level Agreement&lt;/font&gt;" style="whiteSpace=wrap;html=1;fillColor=#ffcc99;strokeColor=none;shadow=1;fontFamily=Verdana;" parent="tNMFG03-JBOrHdrOYTIN-13" vertex="1">
-          <mxGeometry x="1590" y="1288" width="120" height="60" as="geometry" />
+          <mxGeometry x="1663" y="1354" width="120" height="60" as="geometry" />
         </mxCell>
         <mxCell id="tNMFG03-JBOrHdrOYTIN-98" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;Feature planning&lt;/font&gt;" style="whiteSpace=wrap;html=1;fillColor=#ffcc99;strokeColor=none;shadow=1;fontFamily=Verdana;" parent="tNMFG03-JBOrHdrOYTIN-13" vertex="1">
           <mxGeometry x="1155" y="1929" width="120" height="60" as="geometry" />
@@ -654,7 +656,7 @@
         <mxCell id="tNMFG03-JBOrHdrOYTIN-211" value="" style="edgeStyle=orthogonalEdgeStyle;shape=connector;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Verdana;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=classic;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" parent="tNMFG03-JBOrHdrOYTIN-100" source="waGYJjYfIBIJ37HA3l-_-42" target="tNMFG03-JBOrHdrOYTIN-210" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="xs0xXB2viN3mlYMhzgGn-1" value="" style="curved=1;endArrow=classic;html=1;rounded=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=0.033;exitY=0.633;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="tNMFG03-JBOrHdrOYTIN-100" source="tNMFG03-JBOrHdrOYTIN-98" target="tNMFG03-JBOrHdrOYTIN-210">
+        <mxCell id="xs0xXB2viN3mlYMhzgGn-1" value="" style="curved=1;endArrow=classic;html=1;rounded=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=0.033;exitY=0.633;exitDx=0;exitDy=0;exitPerimeter=0;" parent="tNMFG03-JBOrHdrOYTIN-100" source="tNMFG03-JBOrHdrOYTIN-98" target="tNMFG03-JBOrHdrOYTIN-210" edge="1">
           <mxGeometry width="50" height="50" relative="1" as="geometry">
             <mxPoint x="1095" y="1990.6098492462313" as="sourcePoint" />
             <mxPoint x="983.704176767827" y="1882.9964611428466" as="targetPoint" />
