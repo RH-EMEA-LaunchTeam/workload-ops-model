@@ -1,7 +1,7 @@
 # Vendored: OMA Workshop Tool
 
 This directory is an adapted copy of the **Operational Model for Ansible (OMA) Workshop Tool**
-by the Red Hat EMEA Ansible Launch Team (Logan Brooks and contributors).
+by the Red Hat EMEA Ansible Launch Team.
 
 - Upstream: https://github.com/ansible-ops-model/oma-workshop
 - Pinned commit: `33d7070c93e9dd6161816cebb73d1efbb4aad660` (v5.0.0)
@@ -53,6 +53,8 @@ by the Red Hat EMEA Ansible Launch Team (Logan Brooks and contributors).
     `reliance-map/assets/rm-app.js` imports it on load (`?from=workshop`) and now also keeps notes.
     Snapshot file import still works for sharing between machines.
     Imported cards are spaced 170px apart (was 100, cards overlapped) and no longer repeat the area name.
+  - **Note box** grows with its content (no manual resizing). Typing no longer loses focus: the
+    delayed refresh after typing redraws only the view (for the ✎ marker), not the drawer.
 - `reliance-map/`: rebranded OMA → WOM, storage key `wom_reliance_map`, neutral sample item text.
 
 ## Pulling upstream fixes

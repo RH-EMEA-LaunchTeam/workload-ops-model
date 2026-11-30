@@ -8,9 +8,9 @@ Maintained by the Red Hat EMEA Launch Team.
 
 ## Credits
 
-This project is a fork of the [Operational Model for Ansible Automation Platform](https://gitlab.com/ansible-ops-model/ansible-ops-model.gitlab.io) by the Red Hat EMEA Ansible Launch Team (Magnus Glantz, Christian Jung, Alessandro Grassi and contributors), whose structure and site we gratefully reuse. Its git history is preserved here.
+This project is a fork of the [Operational Model for Ansible Automation Platform](https://gitlab.com/ansible-ops-model/ansible-ops-model.gitlab.io) by the Red Hat EMEA Ansible Launch Team, whose structure and site we gratefully reuse. Its git history is preserved here.
 
-The workshop tool and Reliance Map in `static/workshop/` are adapted from the [OMA Workshop Tool](https://github.com/ansible-ops-model/oma-workshop) by the Red Hat EMEA Ansible Launch Team (Logan Brooks and contributors), licensed under Apache-2.0. See `static/workshop/LICENSE`, `NOTICE` and `UPSTREAM.md`.
+The workshop tool and Reliance Map in `static/workshop/` are adapted from the [OMA Workshop Tool](https://github.com/ansible-ops-model/oma-workshop) by the Red Hat EMEA Ansible Launch Team, licensed under Apache-2.0. See `static/workshop/LICENSE`, `NOTICE` and `UPSTREAM.md`.
 
 The capability grid draws on the [CNCF Secure Software Factory](https://github.com/cncf/tag-security/blob/main/community/assessments/Use-Case-Secure-Software-Factory/secure-software-factory.md) reference architecture.
 
