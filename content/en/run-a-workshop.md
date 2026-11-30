@@ -10,6 +10,7 @@ The **WOM Workshop Tool** is an interactive tree of every capability in the mode
 
 ## What it does
 
+* **Two views.** A **grid** with the same layout as the model overview, or a **tree**. Card colours always show the maturity level, and tags appear as small badges, so the picture stays readable as you go.
 * **Guidance for every capability.** Click a capability to open it in the side panel, which shows its description and **three discussion prompts**, so you can run a session outside your own speciality.
 * **Tag and take notes.** Tag each capability as *Have this*, *Planned*, *Risk*, *Not considered* or *Not relevant*, and capture the customer's own words in a note. Walk the whole model with the keyboard (↓ for the next capability, 1–5 to tag). A progress bar shows how much has been discussed.
 * **Custom topics.** Add organisation-specific capabilities that are not in the base model.

@@ -91,11 +91,11 @@ button.on{background:var(--rh-black);color:var(--rh-white);border-color:var(--rh
 .coverage-pct{font-family:var(--rh-font-display);font-size:20px;font-weight:700;color:var(--rh-black)}
 .coverage-track{display:flex;height:12px;border-radius:6px;background:var(--rh-gray-100);overflow:hidden}
 .coverage-seg{height:100%;transition:width .25s}
-.seg-done{background:var(--rh-green)}
-.seg-plan{background:#F0AB00}
-.seg-risk{background:#C9590C}
-.seg-gap{background:#007A6F}
-.seg-na{background:#6A6E73}
+.seg-done{background:#3E8635}
+.seg-plan{background:#3C3F42}
+.seg-risk{background:#EC7A08}
+.seg-gap{background:#009596}
+.seg-na{background:#C7C7C7}
 .seg-recl{background:var(--rh-gray-dark)}
 .coverage-sub{font-size:11px;color:var(--rh-gray-mid);margin-top:7px;display:flex;gap:12px;flex-wrap:wrap}
 .coverage-sub span{display:flex;align-items:center;gap:4px}
@@ -325,7 +325,40 @@ tr.r-mvp{background:#FDF7EE} tr.r-20{background:#EEF3FB} tr.r-adv{background:#FE
 .view-hint a{color:var(--rh-blue)}
 .pri-list{max-height:none}
 .pri-note{font-size:11px;color:var(--rh-gray-dark);margin-top:2px;white-space:pre-wrap}
-@media print{.wb-bar,.assess-bar,.drawer{display:none!important}.assess-body{height:auto}.assess-body .tree-wrap{overflow:visible}}
+/* status badge (shared) */
+.sb{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;color:#fff;font-size:10px;font-weight:700;font-style:normal;line-height:1;flex-shrink:0}
+.mini-legend span{display:inline-flex;align-items:center;gap:4px}
+.st .sb{width:18px;height:18px}
+.st.on{font-weight:600;border-color:var(--rh-black)!important;background:var(--rh-gray-100)!important;color:var(--rh-black)!important}
+.tree-wrap[hidden],.grid-wrap[hidden]{display:none!important}
+/* grid view: same layout as the site's overview */
+.grid-wrap{flex:1;overflow:auto;background:var(--rh-white);border:1px solid var(--rh-gray-200);border-radius:var(--rh-radius);padding:14px}
+.g-flow{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-bottom:14px;min-width:1100px}
+.gf-step{position:relative;background:var(--rh-gray-100);padding:6px 8px;text-align:center;font-size:11px}
+.gf-step strong{display:block;font-size:12px}
+.gf-step span{color:var(--rh-gray-mid)}
+.gf-step:not(:last-child)::after{content:"→";position:absolute;right:-14px;top:50%;transform:translateY(-50%);color:var(--rh-gray-mid)}
+.g-grid{display:flex;gap:8px;min-width:1100px}
+.g-sec{display:flex;flex-direction:column;flex:1 1 0}
+.g-cols{display:flex;gap:3px;flex:1;align-items:flex-end}
+.g-col{display:flex;flex-direction:column;gap:3px;flex:1 1 0;min-width:84px}
+.g-colname{background:#3C3F42;color:#fff;font-weight:600;font-size:11px;text-align:center;padding:5px 4px;margin-top:2px}
+.g-secname{background:#EE0000;color:#fff;font-weight:700;font-size:12px;text-align:center;padding:6px;margin-top:3px}
+.g-threat{text-align:center;color:var(--rh-gray-mid);font-size:10px;margin-top:4px;text-transform:uppercase;letter-spacing:.05em}
+.gc{position:relative;min-height:44px;padding:8px 6px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11.5px;font-weight:500;cursor:pointer;transition:filter .12s,opacity .12s}
+.gc:hover{filter:brightness(.93)}
+.gc.lmvp{background:#F9E0A2;color:#795600}
+.gc.l20{background:#BEE1F4;color:#004080}
+.gc.ladv{background:#F4C5BE;color:#7D1007}
+.gc.custom{background:#E8DAFF;color:#2A185A}
+.gc.t-na{opacity:.35}
+.gc.dim{opacity:.18}
+.gc.hit{outline:2px solid var(--rh-black);outline-offset:-2px}
+.gc.sel{outline:3px solid var(--rh-black);outline-offset:1px;z-index:1}
+.gc-star{color:#151515}
+.gc-badge{position:absolute;top:-5px;right:-5px;border:2px solid #fff;width:19px;height:19px;z-index:2}
+.gc-marks{position:absolute;bottom:2px;right:4px;font-size:10px;color:#6753AC}
+@media print{.wb-bar,.assess-bar,.drawer{display:none!important}.grid-wrap{overflow:visible;border:none}.assess-body{height:auto}.assess-body .tree-wrap{overflow:visible}}
 </style>
 </head>
 <body>
@@ -412,7 +445,11 @@ tr.r-mvp{background:#FDF7EE} tr.r-20{background:#EEF3FB} tr.r-adv{background:#FE
 <!-- Assess -->
 <section class="wb-view" id="view-assess">
   <div class="assess-bar">
-    <div class="seg">
+    <div class="seg seg-view">
+      <button class="vm-btn" data-vm="grid" onclick="setViewMode('grid')">▦ Grid</button>
+      <button class="vm-btn" data-vm="tree" onclick="setViewMode('tree')">⌥ Tree</button>
+    </div>
+    <div class="seg tree-only">
       <button class="vbtn on" onclick="setLvl(1,this)">Pillars</button>
       <button class="vbtn" onclick="setLvl(2,this)">Groups</button>
       <button class="vbtn" onclick="setLvl(99,this)">All topics</button>
@@ -430,12 +467,16 @@ tr.r-mvp{background:#FDF7EE} tr.r-20{background:#EEF3FB} tr.r-adv{background:#FE
       <span><i style="background:#BEE1F4;border-color:#0066CC"></i>2.0</span>
       <span><i style="background:#F4C5BE;border-color:#C9190B"></i>Advanced</span>
       <span class="ml-sep"></span>
-      <span title="Have this">✓</span><span title="Planned">◑</span><span title="Risk">⚠</span><span title="Not considered">?</span><span title="Not relevant">⊘</span>
-      <span class="ml-hint">tagged topics turn green / yellow / orange / teal / grey</span>
+      <span><b class="sb" style="background:#3E8635">✓</b>Have</span>
+      <span><b class="sb" style="background:#3C3F42">◑</b>Planned</span>
+      <span><b class="sb" style="background:#EC7A08">!</b>Risk</span>
+      <span><b class="sb" style="background:#009596">?</b>Not considered</span>
+      <span><b class="sb" style="background:#8A8D90">–</b>Not relevant (faded)</span>
     </div>
   </div>
   <div class="assess-body">
     <div class="tree-wrap"><svg id="sv" style="display:block;min-width:200px"></svg></div>
+    <div class="grid-wrap" id="gridWrap" hidden></div>
     <aside class="drawer" id="drawer"></aside>
   </div>
 </section>
@@ -511,7 +552,7 @@ tr.r-mvp{background:#FDF7EE} tr.r-20{background:#EEF3FB} tr.r-adv{background:#FE
     <div style="font-size:13px;line-height:1.7;color:var(--rh-gray-dark);max-height:60vh;overflow-y:auto">
       <p style="margin-bottom:12px">Benchmark an organisation against the <a href="https://rh-emea-launchteam.github.io/workload-ops-model/" target="_blank" style="color:var(--rh-blue)">Workload Operational Model</a>, then prioritise what to work on next.</p>
       <p style="font-weight:700;margin:12px 0 4px">1. Assess</p>
-      <p>Click a <strong>pillar or group</strong> to expand it. Click a <strong>topic</strong> to open it in the side panel, which shows its description, discussion prompts and the tagging buttons. Aim to tag every topic. The progress bar at the top shows how far you are.</p>
+      <p>Switch between the <strong>Grid</strong> view (the same layout as the model overview) and the <strong>Tree</strong> view. In the tree, click a <strong>pillar or group</strong> to expand it. Click a <strong>topic</strong> to open it in the side panel, which shows its description, discussion prompts and the tagging buttons. Aim to tag every topic. The progress bar at the top shows how far you are.</p>
       <ul style="margin:6px 0 6px 18px">
         <li><strong>✓ Have this</strong>: already in place</li>
         <li><strong>◑ Planned</strong>: on the roadmap</li>
@@ -519,6 +560,7 @@ tr.r-mvp{background:#FDF7EE} tr.r-20{background:#EEF3FB} tr.r-adv{background:#FE
         <li><strong>? Not considered</strong>: never thought about, a real gap</li>
         <li><strong>⊘ Not relevant</strong>: discussed and deliberately out of scope</li>
       </ul>
+      <p>The card colour always shows the topic's maturity level. The tag appears as a round badge in the corner, and <strong>Not relevant</strong> topics fade out.</p>
       <p>Use the <strong>note</strong> for the customer's own words, and for any disagreement with the topic's maturity level. That feedback helps improve the model.</p>
       <p style="font-weight:700;margin:12px 0 4px">2. Prioritise</p>
       <p>The <strong>Prioritise</strong> tab lists the gaps. Drag them into order, then sequence them by dependency in the <strong>Reliance Map</strong>.</p>
@@ -614,7 +656,15 @@ tr.r-mvp{background:#FDF7EE} tr.r-20{background:#EEF3FB} tr.r-adv{background:#FE
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
 <script>
-let GUIDE, BASE_DATA;
+let GUIDE, BASE_DATA, META = {};
+// WOM: status is shown as a badge; the card fill always stays the level colour
+const STATUS_STYLE = {
+  done:    {c:'#3E8635', i:'✓', l:'Have this'},
+  planned: {c:'#3C3F42', i:'◑', l:'Planned'},
+  risk:    {c:'#EC7A08', i:'!', l:'Risk'},
+  gap:     {c:'#009596', i:'?', l:'Not considered'},
+  na:      {c:'#8A8D90', i:'–', l:'Not relevant'}
+};
 
 
 // ─── Palette ──────────────────────────────────────────────────────────────
@@ -763,11 +813,6 @@ function nodePath(d){
 }
 function getColor(d){
   const ann=ANN[nodePath(d)];
-  if(ann==='done')return PAL.done;
-  if(ann==='planned')return PAL.planned;
-  if(ann==='risk')return PAL.risk;
-  if(ann==='na')return PAL.na;
-  if(ann==='gap')return PAL.gap;
   if(d.data.custom)return PAL.custom;
   const t=d.data.type;
   if(t==='root')return PAL.root;
@@ -1231,7 +1276,9 @@ function selectNode(d, opts) {
   selectedNode = d;
   draw();
   if (opts && opts.scroll) {
-    const g=[...document.querySelectorAll('#sv g.nd')].find(n=>{const x=d3.select(n).datum();return x&&nodePath(x)===nodePath(d);});
+    let g;
+    if (VIEW_MODE==='grid') g=[...document.querySelectorAll('#gridWrap .gc')].find(n=>n.dataset.path===nodePath(d));
+    else g=[...document.querySelectorAll('#sv g.nd')].find(n=>{const x=d3.select(n).datum();return x&&nodePath(x)===nodePath(d);});
     if (g) g.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
   }
 }
@@ -1239,7 +1286,7 @@ function deselectNode() {
   selectedNode = null;
   draw();
 }
-const STATUS_BTNS=[['done','✓','Have this'],['planned','◑','Planned'],['risk','⚠','Risk'],['gap','?','Not considered'],['na','⊘','Not relevant']];
+const STATUS_BTNS=['done','planned','risk','gap','na'].map(k=>[k,STATUS_STYLE[k].i,STATUS_STYLE[k].l]);
 function renderDrawer(){
   const el=document.getElementById('drawer');
   if(!el)return;
@@ -1249,7 +1296,7 @@ function renderDrawer(){
       <h3>Select a topic</h3>
       <p>Click a pillar or group to expand it, then click a topic to see its description and discussion prompts and to tag it.</p>
       <p>Tip: select the first topic and use <kbd>↓</kbd> to walk through the model, tagging each topic with <kbd>1</kbd>–<kbd>5</kbd>.</p>
-      <p class="dr-small">Tags: ✓ Have this · ◑ Planned · ⚠ Risk · ? Not considered · ⊘ Not relevant</p></div>`;
+      <p class="dr-small">The card colour shows the maturity level. A round badge shows the tag.</p></div>`;
     return;
   }
   const key=nodePath(d), ann=ANN[key], teams=TEAMS[key]||[];
@@ -1264,7 +1311,7 @@ function renderDrawer(){
     ${others.length?`<p class="dr-dup">⚠ Also appears under ${others.map(o=>escHtml([o.pillar,o.group].filter(Boolean).join(' › '))).join('; ')}.</p>`:''}
     ${guide.prompts&&guide.prompts.length?`<div class="dr-label">Discussion prompts</div><ul class="dr-prompts">${guide.prompts.map(p=>`<li>${escHtml(p)}</li>`).join('')}</ul>`:''}
     <div class="dr-label">Status</div>
-    <div class="dr-status">${STATUS_BTNS.map(([k,i,l],n)=>`<button class="st st-${k}${ann===k?' on':''}" onclick="selAction('${k}')" title="Key ${n+1}"><span>${i}</span>${l}<kbd>${n+1}</kbd></button>`).join('')}
+    <div class="dr-status">${STATUS_BTNS.map(([k,i,l],n)=>`<button class="st st-${k}${ann===k?' on':''}" onclick="selAction('${k}')" title="Key ${n+1}"><span class="sb" style="background:${STATUS_STYLE[k].c}">${i}</span>${l}<kbd>${n+1}</kbd></button>`).join('')}
       ${ann?`<button class="st st-clear" onclick="selAction('clear')" title="Key 0">Clear<kbd>0</kbd></button>`:''}</div>
     <div class="dr-label">Note</div>
     <textarea class="dr-note" id="drNote" placeholder="Customer's own words, evidence, or a different view on the level…" oninput="onNoteInput(this.value)">${escHtml(NOTES[key]||'')}</textarea>
@@ -1665,10 +1712,6 @@ var draw = function(){
       .on('mouseleave',()=>{clearTimeout(ttTimer);hideTooltip();})
       .on('mouseover',function(){d3.select(this).select('.nr').attr('opacity',0.8);})
       .on('mouseout',function(){d3.select(this).select('.nr').attr('opacity',1);});
-    if(isAnn){
-      ng.append('rect').attr('x',-2).attr('y',-2).attr('width',NW+4).attr('height',NH+4).attr('rx',7)
-        .attr('fill','none').attr('stroke',c.s).attr('stroke-width',2).attr('opacity',0.35).attr('pointer-events','none');
-    }
     if(isSel){
       ng.append('rect').attr('x',-4).attr('y',-4).attr('width',NW+8).attr('height',NH+8).attr('rx',8)
         .attr('fill','none').attr('stroke','#0066CC').attr('stroke-width',2).attr('stroke-dasharray','5,3').attr('pointer-events','none');
@@ -1682,7 +1725,7 @@ var draw = function(){
     const isBig=d.data.type==='root'||d.data.type==='pillar';
     const lines=wrapName(d.data.name);
     const fs=isBig?12:11,fw=isBig?500:400;
-    const badgeW=isAnn?12:0,indW=canExpand?14:0;
+    const badgeW=0,indW=canExpand?14:0;
     const cx=(NW+badgeW-indW)/2;
     if(lines.length===1){
       ng.append('text').attr('x',cx).attr('y',NH/2).attr('text-anchor','middle').attr('dominant-baseline','middle')
@@ -1694,10 +1737,12 @@ var draw = function(){
       t.append('tspan').attr('x',cx).attr('y',NH/2-gap/2+1).text(lines[0]);
       t.append('tspan').attr('x',cx).attr('dy',gap).text(lines[1]);
     }
-    if(isAnn){
-      const icon=ann==='done'?'✓':ann==='planned'?'◑':ann==='risk'?'⚠':ann==='gap'?'?':ann==='na'?'⊘':'↕';
-      ng.append('text').attr('x',6).attr('y',NH/2+1).attr('dominant-baseline','middle')
-        .attr('font-size',10).attr('font-weight',500).attr('fill',c.s).attr('pointer-events','none').text(icon);
+    if(isAnn && STATUS_STYLE[ann]){
+      const st=STATUS_STYLE[ann];
+      ng.append('circle').attr('cx',NW-2).attr('cy',2).attr('r',8).attr('fill',st.c).attr('stroke','#fff').attr('stroke-width',2).attr('pointer-events','none');
+      ng.append('text').attr('x',NW-2).attr('y',2.5).attr('text-anchor','middle').attr('dominant-baseline','middle')
+        .attr('font-size',9).attr('font-weight',700).attr('fill','#fff').attr('pointer-events','none').text(st.i);
+      if(ann==='na') ng.attr('opacity',0.4);
     }
     // Hover dot for topics with guide (top-right for leaves, top-left for groups so it doesn't clash with the expand indicator)
     if(hasGuide&&d.data.type==='group'&&d.depth>0){
@@ -1731,9 +1776,63 @@ var draw = function(){
   });
 }
 
-// WOM: keep the drawer in sync with every redraw
+// ─── Grid view (WOM) ──────────────────────────────────────────────────────
+let VIEW_MODE = localStorage.getItem('wom_view_mode') || 'grid';
+function setViewMode(m){
+  VIEW_MODE = m;
+  try { localStorage.setItem('wom_view_mode', m); } catch(e){}
+  applyViewMode();
+  draw();
+  if (searchTerm) highlightSearch();
+}
+function applyViewMode(){
+  document.querySelectorAll('.vm-btn').forEach(b=>b.classList.toggle('on', b.dataset.vm===VIEW_MODE));
+  document.querySelector('.tree-wrap').hidden = VIEW_MODE!=='tree';
+  document.getElementById('gridWrap').hidden = VIEW_MODE!=='grid';
+  document.querySelectorAll('.tree-only').forEach(e=>e.style.display = VIEW_MODE==='tree' ? '' : 'none');
+}
+function gridCard(d){
+  const key=nodePath(d), ann=ANN[key], st=STATUS_STYLE[ann];
+  const lvl=d.data.custom?'custom':(d.data.level==='2.0'?'l20':d.data.level==='advanced'?'ladv':'lmvp');
+  const sel=selectedNode&&nodePath(selectedNode)===key;
+  const name=d.data.name;
+  const teams=TEAMS[key]||[];
+  let dim=false;
+  if(searchTerm && !name.toLowerCase().includes(searchTerm)) dim=true;
+  if(TEAM_FILTER){ const m = TEAM_FILTER==='unassigned' ? !teams.length : teams.includes(TEAM_FILTER); if(!m) dim=true; }
+  const marks=[NOTES[key]?'✎':'', MAPPED[key]?'⑂':''].filter(Boolean).join(' ');
+  return `<div class="gc ${lvl}${ann?' t-'+ann:''}${sel?' sel':''}${dim?' dim':''}${searchTerm&&!dim?' hit':''}" data-path="${escHtml(key)}" onclick="selectByPath(this.dataset.path)" title="${escHtml(name)}">`+
+    `<span class="gc-name">${escHtml(name)}${d.data.readiness?'<span class="gc-star"> ★</span>':''}</span>`+
+    (marks?`<span class="gc-marks">${marks}</span>`:'')+
+    (st?`<span class="sb gc-badge" style="background:${st.c}" title="${st.l}">${st.i}</span>`:'')+
+    `</div>`;
+}
+function renderGrid(){
+  const el=document.getElementById('gridWrap');
+  if(!el||!ROOT)return;
+  const kids=n=>[...(n.children||[]),...(n._children||[])];
+  const flow=(META.flow||[]).map(f=>`<div class="gf-step"><strong>${escHtml(f.name)}</strong><span>${escHtml(f.tagline)}</span></div>`).join('');
+  const sections=kids(ROOT).map(p=>{
+    const groups=kids(p).filter(c=>c.data.type==='group');
+    const loose=kids(p).filter(c=>c.data.type!=='group');
+    const cols=groups.map(g=>({name:g.data.name,topics:kids(g)}));
+    if(loose.length) cols.push({name:groups.length?'Other':p.data.name,topics:loose,noLabel:!groups.length});
+    const colsHtml=cols.map(c=>`<div class="g-col">${c.topics.map(gridCard).join('')}${c.noLabel?'':`<div class="g-colname">${escHtml(c.name)}</div>`}</div>`).join('');
+    const threat=(META.threats||{})[p.data.name];
+    return `<section class="g-sec" style="flex-grow:${Math.max(1,cols.length)}"><div class="g-cols">${colsHtml}</div>`+
+      `<div class="g-secname">${escHtml(p.data.name)}</div>${threat?`<div class="g-threat">${escHtml(threat)}</div>`:''}</section>`;
+  }).join('');
+  el.innerHTML = (flow?`<div class="g-flow">${flow}</div>`:'') + `<div class="g-grid">${sections}</div>`;
+}
+function selectByPath(p){
+  let found=null;
+  eachAll(ROOT,d=>{ if(!found && nodePath(d)===p) found=d; });
+  if(found) selectNode(found);
+}
+
+// WOM: keep the drawer in sync with every redraw; render the active view
 const _drawTree = draw;
-draw = function(){ _drawTree(); renderDrawer(); };
+draw = function(){ if (VIEW_MODE==='grid') renderGrid(); else _drawTree(); renderDrawer(); };
 
 // ─── Search ───────────────────────────────────────────────────────────────
 let searchTerm = '';
@@ -1772,6 +1871,13 @@ function clearSearch() {
 function highlightSearch() {
   if (!searchTerm) return;
   let count = 0;
+  if (VIEW_MODE==='grid') {
+    count = document.querySelectorAll('#gridWrap .gc.hit').length;
+    const sc0 = document.getElementById('searchCount');
+    sc0.style.display = 'inline';
+    sc0.textContent = count === 0 ? 'No matches' : count + ' match' + (count !== 1 ? 'es' : '');
+    return;
+  }
   document.querySelectorAll('#sv g.nd').forEach(g => {
     const d = d3.select(g).datum();
     if (!d) return;
@@ -1931,8 +2037,10 @@ document.getElementById('landing').addEventListener('drop', e => {
   const text = await res.text();
   const data = jsyaml.load(text);
   GUIDE = data.tooltips;
+  META = data.meta || {};
   BASE_DATA = data.tree;
   initPillarGroups(BASE_DATA);
+  applyViewMode();
   loadState();
   buildRoot();
   draw();

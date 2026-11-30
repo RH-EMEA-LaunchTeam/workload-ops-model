@@ -14,6 +14,7 @@
   </div>
   <div class="wom-grid">
     {{- range $d.sections }}
+    {{- $secName := .name }}
     <section class="wom-section wom-sec-{{ .id }}">
       <div class="wom-cols">
         {{- range .columns }}
@@ -24,7 +25,7 @@
             {{ .name }}{{ if .readiness }} <span class="wom-star" aria-label="readiness threshold">★</span>{{ end }}
           </div>
           {{- end }}
-          <div class="wom-col-name">{{ .name }}</div>
+          {{- if ne .name $secName }}<div class="wom-col-name">{{ .name }}</div>{{ end }}
         </div>
         {{- end }}
       </div>

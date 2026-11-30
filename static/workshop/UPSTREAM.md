@@ -36,6 +36,13 @@ by the Red Hat EMEA Ansible Launch Team (Logan Brooks and contributors).
   - **Horizontal tree** (left to right), wider nodes, badges (note / mapped / team) to the right
     of topics. Hover tooltips are kept only for pillars and groups.
   - Fixed upstream bug: `this.node is not a function` in the SVG click handler.
+  - **Status vs level colours:** the card fill always shows the level. The status is a round
+    corner badge (green ✓ have, dark ◑ planned, orange ! risk, teal ? not considered), and
+    "not relevant" fades the card. The progress bar and drawer use the same status palette.
+  - **Grid view** (default, toggle **Grid | Tree**, remembered in `wom_view_mode`). It uses the
+    same layout as the site's overview: flow strip, columns stacked by level, dark area bars,
+    red section bars, threat labels and ★ readiness markers. It relies on the extra `meta` block
+    (flow, levels, threats) and the `readiness` flag that Hugo adds to `data.yaml`.
 - `reliance-map/`: rebranded OMA → WOM, storage key `wom_reliance_map`, neutral sample item text.
 
 ## Pulling upstream fixes
