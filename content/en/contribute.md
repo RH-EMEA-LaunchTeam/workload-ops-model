@@ -1,53 +1,45 @@
 ---
-author: "Ansible Launch Team"
 title: "Contributing"
-description: "How to contribute to the AAP Operational Model"
+description: "How to contribute to the Workload Operational Model"
 tags: ["contribution"]
 ---
 
 # Contribute to the model!
 
-This operational model is open source. The aim of this project is that it is maintained by people who have first hand experience with that works, and what does not work. If you thought this model was very useful, please consider contributing to it.
+This model is open source and should be maintained by people with first-hand experience of what works and what does not.
 
-## Who can contribute?
+## Contributing via GitHub issues
 
-Anyone is allowed to contribute. As this project is about an operational model for a central Ansible Automation Platform, it's suitable that you have some experience with a successful implementation.
+Missing a capability, disagree with a level, or have a better description? [Open an issue](https://github.com/RH-EMEA-LaunchTeam/workload-ops-model/issues).
 
-## How do you contribute?
+## Contributing via pull request
 
-There are many ways you can contribute to this model which does not include writing any code.
+The site is generated with [Hugo](https://gohugo.io/). **All capabilities live in one file:** [`data/capabilities.yaml`](https://github.com/RH-EMEA-LaunchTeam/workload-ops-model/blob/main/data/capabilities.yaml). The overview grid, the MVP / 2.0 / Advanced pages **and the workshop tool** are generated from it.
 
-### Contributing content via GitLab issues
+To add or move a capability, edit its entry:
 
-If there is something missing, you can create an Issue, [by clicking on "New Issue", here](https://gitlab.com/ansible-ops-model/ansible-ops-model.gitlab.io/-/issues).
+```yaml
+- name: Artifact Signing
+  level: twozero        # mvp | twozero | advanced
+  readiness: true       # optional: part of the readiness threshold
+  desc: Every artifact and image is signed at build time.
+  prompts:              # three open questions for facilitators (workshop tool)
+    - "Are artifacts and images signed at build time?"
+    - "Who manages the signing keys, and what happens if a key is compromised?"
+    - "Is anything checking those signatures before deployment?"
+```
 
-If you do not have a GitLab account, you can connect your GitHub account to GitLab, simplifying the process of getting access.
+Guidelines:
 
-### Contributing content via git
+* **Capabilities, not tools.** No product or vendor names. Open standards (SBOM, SLSA, SPDX, CycloneDX) are fine.
+* Keep descriptions to one or two sentences.
+* Explain in the pull request why a capability belongs at its level, ideally with a field example.
 
-This webpage is generated using a so called static page generator, named Hugo. It turns .md files into the static web pages of this site. So contributing is not more difficult than contributing a change to one of these .md files.
+Narrative text lives in the `.md` files in `content/en/`. The workshop tool code lives in `static/workshop/` (see `UPSTREAM.md` there before changing it).
 
-Follow below guide to create your first contribution:
+## Preview locally
 
-1. [Access the projects git repository, here: https://gitlab.com/ansible-ops-model/ansible-ops-model.gitlab.io](https://gitlab.com/ansible-ops-model/ansible-ops-model.gitlab.io)
-
-2. Contribute changes in the form of a pull request including changes to the .md files which maps to the part of the operational model which you want to contribute to.
-
-    * [The MVP definition of the Operational Model is located in the mvp.md file, in the content/en folder.](https://gitlab.com/ansible-ops-model/ansible-ops-model.gitlab.io/-/blob/main/content/en/mvp.md?ref_type=heads&plain=1)
-    * [The 2.0 definitions of the Operational Model is located in the twozero.md file, in the content/en folder.](https://gitlab.com/ansible-ops-model/ansible-ops-model.gitlab.io/-/blob/main/content/en/twozero.md?ref_type=heads&plain=1)
-    * [The Advanced definitions of the Operational Model is located in the advanced.md file, in the content/en folder.](https://gitlab.com/ansible-ops-model/ansible-ops-model.gitlab.io/-/blob/main/content/en/advanced.md?ref_type=heads&plain=1)
-
-3. If you want to contribute brand new items in the model, we use draw.io to generate it. So to contribute:
-
-* Create a free account on [https://www.draw.io](https://www.drawio.com)
-* [Download the draw.io XML file available here](https://gitlab.com/ansible-ops-model/ansible-ops-model.gitlab.io/-/blob/main/assets/images/aap-operational-model-drawio.drawio.xml?ref_type=heads).
-* Import the XML file.
-* Make your changes.
-* Export our both the XML file and a PNG file which you add to your pull request.
-* Done
-
-4.If you want to add graphics, [put images here, in the assets/images folder](https://gitlab.com/ansible-ops-model/ansible-ops-model.gitlab.io/-/tree/main/assets/images?ref_type=heads). And refer to them as such:
-
-```markdown
-![Overview](images/aap-operational-model.jpg)
+```shell
+hugo mod get -u github.com/adityatelange/hugo-PaperMod
+hugo server
 ```

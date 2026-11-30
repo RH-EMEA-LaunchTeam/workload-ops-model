@@ -1,153 +1,42 @@
-# Operational Model for Red Hat Ansible Automation Platform
-This repository is maintained by the Red Hat EMEA Launch team, a group of technology adoption specialists. 
+# Workload Operational Model
 
-It's available at: https://ansible-ops-model.gitlab.io/
+A capability-based, **tool-agnostic** operational model for delivering software securely and fast, from source code to production. It is organised in three maturity levels (MVP, 2.0, Advanced) across platform, supply chain, deployment, people and process.
 
-## GitLab CI/CD
+Rendered site: https://rh-emea-launchteam.github.io/workload-ops-model/
 
-This project's static Pages are built by [GitLab CI/CD](https://about.gitlab.com/stages-devops-lifecycle/continuous-integration/),
-following the steps defined in [`.gitlab-ci.yml`](.gitlab-ci.yml).
+Maintained by the Red Hat EMEA Launch Team.
 
-## Set `baseURL` in `config.toml`
+## Credits
 
-Update the `baseURL` setting in your `config.toml` file from "https://pages.gitlab.io/hugo/" to your deployed Pages URL.
+This project is a fork of the [Operational Model for Ansible Automation Platform](https://gitlab.com/ansible-ops-model/ansible-ops-model.gitlab.io) by the Red Hat EMEA Ansible Launch Team (Magnus Glantz, Christian Jung, Alessandro Grassi and contributors), whose structure and site we gratefully reuse. Its git history is preserved here.
+
+The workshop tool and Reliance Map in `static/workshop/` are adapted from the [OMA Workshop Tool](https://github.com/ansible-ops-model/oma-workshop) by the Red Hat EMEA Ansible Launch Team (Logan Brooks and contributors), licensed under Apache-2.0. See `static/workshop/LICENSE`, `NOTICE` and `UPSTREAM.md`.
+
+The capability grid draws on the [CNCF Secure Software Factory](https://github.com/cncf/tag-security/blob/main/community/assessments/Use-Case-Secure-Software-Factory/secure-software-factory.md) reference architecture.
+
+## How the site works
+
+| Path | What |
+|---|---|
+| `data/capabilities.yaml` | **Single source of truth.** Every capability, its level and its description |
+| `layouts/shortcodes/capability-grid.html` | Overview grid generated from the data file |
+| `layouts/_partials/workshop-data.html` | Generates `/workshop/data.yaml` for the workshop tool from the data file |
+| `static/workshop/` | Workshop tool + Reliance Map (adapted from OMA Workshop Tool, Apache-2.0; see `UPSTREAM.md`) |
+| `layouts/shortcodes/capability-list.html` | Per-level capability lists (MVP / 2.0 / Advanced pages) |
+| `content/en/*.md` | Narrative pages |
+| `.github/workflows/hugo.yml` | Builds on PRs and deploys to GitHub Pages on `main` |
 
 ## Building locally
 
-To work locally with this project, you'll have to follow the steps below:
-
-1. Fork, clone or download this project.
-1. Install [`git`](https://docs.gitlab.com/ee/topics/git/how_to_install_git/), [`go`](https://go.dev/doc/install), and [`npm`](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm).
-1. [Install](https://gohugo.io/getting-started/installing/) Hugo.
-1. Install the theme as a Hugo module:
+1. Install [Hugo](https://gohugo.io/installation/) (extended) and [Go](https://go.dev/doc/install).
+2. Fetch the theme (PaperMod, as a Hugo module):
 
    ```shell
    hugo mod get -u github.com/adityatelange/hugo-PaperMod
    ```
 
-1. Preview your project:
+3. Preview with `hugo server` and open http://localhost:1313/workload-ops-model/
 
-   ```shell
-   hugo server
-   ```
+## Contributing
 
-1. Add content.
-1. Optional. Generate the website:
-
-   ```shell
-   hugo
-   ```
-
-Read more at Hugo's [documentation](https://gohugo.io/getting-started/) and
-how to [use the theme](https://github.com/adityatelange/hugo-PaperMod/wiki).
-
-## Use a custom theme
-
-Hugo supports a variety of themes.
-
-Visit <https://themes.gohugo.io/> and pick the theme you want to use. In the
-Pages example, we use <https://themes.gohugo.io/themes/hugo-papermod/>.
-
-### Use a custom theme using a Hugo module
-
-The example [`.gitlab-ci.yml`](.gitlab-ci.yml) uses Hugo modules to import the theme.
-
-To use your own theme, the following steps will help you recreate the hugo modules
-that include the information of your theme. You must perform them locally:
-
-1. Edit `config.toml` and comment out the already existing theme:
-
-   ```plaintext
-   #theme = ["github.com/adityatelange/hugo-PaperMod"]
-   ```
-
-1. Remove `go.mod` and `go.sum`:
-
-   ```shell
-   rm -f go.mod go.sum
-   ```
-
-1. Recreate the theme module:
-
-   ```shell
-   hugo mod init gitlab.com/pages/hugo
-   ```
-
-1. Recreate the checksum:
-
-   ```shell
-   hugo mod get -u github.com/adityatelange/hugo-PaperMod
-   ```
-
-1. Edit `config.toml` and add the theme back:
-
-   ```plaintext
-   theme = ["github.com/adityatelange/hugo-PaperMod"]
-   ```
-
-1. Finally, edit `.gitlab-ci.yml`, and replace the `THEME_URL` variable with the URL of your theme:
-
-   ```yaml
-   THEME_URL: "github.com/adityatelange/hugo-PaperMod"
-   ```
-
-1. Remove the files under `content/` as they might be specific to the default theme.
-1. Add content under `content/`.
-1. Commit all the changes and push them to your repository.
-
-## `hugo` vs `hugo_extended`
-
-**NOTE:**
-As of 2025-01-16, this project relies on the Docker image of <https://docker.hugomods.com>.
-The last version of Hugo uploaded in the
-[container registry](https://gitlab.com/pages/hugo/container_registry)
-is 0.140.2. You're advised to replace `registry.gitlab.com/pages/hugo/hugo_extended:latest`
-with `hugomods/hugo:exts`.
-
-The [container registry](https://gitlab.com/pages/hugo/container_registry)
-contains two kinds of Hugo Docker images, `hugo` and
-`hugo_extended`. Their main difference is that `hugo_extended` comes with
-Sass/SCSS support. If you don't know if your theme supports it, it's safe to
-use `hugo_extended` since it's a superset of `hugo`.
-
-The Container Registry contains three repositories:
-
-- `registry.gitlab.com/pages/hugo`
-- `registry.gitlab.com/pages/hugo/hugo`
-- `registry.gitlab.com/pages/hugo/hugo_extended`
-
-`pages/hugo:<version>` and `pages/hugo/hugo:<version>` are effectively the same.
-`hugo_extended` was created afterwards, so we had to create the `pages/hugo/` namespace.
-
-See [how the images are built and deployed](https://gitlab.com/pages/hugo/-/blob/707b8e367cdea5dbf471ff5bbec9f684ae51de79/.gitlab-ci.yml#L36-47).
-
-## GitLab User or Group Pages
-
-To use this project as your user/group website, you will need to perform
-some additional steps:
-
-1. [Rename your repository](https://docs.gitlab.com/ee/user/project/settings/#rename-a-repository) to `namespace.gitlab.io`, where `namespace` is
-   your `username` or `groupname`.
-1. Change the `baseURL` setting in your `config.toml`, from `"https://pages.gitlab.io/hugo/"` to `baseURL = "https://namespace.gitlab.io"`.
-   Proceed equally if you are using a custom domain: `baseURL = "https://example.com"`.
-
-Read more about [GitLab Pages for projects and user/group websites](https://docs.gitlab.com/ce/user/project/pages/getting_started_part_one.html).
-
-## Did you fork this project?
-
-If you forked this project for your own use, please go to your project's
-**Settings** and remove the forking relationship, which won't be necessary
-unless you want to contribute back to the upstream project.
-
-## Troubleshooting
-
-### CSS is missing!
-
-That means two things:
-
-- Either that you have wrongly set up the CSS URL in your templates.
-- Or the [`baseURL`](https://gohugo.io/getting-started/configuration/#baseurl) in [`config.toml`](/config.toml) is not corretly set. For more information see issue https://gitlab.com/pages/hugo/-/issues/18.
-
-### Minify the assets
-
-If you want to minify the assets (JS, CSS, images, etc.), take a look at the [Hugo documentation](https://gohugo.io/getting-started/configuration/#configure-minify) and at this [merge request](https://gitlab.com/pages/hugo/-/merge_requests/79).
+See the [contributing page](https://rh-emea-launchteam.github.io/workload-ops-model/contribute/). In short: open an issue or a PR, edit `data/capabilities.yaml`, and keep it **capabilities, not products**.

@@ -1,0 +1,8 @@
+Workload Operational Model: Workshop Tool
+
+This product includes software developed by the Red Hat EMEA Ansible Launch Team:
+"Operational Model for Ansible (OMA) Workshop Tool"
+https://github.com/ansible-ops-model/oma-workshop
+Licensed under the Apache License, Version 2.0.
+
+Modifications for the Workload Operational Model are described in UPSTREAM.md.

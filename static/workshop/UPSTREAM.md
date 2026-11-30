@@ -1,0 +1,49 @@
+# Vendored: OMA Workshop Tool
+
+This directory is an adapted copy of the **Operational Model for Ansible (OMA) Workshop Tool**
+by the Red Hat EMEA Ansible Launch Team (Logan Brooks and contributors).
+
+- Upstream: https://github.com/ansible-ops-model/oma-workshop
+- Pinned commit: `33d7070c93e9dd6161816cebb73d1efbb4aad660` (v5.0.0)
+- Licence: Apache-2.0 (see `LICENSE` and `NOTICE`)
+
+## Local modifications
+
+- `data.yaml` is **not** vendored. Hugo generates it at build time from `data/capabilities.yaml`
+  (see `layouts/_partials/workshop-data.html`).
+- `logo.svg`: WOM wordmark whose bars use the shared level palette.
+- `index.html`:
+  - Rebranded Ansible/AAP/OMA → Workload Operational Model / WOM (title, header, landing,
+    help, export file names and headers, alerts) and pointed the links at the WOM site and repo.
+  - The localStorage key is now `wom_model_state`.
+  - The landing logo is now `logo.svg` (WOM wordmark) instead of an embedded image.
+  - `PILLAR_GROUPS` and the "add topic" pillar options are derived from the loaded tree
+    (`initPillarGroups`) instead of being hardcoded.
+- **UI simplification (substantial divergence from upstream)** in `index.html`:
+  - The 5-row toolbar, 12-item legend, status line and mode indicator are replaced by one bar:
+    tabs (Assess / Prioritise / Summary), a compact progress bar (click for a per-pillar
+    breakdown), and **Session ▾** and **Export ▾** menus.
+  - **Modes removed.** Clicking a pillar or group expands or collapses it. Clicking a topic opens
+    a **side drawer** with the description, discussion prompts, status buttons, a free-text
+    **note**, team and "send to Reliance Map". Keyboard: ↑/↓ (j/k) next/previous topic, 1–5 tag,
+    0 clear, / search, Esc close. The old 1/2/3 view shortcuts are gone.
+  - **Reclassify removed.** It stored the level in the same field as the status, so it overwrote
+    tags. Legacy reclassifications are migrated into the topic note ("Suggested level: …").
+  - New `NOTES` state, included in local storage, snapshots, JSON import/export and the CSV,
+    text, Miro and priority exports.
+  - Panels → tabs. Prioritise defaults to gaps only (planned / risk / not considered). Filters
+    are dropdowns. Version history is a dialog.
+  - **Horizontal tree** (left to right), wider nodes, badges (note / mapped / team) to the right
+    of topics. Hover tooltips are kept only for pillars and groups.
+  - Fixed upstream bug: `this.node is not a function` in the SVG click handler.
+- `reliance-map/`: rebranded OMA → WOM, storage key `wom_reliance_map`, neutral sample item text.
+
+## Pulling upstream fixes
+
+Diff the upstream file against the pinned commit, then re-apply the changes listed above:
+
+```shell
+curl -s https://raw.githubusercontent.com/ansible-ops-model/oma-workshop/<NEW_SHA>/index.html > /tmp/oma-new.html
+curl -s https://raw.githubusercontent.com/ansible-ops-model/oma-workshop/33d7070c93e9dd6161816cebb73d1efbb4aad660/index.html > /tmp/oma-old.html
+diff /tmp/oma-old.html /tmp/oma-new.html
+```

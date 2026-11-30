@@ -1,63 +1,63 @@
-# An operational model for the Red Hat Ansible Automation Platform
+# A Workload Operational Model for secure and fast software delivery
 
-Hello and welcome. This is a good practice based operational model for Ansible Automation Platform. This model is for people who wants inspiration for how you can run a central automation platform based on Ansible Automation Platform.
+Welcome. This is a good-practice operational model for **delivering software securely and fast**, from source code to production. It is for organisations that want to know where they stand, what "good" looks like, and what to do next.
 
-This model covers good practices and should not be read as a list of things you always need to do. Different organizations are different.
+The model is built on **capabilities, not tools**. It does not prescribe products. It describes what your platform, pipelines, people and processes need to be able to do, and at which level of maturity.
 
-The model, which covers people, process, technology, platform management and strategy is divided between three different advancement levels (1-3). Access these different levels via the menu on the top of this page.
+> Nothing gets in unverified. Nothing gets out unattested.
 
-It's likely that your best fit is a mix of the different levels (MVP, 2.0, Advanced).
+## Why now?
 
-For instructions on how you can benchmark yourself against this model, go to the bottom of this page.
+Attackers now find and exploit vulnerabilities in hours, often with AI assistance. Many organisations still need weeks or months to get a fix to production, mostly because of manual hand-offs, approval boards and fragile pipelines rather than technology. The time between a vulnerability becoming known and your fix being live is your **exposure window**. Shrinking it is the main goal of this model, and it delivers faster features as a side effect.
 
-## 1. Minimal Viable Product (MVP)
+## The model at a glance
 
-The MVP version of a platform definition is a common good practice starting point, which we can build on as adoption scales. We are weighing things such as ease-of-adoption and standardization against effort to implement. This is as hands-on experience of the platform is a paramount component of successful adoption. Instead of creating a so-called “big bang release”, which requires significant investments in regards to effort and people, we ensure we have just enough platform features to start getting experience with automating real life use-cases.
+The model follows the path of a change: from the platform it runs on, through source code, dependencies, build and artifacts, to deployment. Each box is a capability, and its colour shows the maturity level where we typically see it introduced. Hover over a box to read its description.
 
-[Read more here.](/mvp/)
+{{< capability-grid >}}
 
-## 2. Two point zero (2.0)
+It is based on the [CNCF Secure Software Factory](https://github.com/cncf/tag-security/blob/main/community/assessments/Use-Case-Secure-Software-Factory/secure-software-factory.md) reference, extended with developer-experience, people and process capabilities from our own field experience.
 
-Once there has been some real degree of success and adoption of the platform, it’s time to fine tune the definition for it to be able to meet the requirements of the future. Focus is on more advanced platform and adoption related capabilities. We spend more time standardizing things such as the development experience and onboarding, an investment which pays-off in the long term. The features we now build reduces the effort regarding maintenance and allows a much higher adoption rate of our platform.
+### Overarching principles
 
-[Read more here.](/twozero/)
+{{< principles >}}
 
-## 3. Advanced
+## Three maturity levels
 
-A lot of focus now goes into making sure the platform can grow on an organization-wide scale and make more significant business impact. To cater for organization-wide advanced end-to-end automation, we need to complete the puzzle with things such as an overarching automation strategy and advanced platform features. At the same time we need to spend increased effort on the community we have built around automation. Some final technical capabilities are put in place to ensure we can meet any type of business requirements.
+The model is split into three levels. Each one is tied to an outcome: how long a change, including a security fix, takes to reach production. Your organisation will most likely be a mix of levels, and that is fine.
 
-[Read more here.](/advanced/)
+### 1. Minimal Viable Product (MVP): lead time {{< wom "leadtime" "mvp" >}}
+
+{{< wom "summary" "mvp" >}} Builds are automated, artifacts are stored centrally and scanned, secrets are out of git, and there is a known, fast path to patch.
+
+[Read more here.](mvp/)
+
+### 2. Two point zero (2.0): lead time {{< wom "leadtime" "twozero" >}}
+
+{{< wom "summary" "twozero" >}} SBOMs, signing, pinned dependencies, policy as code, GitOps promotion and golden paths take the manual work out of secure delivery.
+
+[Read more here.](twozero/)
+
+### 3. Advanced: lead time {{< wom "leadtime" "advanced" >}}
+
+{{< wom "summary" "advanced" >}} Hermetic builds, provenance verification at admission, progressive delivery and continuous compliance evidence.
+
+[Read more here.](advanced/)
+
+### ★ The readiness threshold
+
+Capabilities marked with ★ make up the **readiness threshold**. This is the minimum foundation an organisation needs before more advanced, accelerated or AI-assisted delivery approaches start to pay off. In short, the build pipeline and artifact security columns should be at 2.0. If they are not, that gap is the first thing to close.
+
+## How to use the model
+
+The model is **not** a mandatory full-day questionnaire. Most conversations start with one concrete problem, and we start there too. [See how to use the model](how-to-use/), or [run a workshop](run-a-workshop/) with the interactive tool.
 
 ## Contribute to the model!
 
-This model is open source. The aim of this project is that it is maintained by people who have first hand experience with that works, and what does not work. If you thought this model was very useful, please consider contributing to it.
-
-[Get more information about contributing to the model, here.](/contribute/)
-
-## Benchmarking yourself against the model.
-
-You can compare what you have yourself today against this model of good practices. [Do so by opening this draw.io link.](https://app.diagrams.net/#Uhttps%3A%2F%2Fgitlab.com%2Fansible-ops-model%2Fansible-ops-model.gitlab.io%2F-%2Fraw%2Fmain%2Fassets%2Fimages%2Faap-operational-model-drawio.drawio.xml%3Fref_type%3Dheads#%7B%22pageId%22%3A%22JVPEgFXUjpPdqGMR4ERy%22%7D)
-
-If the link doesn't work, you can also following below instructions.
-
-1. [Download the draw.io file to your computer](https://gitlab.com/ansible-ops-model/ansible-ops-model.gitlab.io/-/raw/main/assets/images/aap-operational-model-drawio.drawio.xml?ref_type=heads&inline=false) - it contains the graphical model.
-
-2. Create a free account on [https://www.draw.io](https://www.draw.io) or you can [download and install it locally](https://www.drawio.com/).
-
-3. Upload the file into draw.io or open it with your locally installed application.
-
-4. Using coloring (green for DONE, yellow for PLANNED) to mark what is already done or what you already have planned to do.
-![Overview](images/benchmark.png)
-
-5. Put the resulting gap into the prioritization tab and prioritize the outstanding items.
-![Overview](images/prioritization.png)
-
-6. Use the prioritized outstanding items to inspire you, help prioritize or plan for your platform. If you have no idea how you to do something - [Red Hat consulting can help implement the outstanding items](https://www.redhat.com/en/services/consulting).
+This model is open source and maintained by people with first-hand experience of what works and what does not. [Find out how to contribute.](contribute/)
 
 ## About us
 
-This initiative was created by the Red Hat EMEA Ansible Launch Team to help customers and partners navigate their journey to automation excellence with the Red Hat Ansible Automation Platform. Through our daily conversations, we've identified recurring patterns for success — and common pitfalls — in adopting Ansible. These insights consistently revolve around three key pillars: People, Processes and Technology.
+This initiative is maintained by the Red Hat EMEA Launch Team, a group of technology adoption specialists. It is a sibling of the [Operational Model for Ansible Automation Platform](https://ansible-ops-model.gitlab.io/) created by the EMEA Ansible Launch Team, whose structure and site this project gratefully reuses.
 
-In the spirit of open collaboration, we've created this resource to share what we've learned. The most important thing to remember is that every organization's path is unique. Please treat everything here as a source of inspiration — a set of proposals to be discussed, not rules to be followed. The ultimate measure of success is what works for you. We provide the ideas; you build the future.
-
-If you want to get in touch, you can find us on LinkedIn: [Magnus Glantz](https://www.linkedin.com/in/magnus-glantz/), [Christian Jung](https://www.linkedin.com/in/cjungcloud), [Alessandro Grassi](https://www.linkedin.com/in/alessandrograssi/).
+Every organisation's path is unique. Treat everything here as inspiration: proposals to discuss, not rules to follow.

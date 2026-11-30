@@ -1,0 +1,8 @@
+{{- /* Small data helpers. Usage: {{< wom "leadtime" "mvp" >}} | {{< wom "summary" "mvp" >}} | {{< wom "count" "mvp" >}} */ -}}
+{{- $what := .Get 0 -}}{{- $id := .Get 1 -}}
+{{- $d := hugo.Data.capabilities -}}
+{{- if eq $what "count" -}}
+  {{- $n := 0 -}}{{- range $d.sections }}{{ range .columns }}{{ $n = add $n (len (where .capabilities "level" $id)) }}{{ end }}{{ end -}}{{- $n -}}
+{{- else -}}
+  {{- range where $d.levels "id" $id }}{{ index . $what }}{{ end -}}
+{{- end -}}

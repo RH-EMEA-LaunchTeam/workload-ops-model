@@ -1,0 +1,2 @@
+{{- /* PaperMod hook: runs in <head> on every page. We only use it on the home page to publish the workshop data file once. */ -}}
+{{- if .IsHome }}{{ partial "workshop-data.html" . }}{{ end -}}

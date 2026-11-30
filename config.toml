@@ -1,12 +1,6 @@
-#
-# Theme setup
-#
-# If you use go mod to install your theme, you must use the URL of the theme.
-# If your theme is in the themes directory, you just need to specify its name.
-#
-baseURL = "https://ansible-ops-model.gitlab.io/"
-title = "Operational model for Ansible Automation Platform"
-copyright = "© [PaperMod Contributors](https://github.com/adityatelange/hugo-PaperMod/graphs/contributors)"
+baseURL = "https://rh-emea-launchteam.github.io/workload-ops-model/"
+title = "Workload Operational Model"
+copyright = "Workload Operational Model contributors · Built with [Hugo](https://gohugo.io/) & [PaperMod](https://github.com/adityatelange/hugo-PaperMod)"
 theme = ["github.com/adityatelange/hugo-PaperMod"]
 
 [pagination]
@@ -19,40 +13,53 @@ buildFuture = false
 buildExpired = false
 enableEmoji = true
 pygmentsUseClasses = true
-sectionPagesMenu = 'main'
 DefaultContentLanguage = "en"
 
 [languages]
   [languages.en]
-  title = "Operational Model for AAP"
+  title = "Workload Operational Model"
   weight = 1
   contentDir = "content/en"
 
     [[languages.en.menu.main]]
-      name = "Minimal Viable Product"
-      pageRef = "mvp"
+      name = "How to use"
+      pageRef = "how-to-use"
       weight = 1
+
+    [[languages.en.menu.main]]
+      name = "MVP"
+      pageRef = "mvp"
+      weight = 2
 
     [[languages.en.menu.main]]
       name = "2.0"
       pageRef = "twozero"
-      weight = 2
+      weight = 3
 
     [[languages.en.menu.main]]
       name = "Advanced"
       pageRef = "advanced"
-      weight = 3
+      weight = 4
+
+    [[languages.en.menu.main]]
+      name = "Metrics"
+      pageRef = "metrics"
+      weight = 5
+
+    [[languages.en.menu.main]]
+      name = "Workshop"
+      pageRef = "run-a-workshop"
+      weight = 6
 
     [[languages.en.menu.main]]
       name = "Search"
       url = "search/"
-      weight = 4
+      weight = 7
 
     [[languages.en.menu.main]]
       name = "Contributing"
       pageRef = "contribute"
-      weight = 3
-
+      weight = 8
 
 [minify]
 disableXML = true
@@ -62,38 +69,24 @@ home = ["HTML", "RSS", "JSON"]
 
 [params]
 env = "production"
-description = "Operational model - Ansible Automation Platform"
-author = "Ansible Launch Team"
+description = "Workload Operational Model: a capability-based, tool-agnostic maturity model for secure and fast software delivery"
+author = "EMEA Launch Team"
 defaultTheme = "auto"
 ShowShareButtons = false
 ShowReadingTime = false
 displayFullLangName = true
-ShowPostNavLinks = true
+ShowPostNavLinks = false
 ShowBreadCrumbs = true
 ShowCodeCopyButtons = true
-ShowRssButtonInSectionTermList = true
 ShowAllPagesInArchive = true
 ShowPageNums = true
 ShowToc = true
 showdate = false
 
-[params.profileMode]
-enabled = false
-title = "PaperMod"
-imageUrl = "#"
-imageTitle = "my image"
-
-[[params.profileMode.buttons]]
-name = "Archives"
-url = "archives"
-[[params.profileMode.buttons]]
-name = "Tags"
-url = "tags"
-
 [[params.socialIcons]]
-name = "gitlab"
-title = "Contribute to the model at GitLab"
-url = "https://ansible-ops-model.gitlab.io/"
+name = "github"
+title = "Contribute to the model on GitHub"
+url = "https://github.com/RH-EMEA-LaunchTeam/workload-ops-model"
 
 [params.assets]
 disableHLJS = true
@@ -102,11 +95,6 @@ disableHLJS = true
 unsafe = true
 [markup.highlight]
 noClasses = false
-
-[services.instagram]
-disableInlineCSS = true
-[services.twitter]
-disableInlineCSS = true
 
 [privacy]
   [privacy.googleAnalytics]

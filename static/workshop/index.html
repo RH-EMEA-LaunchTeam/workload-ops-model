@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workload Operational Model (WOM): Workshop Tool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── Red Hat brand tokens ── */
+:root{
+  --rh-red:#EE0000;
+  --rh-red-dark:#C00000;
+  --rh-black:#151515;
+  --rh-dark:#212427;
+  --rh-gray-dark:#3C3F42;
+  --rh-gray-mid:#6A6E73;
+  --rh-gray-light:#8A8D90;
+  --rh-gray-100:#F5F5F5;
+  --rh-gray-200:#D2D2D2;
+  --rh-gray-300:#B8BBBE;
+  --rh-white:#FFFFFF;
+  --rh-blue:#0066CC;
+  --rh-blue-dark:#004080;
+  --rh-blue-light:#BEE1F4;
+  --rh-gold:#F0AB00;
+  --rh-gold-light:#F9E0A2;
+  --rh-green:#3E8635;
+  --rh-green-light:#BDE5B8;
+  --rh-font-display:'Red Hat Display',sans-serif;
+  --rh-font-text:'Red Hat Text',sans-serif;
+  --rh-radius:3px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--rh-font-text);background:var(--rh-gray-100);color:var(--rh-black);font-size:14px}
+
+/* ── Header ── */
+.rh-header{background:var(--rh-black);padding:0 24px;height:56px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:50;border-bottom:3px solid var(--rh-red)}
+.rh-hat{width:310px;height:auto;max-height:48px;flex-shrink:0;object-fit:contain}
+.rh-divider{width:1px;height:22px;background:var(--rh-gray-dark);flex-shrink:0}
+.rh-title{font-family:var(--rh-font-display);font-size:14px;font-weight:500;color:var(--rh-white);white-space:nowrap;letter-spacing:.01em}
+.rh-header-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.rh-header-tag{font-size:11px;color:var(--rh-gray-light);border:1px solid var(--rh-gray-dark);border-radius:var(--rh-radius);padding:1px 8px;white-space:nowrap}
+
+/* ── Content wrapper ── */
+.content{padding:16px 24px}
+
+/* ── Toolbar section ── */
+.toolbar{background:var(--rh-white);border:1px solid var(--rh-gray-200);border-radius:var(--rh-radius);padding:12px 16px;margin-bottom:12px;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.lbl{font-family:var(--rh-font-text);font-size:11px;font-weight:500;color:var(--rh-gray-mid);white-space:nowrap;flex-shrink:0;text-transform:uppercase;letter-spacing:.05em;min-width:52px}
+.sep{width:1px;height:16px;background:var(--rh-gray-200);margin:0 2px;flex-shrink:0}
+.toolbar-divider{border:none;border-top:1px solid var(--rh-gray-200);margin:2px 0}
+
+/* ── Buttons — base ── */
+button{font-family:var(--rh-font-text);font-size:12px;padding:4px 12px;border-radius:var(--rh-radius);border:1px solid var(--rh-gray-200);background:var(--rh-white);color:var(--rh-gray-dark);cursor:pointer;line-height:1.6;white-space:nowrap;transition:all .1s;font-weight:400}
+button:hover{background:var(--rh-gray-100);border-color:var(--rh-gray-light);color:var(--rh-black)}
+button.on{background:var(--rh-black);color:var(--rh-white);border-color:var(--rh-black);font-weight:500}
+/* Mode buttons */
+.done-btn.on{background:var(--rh-green);border-color:var(--rh-green);color:#fff}
+.plan-btn.on{background:#795600;border-color:#795600;color:#fff}
+.risk-btn.on{background:#C9590C;border-color:#C9590C;color:#fff}
+.na-btn.on{background:var(--rh-gray-mid);border-color:var(--rh-gray-mid);color:#fff}
+.gap-btn.on{background:#007A6F;border-color:#007A6F;color:#fff}
+.map-btn.on{background:#6753AC;border-color:#6753AC;color:#fff}
+.mvp-btn.on{background:#795600;border-color:#795600;color:#fff}
+.t20-btn.on{background:var(--rh-blue-dark);border-color:var(--rh-blue-dark);color:#fff}
+.adv-btn.on{background:var(--rh-red-dark);border-color:var(--rh-red-dark);color:#fff}
+/* Primary action button */
+.btn-primary{background:var(--rh-red);border-color:var(--rh-red);color:#fff;font-weight:500}
+.btn-primary:hover{background:var(--rh-red-dark);border-color:var(--rh-red-dark);color:#fff}
+/* Danger */
+.danger-btn{color:var(--rh-red-dark);border-color:var(--rh-gray-200)}
+.danger-btn:hover{background:#FFF5F5;border-color:var(--rh-red-dark);color:var(--rh-red-dark)}
+
+/* ── Legend ── */
+.lg{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:8px 16px;background:var(--rh-white);border:1px solid var(--rh-gray-200);border-radius:var(--rh-radius);margin-bottom:10px}
+.li{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--rh-gray-mid)}
+.sq{width:10px;height:10px;border-radius:1px;flex-shrink:0}
+
+/* ── Status bar ── */
+#status{font-size:12px;color:var(--rh-gray-mid);min-height:18px;margin-bottom:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:0 2px}
+.saved-ind{font-size:11px;color:var(--rh-green);opacity:0;font-weight:500}
+.saved-ind.show{opacity:1;transition:opacity .3s}
+
+/* ── Coverage progress ── */
+.coverage-wrap{background:var(--rh-white);border:1px solid var(--rh-gray-200);border-radius:var(--rh-radius);padding:10px 16px;margin-bottom:10px}
+.coverage-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}
+.coverage-title{font-family:var(--rh-font-display);font-size:13px;font-weight:700;color:var(--rh-black)}
+.coverage-pct{font-family:var(--rh-font-display);font-size:20px;font-weight:700;color:var(--rh-black)}
+.coverage-track{display:flex;height:12px;border-radius:6px;background:var(--rh-gray-100);overflow:hidden}
+.coverage-seg{height:100%;transition:width .25s}
+.seg-done{background:var(--rh-green)}
+.seg-plan{background:#F0AB00}
+.seg-risk{background:#C9590C}
+.seg-gap{background:#007A6F}
+.seg-na{background:#6A6E73}
+.seg-recl{background:var(--rh-gray-dark)}
+.coverage-sub{font-size:11px;color:var(--rh-gray-mid);margin-top:7px;display:flex;gap:12px;flex-wrap:wrap}
+.coverage-sub span{display:flex;align-items:center;gap:4px}
+.coverage-sub .dot{width:7px;height:7px;border-radius:1px;flex-shrink:0}
+.coverage-pillars{display:flex;flex-direction:column;gap:7px;margin-top:12px;padding-top:10px;border-top:1px solid var(--rh-gray-100)}
+.coverage-pillar-row{display:flex;flex-direction:column;gap:3px}
+.coverage-pillar-label{display:flex;justify-content:space-between;font-size:11px;color:var(--rh-gray-dark)}
+.coverage-pillar-name{font-weight:500}
+.coverage-pillar-pct{color:var(--rh-gray-mid)}
+.coverage-track-sm{height:7px;border-radius:4px}
+
+/* ── Tree wrapper ── */
+.tree-wrap{overflow-x:auto;width:100%;border:1px solid var(--rh-gray-200);border-radius:var(--rh-radius);background:var(--rh-white);margin-top:8px}
+
+/* ── Panels ── */
+.panel{background:var(--rh-white);border:1px solid var(--rh-gray-200);border-radius:var(--rh-radius);margin-bottom:8px;overflow:hidden}
+.panel-head{padding:8px 16px;background:var(--rh-black);border-bottom:1px solid var(--rh-gray-dark);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.panel-head .ph-title{font-family:var(--rh-font-display);font-size:13px;font-weight:500;color:var(--rh-white);flex:1}
+.ph-btn{font-family:var(--rh-font-text);font-size:11px;padding:2px 9px;border-radius:var(--rh-radius);border:1px solid var(--rh-gray-dark);background:transparent;color:var(--rh-gray-300);cursor:pointer}
+.ph-btn:hover{background:var(--rh-gray-dark);color:var(--rh-white);border-color:var(--rh-gray-light)}
+.ph-btn.on{background:var(--rh-red);color:#fff;border-color:var(--rh-red);font-weight:500}
+.panel-body{padding:12px 16px}
+
+/* ── Summary table ── */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;font-family:var(--rh-font-text)}
+thead th{padding:6px 10px;text-align:left;font-size:11px;font-weight:500;color:var(--rh-gray-mid);border-bottom:2px solid var(--rh-gray-200);white-space:nowrap;background:var(--rh-gray-100);text-transform:uppercase;letter-spacing:.04em}
+tbody tr{border-bottom:1px solid var(--rh-gray-100)}
+tbody tr:last-child{border-bottom:none}
+tbody td{padding:5px 10px;vertical-align:middle}
+tr.r-done{background:#F2FAF0} tr.r-plan{background:#FCF7E0} tr.r-risk{background:#FFF3E8} tr.r-na{background:#F4F4F4} tr.r-gap{background:#E8F6F4}
+tr.r-mvp{background:#FDF7EE} tr.r-20{background:#EEF3FB} tr.r-adv{background:#FEF0EE}
+.lvl-pill{font-size:10px;padding:1px 6px;border-radius:var(--rh-radius);white-space:nowrap;display:inline-block;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+.lvl-mvp{background:var(--rh-gold-light);color:#795600}
+.lvl-20{background:var(--rh-blue-light);color:var(--rh-blue-dark)}
+.lvl-adv{background:#F4C5BE;color:#7D1007}
+.lvl-grp{background:var(--rh-gray-200);color:var(--rh-gray-dark)}
+.lvl-custom{background:#E8DAFF;color:#2A185A}
+.ann-done{color:var(--rh-green);font-weight:500}
+.ann-plan{color:#795600;font-weight:500}
+.ann-risk{color:#9C4A00;font-weight:500}
+.ann-na{color:var(--rh-gray-light);font-weight:500}
+.ann-gap{color:#007A6F;font-weight:500}
+.ann-recl{color:var(--rh-gray-mid);font-weight:500}
+.ann-none{color:var(--rh-gray-200)}
+.no-rows{padding:20px;text-align:center;color:var(--rh-gray-light);font-size:12px}
+
+/* ── History panel ── */
+.ver-list{display:flex;flex-direction:column;gap:4px;max-height:280px;overflow-y:auto}
+.ver-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--rh-gray-200);border-radius:var(--rh-radius);background:var(--rh-white);font-size:12px;cursor:pointer}
+.ver-item:hover{background:var(--rh-gray-100);border-color:var(--rh-gray-light)}
+.ver-time{font-size:10px;color:var(--rh-gray-light);white-space:nowrap}
+.ver-label{flex:1;color:var(--rh-black);font-weight:500}
+.ver-meta{font-size:10px;color:var(--rh-gray-light)}
+.ver-diff{font-size:10px;padding:2px 7px;background:var(--rh-gray-100);border-radius:var(--rh-radius);border:1px solid var(--rh-gray-200);margin-left:4px;color:var(--rh-gray-mid);cursor:pointer;white-space:nowrap}
+.ver-diff:hover{background:var(--rh-gray-200);color:var(--rh-black)}
+.diff-box{margin-top:8px;padding:10px 12px;background:var(--rh-gray-100);border:1px solid var(--rh-gray-200);border-radius:var(--rh-radius);font-size:11px;color:var(--rh-gray-dark);line-height:1.8;border-left:3px solid var(--rh-gray-300)}
+.diff-add{color:var(--rh-green);font-weight:500}
+.diff-chg{color:#795600;font-weight:500}
+.diff-rem{color:var(--rh-red-dark);font-weight:500}
+.no-history{font-size:12px;color:var(--rh-gray-light);padding:8px 0}
+
+/* ── Priority panel ── */
+.pri-filters{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.pri-list{display:flex;flex-direction:column;gap:3px;max-height:380px;overflow-y:auto}
+.pri-group-head{font-size:10px;font-weight:500;color:var(--rh-gray-mid);margin:8px 0 4px;padding:0 4px;display:flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:.06em}
+.pri-group-line{flex:1;height:1px;background:var(--rh-gray-200)}
+.pri-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--rh-gray-200);border-radius:var(--rh-radius);background:var(--rh-white);font-size:12px;cursor:grab;user-select:none}
+.pri-item:hover{background:var(--rh-gray-100);border-color:var(--rh-gray-light)}
+.pri-item.drag-over{border-color:var(--rh-blue);background:var(--rh-blue-light)}
+.pri-item.dragging{opacity:.35}
+.pri-drag{color:var(--rh-gray-200);font-size:14px;cursor:grab;flex-shrink:0}
+.pri-name{flex:1;color:var(--rh-black)}
+.pri-path{font-size:10px;color:var(--rh-gray-light)}
+.pri-ann{font-size:10px;font-weight:500;white-space:nowrap}
+.pri-ann-done{color:var(--rh-green)}
+.pri-ann-plan{color:#795600}
+.pri-ann-risk{color:#9C4A00}
+.pri-ann-na{color:var(--rh-gray-light)}
+.pri-ann-gap{color:#007A6F}
+.pri-ann-recl{color:var(--rh-gray-mid)}
+.no-pri{font-size:12px;color:var(--rh-gray-light);padding:8px 0;text-align:center}
+
+/* ── Add topic modal ── */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(21,21,21,.6);z-index:100;align-items:center;justify-content:center}
+.modal-bg.show{display:flex}
+.modal{background:var(--rh-white);border-radius:var(--rh-radius);padding:24px;width:400px;max-width:95vw;box-shadow:0 8px 32px rgba(0,0,0,.22);border-top:4px solid var(--rh-red)}
+.modal h2{font-family:var(--rh-font-display);font-size:16px;font-weight:700;color:var(--rh-black);margin-bottom:16px}
+.form-row{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.form-row label{font-size:11px;color:var(--rh-gray-mid);font-weight:500;text-transform:uppercase;letter-spacing:.05em}
+.form-row input,.form-row select,.form-row textarea{font-size:13px;padding:6px 10px;border:1px solid var(--rh-gray-200);border-radius:var(--rh-radius);background:var(--rh-white);color:var(--rh-black);font-family:var(--rh-font-text);width:100%}
+.form-row textarea{height:64px;resize:vertical}
+.form-row input:focus,.form-row select:focus,.form-row textarea:focus{outline:none;border-color:var(--rh-blue);box-shadow:0 0 0 2px rgba(0,102,204,.15)}
+.modal-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+
+/* ── Tooltip ── */
+#tooltip{position:fixed;z-index:200;width:300px;background:var(--rh-white);border:1px solid var(--rh-gray-200);border-radius:var(--rh-radius);box-shadow:0 4px 20px rgba(0,0,0,.15);padding:14px 16px;pointer-events:none;opacity:0;transition:opacity .15s;font-size:12px;border-top:3px solid var(--rh-red)}
+#tooltip.show{opacity:1}
+#tooltip h3{font-family:var(--rh-font-display);font-size:13px;font-weight:700;color:var(--rh-black);margin-bottom:6px}
+#tooltip .tt-desc{color:var(--rh-gray-dark);line-height:1.6;margin-bottom:10px}
+#tooltip .tt-ql{font-size:10px;font-weight:500;color:var(--rh-gray-mid);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+#tooltip .tt-prompt{font-size:11px;color:var(--rh-gray-dark);line-height:1.55;padding:3px 0 3px 10px;border-left:2px solid var(--rh-red);margin-bottom:4px}
+#tooltip .tt-custom{font-size:10px;color:var(--rh-white);background:var(--rh-blue-dark);padding:2px 7px;border-radius:var(--rh-radius);display:inline-block;margin-bottom:6px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+#tooltip .tt-dup{font-size:10.5px;color:#795600;background:#FCF7E0;border:1px solid #F0AB00;border-radius:var(--rh-radius);padding:5px 8px;line-height:1.5;margin-bottom:10px}
+
+/* ── Drop zone ── */
+#importInput{display:none}
+
+/* ── Page drop overlay ── */
+#page-drop-overlay{display:none;position:fixed;inset:0;background:rgba(21,21,21,.45);z-index:300;pointer-events:none;align-items:center;justify-content:center}
+#page-drop-overlay.show{display:flex}
+#page-drop-overlay .pdo-inner{background:var(--rh-white);border-radius:var(--rh-radius);padding:28px 44px;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,.2);border-top:4px solid var(--rh-red)}
+#page-drop-overlay .pdo-inner p{font-family:var(--rh-font-display);font-size:16px;font-weight:700;color:var(--rh-black);margin-top:8px}
+
+.autosave-note{font-size:11px;color:var(--rh-gray-light)}
+
+/* ── Landing page ── */
+.landing{position:fixed;inset:0;background:#fff;z-index:600;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;border-top:4px solid var(--rh-red);transition:opacity .38s cubic-bezier(.4,0,.2,1),transform .38s cubic-bezier(.4,0,.2,1)}
+.landing.dismiss{opacity:0;transform:translateY(-20px) scale(0.985);pointer-events:none}
+.landing-logo{width:340px;max-width:80vw;margin-bottom:10px;object-fit:contain}
+.landing-wordmark{font-family:var(--rh-font-display);font-size:11px;font-weight:500;color:var(--rh-gray-mid);letter-spacing:.1em;text-transform:uppercase;margin-bottom:44px}
+.landing-cards{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;max-width:580px;width:100%}
+.landing-card{flex:1;min-width:200px;max-width:260px;padding:26px 22px;border:1.5px solid var(--rh-gray-200);border-radius:var(--rh-radius);cursor:pointer;text-align:center;transition:border-color .15s,transform .15s,box-shadow .15s;background:#fff;user-select:none}
+.landing-card:hover{border-color:var(--rh-red);transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,0,0,.09)}
+.landing-card:active{transform:translateY(-1px);box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.landing-card.primary{border-color:var(--rh-red);background:var(--rh-red)}
+.landing-card.primary:hover{background:var(--rh-red-dark);border-color:var(--rh-red-dark);box-shadow:0 6px 18px rgba(238,0,0,.25)}
+.lc-icon{font-size:26px;margin-bottom:14px;line-height:1}
+.lc-title{font-family:var(--rh-font-display);font-size:15px;font-weight:700;margin-bottom:7px;color:var(--rh-black)}
+.lc-sub{font-size:12px;color:var(--rh-gray-mid);line-height:1.55}
+.landing-card.primary .lc-title,.landing-card.primary .lc-sub{color:#fff}
+.landing-card.primary .lc-sub{opacity:.88}
+.landing-resume-meta{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:11px;padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.2);color:#fff}
+.landing-resume-meta .dot{width:6px;height:6px;border-radius:50%;background:#fff;flex-shrink:0}
+.landing-footer{margin-top:36px;font-size:11px;color:var(--rh-gray-light);text-align:center;line-height:1.7}
+.landing-footer a{color:var(--rh-blue);text-decoration:none}
+.landing-footer a:hover{text-decoration:underline}
+.landing-or{font-size:11px;color:var(--rh-gray-200);align-self:center;padding:0 4px;display:none}
+@media(min-width:500px){.landing-or{display:block}}
+
+/* ── Context menu ── */
+.abtn{font-size:11px;padding:2px 7px;border:1px solid var(--rh-gray-200);border-radius:var(--rh-radius);background:var(--rh-white);cursor:pointer;font-family:var(--rh-font-text);white-space:nowrap}
+.abtn:hover{background:var(--rh-gray-100)}
+
+/* ── Team chips ── */
+.tm-chip{display:inline-flex;align-items:center;gap:3px;font-size:10px;padding:2px 7px;border-radius:var(--rh-radius);background:var(--rh-gray-100);border:1px solid var(--rh-gray-200);color:var(--rh-gray-dark)}
+.tm-chip-del{cursor:pointer;color:var(--rh-gray-light);font-size:12px;line-height:1}
+.tm-chip-del:hover{color:var(--rh-red)}
+/* ── Team filter select ── */
+.team-filter-select{font-size:12px;padding:3px 9px;border:1px solid var(--rh-gray-200);border-radius:var(--rh-radius);font-family:var(--rh-font-text);background:#fff;color:var(--rh-black)}
+
+@media print{
+  .rh-header,.toolbar,.rh-header,#status,.tree-wrap,#tooltip,.modal-bg{display:none!important}
+  .panel{display:block!important;border:none;break-inside:avoid}
+  body{background:#fff}
+}
+
+/* ══ WOM simplified workbench ══ */
+.content{padding:12px 20px}
+.wb-bar{display:flex;align-items:center;gap:16px;background:var(--rh-white);border:1px solid var(--rh-gray-200);border-radius:var(--rh-radius);padding:8px 12px;margin-bottom:10px;position:relative}
+.wb-tabs{display:flex;gap:2px;background:var(--rh-gray-100);padding:3px;border-radius:6px}
+.wb-tab{border:none;background:transparent;font-size:13px;padding:5px 14px;border-radius:4px;color:var(--rh-gray-dark)}
+.wb-tab:hover{background:var(--rh-white)}
+.wb-tab.on{background:var(--rh-white);color:var(--rh-black);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.wb-count{display:inline-block;min-width:16px;font-size:10px;font-weight:700;color:#fff;background:var(--rh-red);border-radius:8px;padding:0 5px;margin-left:3px}
+.wb-count:empty{display:none}
+.wb-progress{flex:1;display:flex;align-items:center;gap:10px;cursor:pointer;position:relative;min-width:200px}
+.wb-progress .coverage-track{flex:1;height:10px}
+.wb-pct{font-family:var(--rh-font-display);font-weight:700;font-size:15px}
+.wb-sub{font-size:12px;color:var(--rh-gray-mid);white-space:nowrap}
+.wb-pop{display:none;position:absolute;top:30px;left:0;right:0;z-index:60;background:var(--rh-white);border:1px solid var(--rh-gray-200);border-radius:var(--rh-radius);box-shadow:0 6px 24px rgba(0,0,0,.15);padding:12px 14px;flex-direction:column;gap:8px;cursor:default}
+.wb-pop.show{display:flex}
+.wb-pop-sub{font-size:11px;color:var(--rh-gray-mid);padding-bottom:6px;border-bottom:1px solid var(--rh-gray-100)}
+.wb-right{display:flex;align-items:center;gap:8px}
+.wb-menu{position:relative}
+.wb-menu-pop{display:none;position:absolute;right:0;top:32px;z-index:60;min-width:230px;background:var(--rh-white);border:1px solid var(--rh-gray-200);border-radius:var(--rh-radius);box-shadow:0 6px 24px rgba(0,0,0,.15);padding:6px;flex-direction:column}
+.wb-menu-pop.show{display:flex}
+.wb-menu-pop button{border:none;text-align:left;padding:7px 10px;font-size:13px}
+.wb-menu-pop hr{border:none;border-top:1px solid var(--rh-gray-100);margin:4px 0}
+.wb-menu-note{font-size:10px;color:var(--rh-gray-light);padding:6px 10px 2px}
+.wb-danger{color:var(--rh-red-dark)!important}
+.wb-view[hidden]{display:none!important}
+.assess-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.seg{display:flex;border:1px solid var(--rh-gray-200);border-radius:var(--rh-radius);overflow:hidden}
+.seg button{border:none;border-radius:0;border-right:1px solid var(--rh-gray-200)}
+.seg button:last-child{border-right:none}
+.search{display:flex;align-items:center;gap:4px}
+.search input{font-size:12px;padding:5px 10px;border:1px solid var(--rh-gray-200);border-radius:var(--rh-radius);width:220px}
+#searchCount{font-size:11px;color:var(--rh-gray-mid)}
+.mini-legend{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:11px;color:var(--rh-gray-mid)}
+.mini-legend i{display:inline-block;width:10px;height:10px;border:1px solid;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.ml-sep{width:1px;height:14px;background:var(--rh-gray-200)}
+.ml-hint{color:var(--rh-gray-light)}
+.assess-body{display:flex;gap:10px;align-items:stretch;height:calc(100vh - 190px);min-height:420px}
+.assess-body .tree-wrap{flex:1;overflow:auto;margin-top:0}
+.drawer{width:380px;flex-shrink:0;overflow-y:auto;background:var(--rh-white);border:1px solid var(--rh-gray-200);border-radius:var(--rh-radius);padding:16px 18px;font-size:13px}
+.dr-empty h3{font-family:var(--rh-font-display);font-size:15px;margin-bottom:8px}
+.dr-empty p{color:var(--rh-gray-dark);line-height:1.6;margin-bottom:8px}
+.dr-small{font-size:11px;color:var(--rh-gray-mid)!important}
+.drawer kbd,.st kbd{font-family:var(--rh-font-text);font-size:10px;border:1px solid var(--rh-gray-200);border-bottom-width:2px;border-radius:3px;padding:0 4px;background:var(--rh-gray-100);color:var(--rh-gray-dark)}
+.dr-crumb{font-size:11px;color:var(--rh-gray-mid);margin-bottom:4px}
+.dr-title{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.dr-title h3{font-family:var(--rh-font-display);font-size:17px;font-weight:700;flex:1;line-height:1.25}
+.dr-x{border:none;font-size:14px;padding:2px 6px;color:var(--rh-gray-mid)}
+.dr-desc{color:var(--rh-gray-dark);line-height:1.6;margin-bottom:10px}
+.dr-dup{font-size:11px;color:#795600;background:#FCF7E0;border:1px solid #F0AB00;border-radius:var(--rh-radius);padding:5px 8px;margin-bottom:10px}
+.dr-label{font-size:10px;font-weight:600;color:var(--rh-gray-mid);text-transform:uppercase;letter-spacing:.07em;margin:14px 0 6px}
+.dr-prompts{list-style:none}
+.dr-prompts li{color:var(--rh-gray-dark);line-height:1.55;padding:3px 0 3px 10px;border-left:2px solid var(--rh-red);margin-bottom:6px}
+.dr-status{display:flex;flex-direction:column;gap:4px}
+.st{display:flex;align-items:center;gap:8px;text-align:left;font-size:13px;padding:6px 10px}
+.st span{width:16px;text-align:center}
+.st kbd{margin-left:auto}
+.st-done.on{background:#BDE5B8;border-color:#3E8635;color:#1E4F18;font-weight:600}
+.st-planned.on{background:#FCF7E0;border-color:#F0AB00;color:#795600;font-weight:600}
+.st-risk.on{background:#FFE0B2;border-color:#C9590C;color:#6E3000;font-weight:600}
+.st-gap.on{background:#E8F6F4;border-color:#007A6F;color:#00443D;font-weight:600}
+.st-na.on{background:#F4F4F4;border-color:#6A6E73;color:#3C3F42;font-weight:600}
+.st-clear{color:var(--rh-gray-mid);font-size:12px}
+.dr-note{width:100%;min-height:72px;resize:vertical;font-family:var(--rh-font-text);font-size:13px;padding:8px 10px;border:1px solid var(--rh-gray-200);border-radius:var(--rh-radius)}
+.dr-note:focus{outline:none;border-color:var(--rh-blue);box-shadow:0 0 0 2px rgba(0,102,204,.15)}
+.dr-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.dr-check{font-size:12px;color:var(--rh-gray-dark);display:flex;align-items:center;gap:6px;cursor:pointer}
+.dr-nav{display:flex;justify-content:space-between;margin-top:18px;padding-top:12px;border-top:1px solid var(--rh-gray-100)}
+.ph-select{font-size:12px;padding:3px 8px;border-radius:var(--rh-radius);border:1px solid var(--rh-gray-dark);background:var(--rh-black);color:var(--rh-white)}
+.view-hint{font-size:12px;color:var(--rh-gray-mid);margin-bottom:10px}
+.view-hint a{color:var(--rh-blue)}
+.pri-list{max-height:none}
+.pri-note{font-size:11px;color:var(--rh-gray-dark);margin-top:2px;white-space:pre-wrap}
+@media print{.wb-bar,.assess-bar,.drawer{display:none!important}.assess-body{height:auto}.assess-body .tree-wrap{overflow:visible}}
+</style>
+</head>
+<body>
+
+<!-- Landing page -->
+<div class="landing" id="landing">
+  <img class="landing-logo" src="logo.svg" alt="Workload Operational Model">
+  <p class="landing-wordmark">Workshop &amp; Benchmarking Tool &nbsp;·&nbsp; v5.0.0</p>
+  <div class="landing-cards" id="landing-cards"></div>
+  <p class="landing-footer">
+    Built on the <a href="https://rh-emea-launchteam.github.io/workload-ops-model/" target="_blank">Workload Operational Model</a>
+    &nbsp;·&nbsp; <a href="https://github.com/RH-EMEA-LaunchTeam/workload-ops-model" target="_blank">GitHub</a>
+    &nbsp;·&nbsp; Adapted from the <a href="https://github.com/ansible-ops-model/oma-workshop" target="_blank">OMA Workshop Tool</a>
+  </p>
+</div>
+
+<!-- Red Hat header -->
+<header class="rh-header">
+  <span style="font-family:var(--rh-font-display);font-size:16px;font-weight:700;color:var(--rh-white);letter-spacing:.05em">WOM</span>
+  <div class="rh-divider"></div>
+  <span class="rh-title">Workload Operational Model</span>
+  <div class="rh-header-right">
+    <span class="rh-header-tag">v5.0.0</span>
+    <a href="reliance-map/" style="font-size:11px;padding:2px 9px;border-radius:99px;border:1px solid var(--rh-gray-dark);background:transparent;color:var(--rh-gray-300);cursor:pointer;font-family:var(--rh-font-text);text-decoration:none">Reliance Map</a>
+    <button onclick="toggleHelp()" style="font-size:11px;padding:2px 9px;border-radius:99px;border:1px solid var(--rh-gray-dark);background:transparent;color:var(--rh-gray-300);cursor:pointer;font-family:var(--rh-font-text)" title="Show help">? Help</button>
+  </div>
+</header>
+
+<div class="content">
+
+<!-- WOM: simplified workbench bar (replaces the 5-row toolbar, legend, status line and panels) -->
+<div class="wb-bar">
+  <div class="wb-tabs" role="tablist">
+    <button class="wb-tab on" data-tab="assess" onclick="showTab('assess')">Assess</button>
+    <button class="wb-tab" data-tab="priority" onclick="showTab('priority')">Prioritise <span class="wb-count" id="tabPriCount"></span></button>
+    <button class="wb-tab" data-tab="summary" onclick="showTab('summary')">Summary</button>
+  </div>
+  <div class="wb-progress" onclick="togglePillarProgress(event)" title="Workshop progress: click for a per-pillar breakdown">
+    <div class="coverage-track" id="coverageTrack"></div>
+    <span class="wb-pct" id="coveragePct">0%</span>
+    <span class="wb-sub" id="coverageSub"></span>
+    <div class="wb-pop" id="coveragePillars"></div>
+  </div>
+  <div class="wb-right">
+    <span class="saved-ind" id="savedInd">✓ Saved</span>
+    <div class="wb-menu">
+      <button onclick="toggleMenu('session',event)">Session ▾</button>
+      <div class="wb-menu-pop" id="menu-session">
+        <button onclick="saveNamedVersion()">↓ Save snapshot…</button>
+        <button onclick="document.getElementById('importInput').click()">↑ Load snapshot or session…</button>
+        <button onclick="openHistory()">Version history…</button>
+        <hr>
+        <button onclick="openAddModal()">+ Add custom topic…</button>
+        <hr>
+        <button class="wb-danger" onclick="resetAll()">Reset all tags…</button>
+        <div class="wb-menu-note" id="autoSaveTime">Auto-saved in this browser</div>
+      </div>
+    </div>
+    <div class="wb-menu">
+      <button onclick="toggleMenu('export',event)">Export ▾</button>
+      <div class="wb-menu-pop" id="menu-export">
+        <button onclick="exportCSV()">Assessment (CSV)</button>
+        <button onclick="exportPriorityCSV()">Priority list (CSV)</button>
+        <button onclick="exportJSON()">Full session (JSON)</button>
+        <button onclick="exportDrawio()">Diagram (draw.io)</button>
+        <button onclick="exportMiroCSV()">Miro import (CSV)</button>
+        <hr>
+        <button id="copyBtn" onclick="copyText(this)">Copy as text</button>
+        <button onclick="window.print()">Print…</button>
+      </div>
+    </div>
+  </div>
+  <input type="file" id="importInput" accept=".json" onchange="importJSON(event)" style="display:none">
+</div>
+
+<!-- Page-level drop overlay (shown when dragging a file over the window) -->
+<div id="page-drop-overlay">
+  <div class="pdo-inner">
+    <div style="font-size:32px;margin-bottom:8px">📂</div>
+    <p>Drop snapshot or session JSON to load</p>
+  </div>
+</div>
+
+<!-- Assess -->
+<section class="wb-view" id="view-assess">
+  <div class="assess-bar">
+    <div class="seg">
+      <button class="vbtn on" onclick="setLvl(1,this)">Pillars</button>
+      <button class="vbtn" onclick="setLvl(2,this)">Groups</button>
+      <button class="vbtn" onclick="setLvl(99,this)">All topics</button>
+    </div>
+    <div class="search">
+      <input type="text" id="searchBox" placeholder="Find a topic…  ( / )" oninput="onSearch(this.value)">
+      <button id="searchClear" onclick="clearSearch()" style="display:none">✕</button>
+      <span id="searchCount" style="display:none"></span>
+    </div>
+    <span id="teamFilterWrap" style="display:none">
+      <select class="team-filter-select" id="teamFilter" onchange="setTeamFilter(this.value)"><option value="">All teams</option></select>
+    </span>
+    <div class="mini-legend">
+      <span><i style="background:#F9E0A2;border-color:#F0AB00"></i>MVP</span>
+      <span><i style="background:#BEE1F4;border-color:#0066CC"></i>2.0</span>
+      <span><i style="background:#F4C5BE;border-color:#C9190B"></i>Advanced</span>
+      <span class="ml-sep"></span>
+      <span title="Have this">✓</span><span title="Planned">◑</span><span title="Risk">⚠</span><span title="Not considered">?</span><span title="Not relevant">⊘</span>
+      <span class="ml-hint">tagged topics turn green / yellow / orange / teal / grey</span>
+    </div>
+  </div>
+  <div class="assess-body">
+    <div class="tree-wrap"><svg id="sv" style="display:block;min-width:200px"></svg></div>
+    <aside class="drawer" id="drawer"></aside>
+  </div>
+</section>
+
+<!-- Prioritise -->
+<section class="wb-view" id="view-priority" hidden>
+  <div class="panel">
+    <div class="panel-head">
+      <span class="ph-title">Prioritise the gap</span>
+      <select class="ph-select" id="priFilter" onchange="setPriFilter(this.value)">
+        <option value="gaps">All gaps (planned, risk, not considered)</option>
+        <option value="planned">◑ Planned</option>
+        <option value="risk">⚠ Risk</option>
+        <option value="gap">? Not considered</option>
+        <option value="all">Everything tagged</option>
+      </select>
+    </div>
+    <div class="panel-body">
+      <p class="view-hint">Drag to reorder. Items start sorted by maturity level. Then sequence them by dependency in the <a href="reliance-map/">Reliance Map</a>.</p>
+      <div class="pri-list" id="pri-list"></div>
+      <div class="no-pri" id="no-pri" style="display:none">Nothing to prioritise yet. Tag topics as Planned, Risk or Not considered in the Assess tab.</div>
+      <div class="row" style="margin-top:12px">
+        <button onclick="exportPriorityCSV()">↓ Export priority list</button>
+        <button onclick="copyPriorityText(this)">Copy priority list</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Summary -->
+<section class="wb-view" id="view-summary" hidden>
+  <div class="panel">
+    <div class="panel-head">
+      <span class="ph-title">All topics</span>
+      <select class="ph-select" id="sumFilter" onchange="setSumFilter(this.value)">
+        <option value="all">All</option>
+        <option value="done">✓ Have this</option>
+        <option value="planned">◑ Planned</option>
+        <option value="risk">⚠ Risk</option>
+        <option value="gap">? Not considered</option>
+        <option value="na">⊘ Not relevant</option>
+        <option value="none">Not tagged yet</option>
+      </select>
+    </div>
+    <div class="tbl-wrap">
+      <table><thead><tr>
+        <th style="width:130px">Status</th><th style="width:150px">Pillar</th><th style="width:140px">Group</th>
+        <th>Topic</th><th style="width:80px">Level</th><th style="width:110px">Team</th><th>Note</th>
+      </tr></thead>
+      <tbody id="sum-body"></tbody></table>
+      <div id="no-rows" class="no-rows" style="display:none">No items match this filter.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Version history dialog -->
+<div class="modal-bg" id="history-modal">
+  <div class="modal" style="width:560px">
+    <h2>Version history</h2>
+    <p class="view-hint">Snapshots saved with <strong>Session → Save snapshot</strong>. Restore one, or compare it with the current state.</p>
+    <div class="ver-list" id="ver-list"></div>
+    <div class="no-history" id="no-history">No snapshots saved yet.</div>
+    <div class="diff-box" id="diff-box" style="display:none"></div>
+    <div class="modal-btns"><button class="btn-primary" onclick="closeHistory()">Close</button></div>
+  </div>
+</div>
+
+
+<!-- Help modal -->
+<div class="modal-bg" id="help-modal">
+  <div class="modal" style="width:480px;max-height:85vh;overflow-y:auto">
+    <h2>How to use the WOM Workshop Tool</h2>
+    <div style="font-size:13px;line-height:1.7;color:var(--rh-gray-dark);max-height:60vh;overflow-y:auto">
+      <p style="margin-bottom:12px">Benchmark an organisation against the <a href="https://rh-emea-launchteam.github.io/workload-ops-model/" target="_blank" style="color:var(--rh-blue)">Workload Operational Model</a>, then prioritise what to work on next.</p>
+      <p style="font-weight:700;margin:12px 0 4px">1. Assess</p>
+      <p>Click a <strong>pillar or group</strong> to expand it. Click a <strong>topic</strong> to open it in the side panel, which shows its description, discussion prompts and the tagging buttons. Aim to tag every topic. The progress bar at the top shows how far you are.</p>
+      <ul style="margin:6px 0 6px 18px">
+        <li><strong>✓ Have this</strong>: already in place</li>
+        <li><strong>◑ Planned</strong>: on the roadmap</li>
+        <li><strong>⚠ Risk</strong>: missing or weak, and it hurts</li>
+        <li><strong>? Not considered</strong>: never thought about, a real gap</li>
+        <li><strong>⊘ Not relevant</strong>: discussed and deliberately out of scope</li>
+      </ul>
+      <p>Use the <strong>note</strong> for the customer's own words, and for any disagreement with the topic's maturity level. That feedback helps improve the model.</p>
+      <p style="font-weight:700;margin:12px 0 4px">2. Prioritise</p>
+      <p>The <strong>Prioritise</strong> tab lists the gaps. Drag them into order, then sequence them by dependency in the <strong>Reliance Map</strong>.</p>
+      <p style="font-weight:700;margin:12px 0 4px">Keyboard</p>
+      <ul style="margin:6px 0 6px 18px">
+        <li><kbd>↓</kbd> / <kbd>↑</kbd> (or <kbd>j</kbd> / <kbd>k</kbd>): next / previous topic</li>
+        <li><kbd>1</kbd>–<kbd>5</kbd>: tag the selected topic (Have / Planned / Risk / Not considered / Not relevant), <kbd>0</kbd>: clear</li>
+        <li><kbd>/</kbd>: search · <kbd>Esc</kbd>: close the panel or menus</li>
+      </ul>
+      <p style="font-weight:700;margin:12px 0 4px">Saving</p>
+      <p>Everything auto-saves in this browser. <strong>Session → Save snapshot</strong> downloads a JSON file you can share or reload later (or drag it onto the page).</p>
+      <p style="font-weight:500;color:var(--rh-black);margin-bottom:4px">About this tool</p>
+      <p>Built on the <a href="https://rh-emea-launchteam.github.io/workload-ops-model/" target="_blank" style="color:var(--rh-blue)">WOM model</a> by the EMEA Launch Team, adapted from the OMA Workshop Tool by the EMEA Ansible Launch Team (Apache-2.0). Source on <a href="https://github.com/RH-EMEA-LaunchTeam/workload-ops-model" target="_blank" style="color:var(--rh-blue)">GitHub</a>.</p>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-primary" onclick="closeHelp()">Got it</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add topic modal -->
+<div class="modal-bg" id="add-modal">
+  <div class="modal">
+    <h2>Add custom topic</h2>
+    <div class="form-row">
+      <label>Topic name *</label>
+      <input type="text" id="at-name" placeholder="e.g. Deprecation process">
+    </div>
+    <div class="form-row">
+      <label>Pillar *</label>
+      <select id="at-pillar" onchange="updateGroupList()">
+        <option value="">— select pillar —</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label>Group (optional)</label>
+      <select id="at-group"><option value="">— direct child of pillar —</option></select>
+    </div>
+    <div class="form-row">
+      <label>Maturity level *</label>
+      <select id="at-level">
+        <option value="">— select level —</option>
+        <option value="mvp">MVP</option>
+        <option value="2.0">2.0</option>
+        <option value="advanced">Advanced</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label>Description (shown on hover)</label>
+      <textarea id="at-desc" placeholder="Brief description of this topic..."></textarea>
+    </div>
+    <div class="modal-btns">
+      <button onclick="closeAddModal()">Cancel</button>
+      <button onclick="addTopic()" class="btn-primary">Add topic</button>
+    </div>
+  </div>
+</div>
+
+<!-- Team assignment modal -->
+<div class="modal-bg" id="team-modal">
+  <div class="modal" style="width:380px">
+    <h2>Assign teams</h2>
+    <p style="font-size:12px;color:var(--rh-gray-mid);margin-bottom:12px" id="team-modal-topic"></p>
+    <div id="tm-checkboxes" style="margin-bottom:12px;max-height:200px;overflow-y:auto"></div>
+    <div style="display:flex;gap:6px;align-items:flex-end;margin-bottom:12px">
+      <div class="form-row" style="flex:1;margin-bottom:0">
+        <label>Add new team</label>
+        <input type="text" id="tm-new-name" placeholder="e.g. Platform Ops">
+      </div>
+      <button onclick="addTeamFromModal()" style="height:31px;white-space:nowrap">+ Add</button>
+    </div>
+    <div id="tm-manage" style="margin-bottom:8px">
+      <div style="font-size:10px;font-weight:500;color:var(--rh-gray-mid);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">Managed teams</div>
+      <div id="tm-team-list" style="display:flex;flex-wrap:wrap;gap:4px"></div>
+    </div>
+    <div class="modal-btns">
+      <button onclick="closeTeamModal()">Cancel</button>
+      <button onclick="assignTeam()" class="btn-primary">Assign</button>
+    </div>
+  </div>
+</div>
+
+<!-- Tooltip -->
+<div id="tooltip">
+  <div id="tt-custom-badge" class="tt-custom" style="display:none">Custom topic</div>
+  <h3 id="tt-title"></h3>
+  <p class="tt-desc" id="tt-desc"></p>
+  <div class="tt-dup" id="tt-dup" style="display:none"></div>
+  <div class="tt-ql" id="tt-ql-head" style="display:none">Discussion prompts</div>
+  <div id="tt-prompts"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+<script>
+let GUIDE, BASE_DATA;
+
+
+// ─── Palette ──────────────────────────────────────────────────────────────
+const PAL = {
+  root:     {f:'#151515',s:'#151515',t:'#FFFFFF'},
+  pillar:   {f:'#EE0000',s:'#C00000',t:'#FFFFFF'},
+  group:    {f:'#3C3F42',s:'#212427',t:'#FFFFFF'},
+  mvp:      {f:'#F9E0A2',s:'#F0AB00',t:'#795600'},
+  '2.0':    {f:'#BEE1F4',s:'#0066CC',t:'#004080'},
+  advanced: {f:'#F4C5BE',s:'#C9190B',t:'#7D1007'},
+  done:     {f:'#BDE5B8',s:'#3E8635',t:'#1E4F18'},
+  planned:  {f:'#FCF7E0',s:'#F0AB00',t:'#795600'},
+  risk:     {f:'#FFE0B2',s:'#C9590C',t:'#6E3000'},
+  na:       {f:'#F4F4F4',s:'#6A6E73',t:'#3C3F42'},
+  gap:      {f:'#E8F6F4',s:'#007A6F',t:'#00443D'},
+  custom:   {f:'#E8DAFF',s:'#6753AC',t:'#2A185A'}
+};
+
+// ─── Base tree data ───────────────────────────────────────────────────────
+
+// ─── State ────────────────────────────────────────────────────────────────
+let ANN = {};           // nodePath → annotation
+let customNodes = [];   // [{name,pillar,group,level,desc}]
+let versions = [];      // [{id,label,timestamp,ann,custom}]
+let priorityOrder = []; // array of nodePaths in user-defined order
+let TEAMS = {};         // nodePath → [team names]
+let teamList = [];      // managed list of team names
+let MAPPED = {};        // nodePath → true (tagged for reliance map)
+let NOTES = {};         // nodePath → free-text note (WOM)
+let TEAM_FILTER = '';   // '' = all, 'unassigned', or a team name
+let MODE = 'nav';
+let SUM_FILTER = 'all';
+let PRI_FILTER = 'gaps';
+let activePanel = null;  // WOM: active tab other than assess ('priority' | 'summary')
+
+// WOM: horizontal tree. d.x = vertical position, d.y = depth (horizontal)
+const NW=184, NH=34, HGAP=64, VGAP=10;
+const LAY = d3.tree().nodeSize([NH+VGAP, NW+HGAP]).separation((a,b)=>a.parent===b.parent?1:1.35);
+const SV  = d3.select('#sv');
+SV.on('click', function(e) { if (e.target === this && selectedNode) deselectNode(); }); // WOM: fixed upstream bug (this.node is not a function)
+const G   = SV.append('g');
+let ROOT;
+let DUPLICATE_NAMES = {}; // name → [{path, pillar, group, level}] for leaf topics sharing a name
+
+// ─── Group map for add-topic ──────────────────────────────────────────────
+// WOM: derived from data.yaml at load time (was hardcoded for the Ansible model)
+let PILLAR_GROUPS = {};
+function initPillarGroups(tree){
+  PILLAR_GROUPS = {};
+  const sel = document.getElementById('at-pillar');
+  (tree.children||[]).forEach(p=>{
+    PILLAR_GROUPS[p.name] = (p.children||[]).filter(c=>c.type==='group').map(c=>c.name);
+    if(sel){const o=document.createElement('option');o.textContent=p.name;sel.appendChild(o);}
+  });
+}
+
+// ─── LocalStorage ─────────────────────────────────────────────────────────
+const LS_KEY = 'wom_model_state';
+function saveState() {
+  try {
+    localStorage.setItem(LS_KEY, JSON.stringify({ANN,customNodes,versions,priorityOrder,TEAMS,teamList,MAPPED,NOTES}));
+    flashSaved();
+    updateAutoSaveTime();
+  } catch(e){}
+}
+function loadState() {
+  try {
+    const s = localStorage.getItem(LS_KEY);
+    if (!s) return;
+    const p = JSON.parse(s);
+    ANN = p.ANN || {};
+    customNodes = p.customNodes || [];
+    versions = p.versions || [];
+    priorityOrder = p.priorityOrder || [];
+    TEAMS = p.TEAMS || {};
+    // Migrate string teams to arrays
+    Object.keys(TEAMS).forEach(k => { if (typeof TEAMS[k] === 'string') TEAMS[k] = TEAMS[k] ? [TEAMS[k]] : []; });
+    teamList = p.teamList || [];
+    MAPPED = p.MAPPED || {};
+    NOTES = p.NOTES || {};
+  } catch(e){}
+}
+function flashSaved() {
+  const el = document.getElementById('savedInd');
+  el.classList.add('show');
+  clearTimeout(flashSaved._t);
+  flashSaved._t = setTimeout(()=>el.classList.remove('show'),1800);
+}
+
+// ─── Build tree data (merging custom nodes) ───────────────────────────────
+function buildData() {
+  const data = JSON.parse(JSON.stringify(BASE_DATA));
+  customNodes.forEach(cn => {
+    const pillarNode = data.children.find(c=>c.name===cn.pillar);
+    if (!pillarNode) return;
+    const node = {name:cn.name, level:cn.level, custom:true};
+    if (cn.group) {
+      const grpNode = pillarNode.children && pillarNode.children.find(c=>c.name===cn.group&&c.type==='group');
+      if (grpNode) { grpNode.children = grpNode.children||[]; grpNode.children.push(node); return; }
+    }
+    pillarNode.children = pillarNode.children||[];
+    pillarNode.children.push(node);
+  });
+  return data;
+}
+
+// WOM: Reclassify was removed. Older sessions stored the level in ANN (overwriting the status); move it to the note.
+const STATUS_SET = new Set(['done','planned','risk','gap','na']);
+function normalizeAnn(){
+  Object.keys(ANN).forEach(k=>{
+    const v = ANN[k];
+    if (STATUS_SET.has(v)) return;
+    const lbl = v==='mvp'?'MVP':v==='2.0'?'2.0':v==='advanced'?'Advanced':v;
+    NOTES[k] = (NOTES[k] ? NOTES[k] + '\n' : '') + 'Suggested level: ' + lbl;
+    delete ANN[k];
+  });
+}
+function buildRoot() {
+  normalizeAnn();
+  ROOT = d3.hierarchy(buildData());
+  eachAll(ROOT, d=>{
+    if (d.depth>=1 && d.children){ d._children=d.children; d.children=null; }
+  });
+  computeDuplicateNames();
+}
+function computeDuplicateNames(){
+  const occ={};
+  eachAll(ROOT, d=>{
+    if(d.depth===0||d.data.type==='pillar'||d.data.type==='group')return;
+    const ancs=d.ancestors().reverse();
+    const pillar=ancs[1]?ancs[1].data.name:'';
+    const group=d.parent&&d.parent.data.type==='group'?d.parent.data.name:'';
+    (occ[d.data.name]=occ[d.data.name]||[]).push({path:nodePath(d),pillar,group,level:d.data.level||''});
+  });
+  DUPLICATE_NAMES={};
+  Object.entries(occ).forEach(([name,list])=>{ if(list.length>1) DUPLICATE_NAMES[name]=list; });
+}
+
+// ─── Helpers ──────────────────────────────────────────────────────────────
+function eachAll(n,fn){
+  fn(n);
+  [...(n.children||[]),...(n._children||[])].forEach(c=>eachAll(c,fn));
+}
+function nodePath(d){
+  return d.ancestors().reverse().map(a=>a.data.name.replace(/\n/g,'')).join('|');
+}
+function getColor(d){
+  const ann=ANN[nodePath(d)];
+  if(ann==='done')return PAL.done;
+  if(ann==='planned')return PAL.planned;
+  if(ann==='risk')return PAL.risk;
+  if(ann==='na')return PAL.na;
+  if(ann==='gap')return PAL.gap;
+  if(d.data.custom)return PAL.custom;
+  const t=d.data.type;
+  if(t==='root')return PAL.root;
+  if(t==='pillar')return PAL.pillar;
+  if(t==='group')return PAL.group;
+  return PAL[d.data.level]||PAL.group;
+}
+function wrapName(name){
+  if(name.includes('\n'))return name.split('\n');
+  if(name.length<=25)return[name];
+  let i=name.lastIndexOf(' ',Math.ceil(name.length/2));
+  if(i<2)i=name.indexOf(' ',Math.floor(name.length/2)+1);
+  if(i<2)return[name.slice(0,24)+'…'];
+  return[name.slice(0,i),name.slice(i+1)];
+}
+function toggle(d){
+  if(d.children){d._children=d.children;d.children=null;}
+  else if(d._children){d.children=d._children;d._children=null;}
+}
+function lvlOrder(lvl){return lvl==='mvp'?0:lvl==='2.0'?1:lvl==='advanced'?2:3;}
+
+// ─── Status ───────────────────────────────────────────────────────────────
+function getCoverageBreakdown(){
+  const overall={total:0,done:0,planned:0,risk:0,gap:0,na:0,recl:0};
+  const pillars=[];
+  if(!ROOT) return{overall,pillars};
+  (ROOT.children||[]).forEach(pillarNode=>{
+    const p={name:pillarNode.data.name,total:0,done:0,planned:0,risk:0,gap:0,na:0,recl:0};
+    eachAll(pillarNode,d=>{
+      if(d.data.type==='pillar'||d.data.type==='group')return;
+      p.total++;
+      const ann=ANN[nodePath(d)];
+      if(!ann)return;
+      if(ann==='done')p.done++;
+      else if(ann==='planned')p.planned++;
+      else if(ann==='risk')p.risk++;
+      else if(ann==='gap')p.gap++;
+      else if(ann==='na')p.na++;
+      else p.recl++;
+    });
+    pillars.push(p);
+    Object.keys(overall).forEach(k=>overall[k]+=p[k]);
+  });
+  return{overall,pillars};
+}
+function coverageTrackHTML(p){
+  const seg=n=>p.total?(n/p.total*100):0;
+  return`<div class="coverage-seg seg-done" style="width:${seg(p.done)}%"></div>
+    <div class="coverage-seg seg-plan" style="width:${seg(p.planned)}%"></div>
+    <div class="coverage-seg seg-risk" style="width:${seg(p.risk)}%"></div>
+    <div class="coverage-seg seg-gap" style="width:${seg(p.gap)}%"></div>
+    <div class="coverage-seg seg-na" style="width:${seg(p.na)}%"></div>
+    <div class="coverage-seg seg-recl" style="width:${seg(p.recl)}%"></div>`;
+}
+function updateStatus(){
+  const {overall,pillars}=getCoverageBreakdown();
+  const {total,done,planned:plan,risk,gap,na}=overall;
+  const tagged=done+plan+risk+gap+na;
+  const pct=total?Math.round(tagged/total*100):0;
+  document.getElementById('coveragePct').textContent=`${pct}%`;
+  document.getElementById('coverageTrack').innerHTML=coverageTrackHTML(overall);
+  document.getElementById('coverageSub').textContent=`${tagged} / ${total} tagged`;
+  const gaps=plan+risk+gap;
+  document.getElementById('tabPriCount').textContent=gaps?gaps:'';
+  document.getElementById('coveragePillars').innerHTML=
+    `<div class="wb-pop-sub">✓ ${done} have · ◑ ${plan} planned · ⚠ ${risk} risk · ? ${gap} not considered · ⊘ ${na} not relevant</div>`+
+    pillars.map(p=>{
+      const pTagged=p.done+p.planned+p.risk+p.gap+p.na;
+      const pPct=p.total?Math.round(pTagged/p.total*100):0;
+      return`<div class="coverage-pillar-row">
+        <div class="coverage-pillar-label"><span class="coverage-pillar-name">${p.name}</span><span class="coverage-pillar-pct">${pTagged}/${p.total} (${pPct}%)</span></div>
+        <div class="coverage-track coverage-track-sm">${coverageTrackHTML(p)}</div>
+      </div>`;
+    }).join('');
+}
+function togglePillarProgress(e){
+  e.stopPropagation();
+  document.getElementById('coveragePillars').classList.toggle('show');
+}
+
+// ─── Controls ─────────────────────────────────────────────────────────────
+function setLvl(max,btn){
+  document.querySelectorAll('.vbtn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  eachAll(ROOT,d=>{
+    if(!d.depth)return;
+    if(d.depth<max){if(d._children){d.children=d._children;d._children=null;}}
+    else{if(d.children){d._children=d.children;d.children=null;}}
+  });
+  draw();
+}
+function setMode(){ /* WOM: modes removed; tagging happens in the side drawer */ }
+function resetAll(){
+  if(!confirm('Clear all tags, notes and team assignments? Custom topics and version history are kept.'))return;
+  ANN={};TEAMS={};NOTES={};MAPPED={};
+  updateStatus();
+  saveState();
+  refreshPanels();
+  draw();
+}
+
+// ─── Tabs, menus and history dialog (WOM) ─────────────────────────────────
+function showTab(name){
+  document.querySelectorAll('.wb-tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));
+  ['assess','priority','summary'].forEach(v=>{document.getElementById('view-'+v).hidden=(v!==name);});
+  activePanel = name==='assess' ? null : name;
+  refreshPanels();
+  if(name==='assess')draw();
+}
+function toggleMenu(name,e){
+  e.stopPropagation();
+  const el=document.getElementById('menu-'+name);
+  const open=el.classList.contains('show');
+  closeMenus();
+  if(!open)el.classList.add('show');
+}
+function closeMenus(){
+  document.querySelectorAll('.wb-menu-pop.show,.wb-pop.show').forEach(m=>m.classList.remove('show'));
+}
+document.addEventListener('click',e=>{ if(!e.target.closest('.wb-menu-pop,.wb-pop')) closeMenus(); });
+function openHistory(){ closeMenus(); buildHistoryPanel(); document.getElementById('history-modal').classList.add('show'); }
+function closeHistory(){ document.getElementById('history-modal').classList.remove('show'); }
+function refreshPanels(){
+  if(activePanel==='summary')buildSummaryTable();
+  if(activePanel==='priority')buildPriorityPanel();
+  if(document.getElementById('history-modal').classList.contains('show'))buildHistoryPanel();
+}
+
+// ─── Summary ──────────────────────────────────────────────────────────────
+function getSummaryRows(){
+  const rows=[];
+  eachAll(ROOT,d=>{
+    if(d.depth===0)return;
+    const ancs=d.ancestors().reverse();
+    const pillar=ancs[1]?ancs[1].data.name:'';
+    let group='';
+    if(d.depth===3)group=ancs[2].data.name;
+    else if(d.depth===2&&d.parent&&d.parent.data.type==='group')group=d.parent.data.name;
+    const ann=ANN[nodePath(d)]||'';
+    const level=d.data.level||(d.data.type==='group'?'group':d.data.type==='pillar'?'pillar':'');
+    const team=(TEAMS[nodePath(d)]||[]).join(', ');
+    rows.push({pillar,group,name:d.data.name,level,ann,dtype:d.data.type||'topic',custom:!!d.data.custom,depth:d.depth,team,path:nodePath(d)});
+  });
+  return rows;
+}
+function setSumFilter(f){
+  SUM_FILTER=f;
+  buildSummaryTable();
+}
+function annLabel(ann){
+  if(!ann)return'';
+  if(ann==='done')return'✓ Have this';
+  if(ann==='planned')return'◑ Planned';
+  if(ann==='risk')return'⚠ Risk';
+  if(ann==='gap')return'? Not Considered';
+  if(ann==='na')return'⊘ Not Relevant';
+  if(ann==='mvp')return'↕ → MVP';
+  if(ann==='2.0')return'↕ → 2.0';
+  if(ann==='advanced')return'↕ → Advanced';
+  return ann;
+}
+function levelPill(level,isCustom){
+  if(!level||level==='pillar')return'';
+  const cls=isCustom?'lvl-custom':level==='mvp'?'lvl-mvp':level==='2.0'?'lvl-20':level==='advanced'?'lvl-adv':'lvl-grp';
+  const lbl=level==='mvp'?'MVP':level==='2.0'?'2.0':level==='advanced'?'Advanced':level;
+  const customTag=isCustom?' ★':'';
+  return`<span class="lvl-pill ${cls}">${lbl}${customTag}</span>`;
+}
+function buildSummaryTable(){
+  const rows=getSummaryRows();
+  const filtered=rows.filter(r=>{
+    if(SUM_FILTER!=='all'){
+      if(SUM_FILTER==='done'&&r.ann!=='done')return false;
+      if(SUM_FILTER==='planned'&&r.ann!=='planned')return false;
+      if(SUM_FILTER==='risk'&&r.ann!=='risk')return false;
+      if(SUM_FILTER==='gap'&&r.ann!=='gap')return false;
+      if(SUM_FILTER==='na'&&r.ann!=='na')return false;
+      if(SUM_FILTER==='recl'&&!(r.ann&&r.ann!=='done'&&r.ann!=='planned'&&r.ann!=='risk'&&r.ann!=='gap'&&r.ann!=='na'))return false;
+      if(SUM_FILTER==='none'&&r.ann)return false;
+    }
+    if(TEAM_FILTER){
+      if(r.dtype==='pillar'||r.dtype==='group')return true;
+      if(TEAM_FILTER==='unassigned')return!r.team;
+      return r.team===TEAM_FILTER;
+    }
+    return true;
+  });
+  const body=document.getElementById('sum-body');
+  const noRow=document.getElementById('no-rows');
+  body.innerHTML='';
+  if(!filtered.length){noRow.style.display='block';return;}
+  noRow.style.display='none';
+  filtered.forEach(r=>{
+    const tr=document.createElement('tr');
+    const rowCls=r.ann==='done'?'r-done':r.ann==='planned'?'r-plan':r.ann==='risk'?'r-risk':r.ann==='gap'?'r-gap':r.ann==='na'?'r-na':r.ann==='mvp'?'r-mvp':r.ann==='2.0'?'r-20':r.ann==='advanced'?'r-adv':'';
+    if(rowCls)tr.className=rowCls;
+    const annCls=r.ann==='done'?'ann-done':r.ann==='planned'?'ann-plan':r.ann==='risk'?'ann-risk':r.ann==='gap'?'ann-gap':r.ann==='na'?'ann-na':r.ann?'ann-recl':'ann-none';
+    const nameStyle=r.dtype==='pillar'?'font-weight:500;color:#085041':r.dtype==='group'?'color:#5F5E5A;font-style:italic':'color:#222';
+    const isDT=r.dtype!=='pillar'&&r.dtype!=='group';
+    tr.innerHTML=`<td class="${annCls}">${annLabel(r.ann)||'—'}</td>
+      <td style="font-weight:500;color:#085041;font-size:11px">${r.dtype==='pillar'?`<strong>${r.name}</strong>`:r.pillar}</td>
+      <td style="color:#5F5E5A;font-style:italic;font-size:11px">${r.dtype==='group'?r.name:(r.group||'')}</td>
+      <td style="${nameStyle}">${isDT||r.dtype==='group'?r.name:''}</td>
+      <td>${levelPill(r.level,r.custom)}</td>
+      <td style="font-size:10px;color:#6753AC">${r.team||''}</td>
+      <td style="font-size:11px;color:var(--rh-gray-dark);white-space:pre-wrap">${escHtml(NOTES[r.path]||'')}</td>`;
+    body.appendChild(tr);
+  });
+}
+
+// ─── Version history ──────────────────────────────────────────────────────
+function saveNamedVersion(){
+  const label=prompt('Name this snapshot (e.g. "After session 1"):','Snapshot '+new Date().toLocaleDateString());
+  if(label===null)return;
+  const snap={id:Date.now(),label:label||'Unnamed',timestamp:new Date().toISOString(),ann:{...ANN},mapped:{...MAPPED},custom:JSON.parse(JSON.stringify(customNodes)),priorityOrder:[...priorityOrder],teams:{...TEAMS},teamList:[...teamList],notes:{...NOTES}};
+  versions.unshift(snap);
+  if(versions.length>20)versions.pop();
+  saveState();
+  // Download the snapshot as a JSON file
+  const filename='wom-snapshot-'+snap.label.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.json';
+  dlFile(filename,JSON.stringify({...snap,exportedAs:'snapshot'},null,2),'application/json');
+  refreshPanels();
+}
+function restoreVersion(idx){
+  const v=versions[idx];
+  if(!v)return;
+  if(!confirm(`Restore snapshot "${v.label}"? Your current annotations will be replaced.`))return;
+  ANN=JSON.parse(JSON.stringify(v.ann));
+  MAPPED=JSON.parse(JSON.stringify(v.mapped||{}));
+  customNodes=JSON.parse(JSON.stringify(v.custom||[]));
+  TEAMS=JSON.parse(JSON.stringify(v.teams||{}));
+  teamList=v.teamList?[...v.teamList]:[];
+  NOTES=JSON.parse(JSON.stringify(v.notes||{}));
+  buildRoot();
+  updateStatus();
+  saveState();
+  refreshTeamFilter();
+  refreshPanels();
+  draw();
+}
+function diffVersions(idx){
+  const box=document.getElementById('diff-box');
+  const v=versions[idx];
+  if(!v){box.style.display='none';return;}
+  const cur=ANN, old=v.ann;
+  const allKeys=new Set([...Object.keys(cur),...Object.keys(old)]);
+  const added=[],changed=[],removed=[];
+  allKeys.forEach(k=>{
+    const shortK=k.split('|').slice(-1)[0];
+    if(cur[k]&&!old[k])added.push(`${shortK} → ${annLabel(cur[k])}`);
+    else if(!cur[k]&&old[k])removed.push(`${shortK} (was ${annLabel(old[k])})`);
+    else if(cur[k]!==old[k])changed.push(`${shortK}: ${annLabel(old[k])} → ${annLabel(cur[k])}`);
+  });
+  if(!added.length&&!changed.length&&!removed.length){box.innerHTML='<em>No differences from current state.</em>';box.style.display='block';return;}
+  let html='<strong>Compared to current state:</strong><br>';
+  if(added.length)html+=`<span class="diff-add">+ Added: ${added.join(', ')}</span><br>`;
+  if(changed.length)html+=`<span class="diff-chg">~ Changed: ${changed.join(', ')}</span><br>`;
+  if(removed.length)html+=`<span class="diff-rem">− Removed: ${removed.join(', ')}</span>`;
+  box.innerHTML=html;
+  box.style.display='block';
+}
+function downloadSnapshot(idx){
+  const v=versions[idx];
+  if(!v)return;
+  const filename='wom-snapshot-'+v.label.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.json';
+  dlFile(filename,JSON.stringify({...v,exportedAs:'snapshot'},null,2),'application/json');
+}
+function buildHistoryPanel(){
+  const list=document.getElementById('ver-list');
+  const noH=document.getElementById('no-history');
+  const box=document.getElementById('diff-box');
+  box.style.display='none';
+  list.innerHTML='';
+  if(!versions.length){noH.style.display='block';return;}
+  noH.style.display='none';
+  versions.forEach((v,i)=>{
+    const dt=new Date(v.timestamp);
+    const dateStr=dt.toLocaleDateString()+' '+dt.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'});
+    const annCount=Object.keys(v.ann).length;
+    const div=document.createElement('div');
+    div.className='ver-item';
+    div.innerHTML=`<div style="flex:1">
+      <div style="display:flex;align-items:center;gap:6px">
+        <span class="ver-label">${v.label}</span>
+        <span class="ver-diff" onclick="event.stopPropagation();diffVersions(${i})">Show diff</span>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:2px">
+        <span class="ver-time">${dateStr}</span>
+        <span class="ver-meta">${annCount} annotation${annCount!==1?'s':''}</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:4px">
+      <button onclick="event.stopPropagation();downloadSnapshot(${i})" style="font-size:11px;padding:2px 8px" title="Download this snapshot">↓</button>
+      <button onclick="event.stopPropagation();restoreVersion(${i})" style="font-size:11px;padding:2px 8px">Restore</button>
+    </div>`;
+    list.appendChild(div);
+  });
+}
+
+// ─── Priority panel ───────────────────────────────────────────────────────
+function getPriorityItems(){
+  const rows=[];
+  eachAll(ROOT,d=>{
+    if(d.depth===0||d.data.type==='pillar'||d.data.type==='group')return;
+    const ann=ANN[nodePath(d)];
+    if(!ann)return;
+    const ancs=d.ancestors().reverse();
+    const pillar=ancs[1]?ancs[1].data.name:'';
+    let group='';
+    if(d.depth===3)group=ancs[2].data.name;
+    else if(d.depth===2&&d.parent&&d.parent.data.type==='group')group=d.parent.data.name;
+    const team=(TEAMS[nodePath(d)]||[]).join(', ');
+    rows.push({path:nodePath(d),name:d.data.name,pillar,group,level:d.data.level||'',ann,custom:!!d.data.custom,team});
+  });
+  return rows;
+}
+function setPriFilter(f){
+  PRI_FILTER=f;
+  buildPriorityPanel();
+}
+function priMatch(r){
+  if(PRI_FILTER==='gaps'&&!['planned','risk','gap'].includes(r.ann))return false;
+  if(['planned','risk','gap'].includes(PRI_FILTER)&&r.ann!==PRI_FILTER)return false;
+  if(TEAM_FILTER){
+    if(TEAM_FILTER==='unassigned')return!r.team;
+    return r.team.split(', ').includes(TEAM_FILTER);
+  }
+  return true;
+}
+let dragSrcIdx = null;
+function buildPriorityPanel(){
+  const allItems=getPriorityItems();
+  const filtered=allItems.filter(priMatch);
+  // Sort by priority order first, then by maturity level
+  const orderMap={};
+  priorityOrder.forEach((p,i)=>orderMap[p]=i);
+  filtered.sort((a,b)=>{
+    const oa=orderMap[a.path]!==undefined?orderMap[a.path]:9999;
+    const ob=orderMap[b.path]!==undefined?orderMap[b.path]:9999;
+    if(oa!==ob)return oa-ob;
+    return lvlOrder(a.level)-lvlOrder(b.level);
+  });
+  const list=document.getElementById('pri-list');
+  const noPri=document.getElementById('no-pri');
+  list.innerHTML='';
+  if(!filtered.length){noPri.style.display='block';return;}
+  noPri.style.display='none';
+  // Group by maturity level for visual separation
+  let lastLvl='';
+  filtered.forEach((item,idx)=>{
+    if(item.level!==lastLvl){
+      const gh=document.createElement('div');
+      gh.className='pri-group-head';
+      const lvlName=item.level==='mvp'?'MVP':item.level==='2.0'?'2.0':item.level==='advanced'?'Advanced':'Other';
+      gh.innerHTML=`<span>${lvlName}</span><div class="pri-group-line"></div>`;
+      list.appendChild(gh);
+      lastLvl=item.level;
+    }
+    const annCls=item.ann==='done'?'pri-ann-done':item.ann==='planned'?'pri-ann-plan':item.ann==='risk'?'pri-ann-risk':item.ann==='gap'?'pri-ann-gap':item.ann==='na'?'pri-ann-na':'pri-ann-recl';
+    const div=document.createElement('div');
+    div.className='pri-item';
+    div.setAttribute('draggable','true');
+    div.dataset.path=item.path;
+    div.dataset.idx=idx;
+    const teamBadge=item.team?`<span style="font-size:9px;color:#6753AC;background:#E8DAFF;padding:1px 5px;border-radius:2px;margin-left:4px">${item.team}</span>`:'';
+    div.innerHTML=`<span class="pri-drag">⋮⋮</span>
+      <div style="flex:1;min-width:0">
+        <div class="pri-name">${item.name}${teamBadge}</div>
+        <div class="pri-path">${item.pillar}${item.group?' › '+item.group:''}</div>
+        ${NOTES[item.path]?`<div class="pri-note">✎ ${escHtml(NOTES[item.path])}</div>`:''}
+      </div>
+      <span class="pri-ann ${annCls}">${annLabel(item.ann)}</span>`;
+    div.addEventListener('dragstart',e=>{dragSrcIdx=idx;div.classList.add('dragging');e.dataTransfer.effectAllowed='move';});
+    div.addEventListener('dragend',()=>{div.classList.remove('dragging');list.querySelectorAll('.pri-item').forEach(el=>el.classList.remove('drag-over'));});
+    div.addEventListener('dragover',e=>{e.preventDefault();div.classList.add('drag-over');});
+    div.addEventListener('dragleave',()=>div.classList.remove('drag-over'));
+    div.addEventListener('drop',e=>{
+      e.preventDefault();div.classList.remove('drag-over');
+      if(dragSrcIdx===null||dragSrcIdx===idx)return;
+      // Rebuild priorityOrder based on this filtered list
+      const paths=filtered.map(it=>it.path);
+      const moved=paths.splice(dragSrcIdx,1)[0];
+      paths.splice(idx,0,moved);
+      // Merge with existing priorityOrder: preserve positions of non-filtered items
+      priorityOrder=paths;
+      saveState();
+      buildPriorityPanel();
+    });
+    list.appendChild(div);
+  });
+}
+function exportPriorityCSV(){
+  const allItems=getPriorityItems();
+  const orderMap={};priorityOrder.forEach((p,i)=>orderMap[p]=i);
+  allItems.sort((a,b)=>{
+    const oa=orderMap[a.path]!==undefined?orderMap[a.path]:9999;
+    const ob=orderMap[b.path]!==undefined?orderMap[b.path]:9999;
+    if(oa!==ob)return oa-ob;
+    return lvlOrder(a.level)-lvlOrder(b.level);
+  });
+  const filtered=allItems.filter(priMatch);
+  const csv=[['Priority','Pillar','Group','Topic','Level','Status','Team','Note'],...filtered.map((r,i)=>[i+1,r.pillar,r.group,r.name,r.level,annLabel(r.ann),(TEAMS[r.path]||[]).join(', '),NOTES[r.path]||''])]
+    .map(row=>row.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+  dlFile('wom-priority.csv',csv,'text/csv;charset=utf-8;');
+}
+function copyPriorityText(btn){
+  const allItems=getPriorityItems();
+  const orderMap={};priorityOrder.forEach((p,i)=>orderMap[p]=i);
+  allItems.sort((a,b)=>{
+    const oa=orderMap[a.path]!==undefined?orderMap[a.path]:9999;
+    const ob=orderMap[b.path]!==undefined?orderMap[b.path]:9999;
+    if(oa!==ob)return oa-ob;
+    return lvlOrder(a.level)-lvlOrder(b.level);
+  });
+  let out='WOM Priority List\n=================\n';
+  let lastLvl='';
+  allItems.filter(priMatch).forEach((r,i)=>{
+    if(r.level!==lastLvl){out+=`\n[${r.level.toUpperCase()}]\n`;lastLvl=r.level;}
+    out+=`  ${i+1}. ${r.name} (${r.pillar}${r.group?' › '+r.group:''}) — ${annLabel(r.ann)}${NOTES[r.path]?' — '+NOTES[r.path].replace(/\n/g,' / '):''}\n`;
+  });
+  navigator.clipboard.writeText(out).then(()=>{const o=btn.textContent;btn.textContent='Copied ✓';setTimeout(()=>btn.textContent=o,2000);}).catch(()=>{});
+}
+
+// ─── Add custom topic ─────────────────────────────────────────────────────
+function openAddModal(){document.getElementById('add-modal').classList.add('show');}
+function closeAddModal(){
+  document.getElementById('add-modal').classList.remove('show');
+  ['at-name','at-pillar','at-group','at-level','at-desc'].forEach(id=>document.getElementById(id).value='');
+}
+function updateGroupList(){
+  const pillar=document.getElementById('at-pillar').value;
+  const sel=document.getElementById('at-group');
+  sel.innerHTML='<option value="">— direct child of pillar —</option>';
+  (PILLAR_GROUPS[pillar]||[]).forEach(g=>{const o=document.createElement('option');o.value=g;o.textContent=g;sel.appendChild(o);});
+}
+function addTopic(){
+  const name=document.getElementById('at-name').value.trim();
+  const pillar=document.getElementById('at-pillar').value;
+  const group=document.getElementById('at-group').value;
+  const level=document.getElementById('at-level').value;
+  const desc=document.getElementById('at-desc').value.trim();
+  if(!name||!pillar||!level){alert('Please fill in topic name, pillar, and maturity level.');return;}
+  customNodes.push({name,pillar,group,level,desc});
+  buildRoot();
+  // Expand the target pillar
+  eachAll(ROOT,d=>{
+    if(d.data.name===pillar&&d._children){d.children=d._children;d._children=null;}
+    if(group&&d.data.name===group&&d._children){d.children=d._children;d._children=null;}
+  });
+  closeAddModal();
+  saveState();
+  draw();
+}
+
+// ─── Node selection & action bar ──────────────────────────────────────────
+let selectedNode = null;
+function escHtml(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function isTopic(d){return d && d.depth>0 && d.data.type!=='pillar' && d.data.type!=='group';}
+function selectNode(d, opts) {
+  if (!isTopic(d)) return;
+  selectedNode = d;
+  draw();
+  if (opts && opts.scroll) {
+    const g=[...document.querySelectorAll('#sv g.nd')].find(n=>{const x=d3.select(n).datum();return x&&nodePath(x)===nodePath(d);});
+    if (g) g.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
+  }
+}
+function deselectNode() {
+  selectedNode = null;
+  draw();
+}
+const STATUS_BTNS=[['done','✓','Have this'],['planned','◑','Planned'],['risk','⚠','Risk'],['gap','?','Not considered'],['na','⊘','Not relevant']];
+function renderDrawer(){
+  const el=document.getElementById('drawer');
+  if(!el)return;
+  const d=selectedNode;
+  if(!d){
+    el.innerHTML=`<div class="dr-empty">
+      <h3>Select a topic</h3>
+      <p>Click a pillar or group to expand it, then click a topic to see its description and discussion prompts and to tag it.</p>
+      <p>Tip: select the first topic and use <kbd>↓</kbd> to walk through the model, tagging each topic with <kbd>1</kbd>–<kbd>5</kbd>.</p>
+      <p class="dr-small">Tags: ✓ Have this · ◑ Planned · ⚠ Risk · ? Not considered · ⊘ Not relevant</p></div>`;
+    return;
+  }
+  const key=nodePath(d), ann=ANN[key], teams=TEAMS[key]||[];
+  const ancs=d.ancestors().reverse().slice(1,-1).map(a=>a.data.name.replace(/\n/g,' '));
+  const guide=GUIDE[d.data.name]||(d.data.desc?{desc:d.data.desc,prompts:[]}:{desc:'',prompts:[]});
+  const dup=DUPLICATE_NAMES[d.data.name];
+  const others=dup?dup.filter(o=>o.path!==key):[];
+  el.innerHTML=`
+    <div class="dr-crumb">${ancs.map(escHtml).join(' › ')}</div>
+    <div class="dr-title"><h3>${escHtml(d.data.name)}</h3>${levelPill(d.data.level,!!d.data.custom)}<button class="dr-x" title="Close (Esc)" onclick="deselectNode()">✕</button></div>
+    ${guide.desc?`<p class="dr-desc">${escHtml(guide.desc)}</p>`:''}
+    ${others.length?`<p class="dr-dup">⚠ Also appears under ${others.map(o=>escHtml([o.pillar,o.group].filter(Boolean).join(' › '))).join('; ')}.</p>`:''}
+    ${guide.prompts&&guide.prompts.length?`<div class="dr-label">Discussion prompts</div><ul class="dr-prompts">${guide.prompts.map(p=>`<li>${escHtml(p)}</li>`).join('')}</ul>`:''}
+    <div class="dr-label">Status</div>
+    <div class="dr-status">${STATUS_BTNS.map(([k,i,l],n)=>`<button class="st st-${k}${ann===k?' on':''}" onclick="selAction('${k}')" title="Key ${n+1}"><span>${i}</span>${l}<kbd>${n+1}</kbd></button>`).join('')}
+      ${ann?`<button class="st st-clear" onclick="selAction('clear')" title="Key 0">Clear<kbd>0</kbd></button>`:''}</div>
+    <div class="dr-label">Note</div>
+    <textarea class="dr-note" id="drNote" placeholder="Customer's own words, evidence, or a different view on the level…" oninput="onNoteInput(this.value)">${escHtml(NOTES[key]||'')}</textarea>
+    <div class="dr-row">
+      <button onclick="selAssignTeam()">👥 ${teams.length?escHtml(teams.join(', ')):'Assign team'}</button>
+      <label class="dr-check"><input type="checkbox" ${MAPPED[key]?'checked':''} onchange="selToggleMap()"> Send to Reliance Map</label>
+    </div>
+    ${d.data.custom?`<div class="dr-row"><button class="wb-danger" onclick="selDelete()">🗑 Delete custom topic</button></div>`:''}
+    <div class="dr-nav"><button onclick="stepTopic(-1)">↑ Previous</button><button onclick="stepTopic(1)">Next ↓</button></div>`;
+}
+let noteTimer=null;
+function onNoteInput(v){
+  if(!selectedNode)return;
+  const key=nodePath(selectedNode);
+  if(v.trim())NOTES[key]=v; else delete NOTES[key];
+  clearTimeout(noteTimer);
+  noteTimer=setTimeout(()=>{saveState();refreshPanels();
+    const g=[...document.querySelectorAll('#sv g.nd')].find(n=>{const x=d3.select(n).datum();return x&&nodePath(x)===key;});
+    if(g)draw();},400);
+}
+function allTopicsInOrder(){
+  const out=[];
+  eachAll(ROOT,d=>{ if(isTopic(d)) out.push(d); });
+  return out;
+}
+function stepTopic(dir){
+  const list=allTopicsInOrder();
+  if(!list.length)return;
+  let i=selectedNode?list.findIndex(d=>nodePath(d)===nodePath(selectedNode)):-1;
+  i = i<0 ? (dir>0?0:list.length-1) : Math.min(list.length-1,Math.max(0,i+dir));
+  const t=list[i];
+  let n=t.parent; while(n){ if(n._children){n.children=n._children;n._children=null;} n=n.parent; }
+  selectNode(t,{scroll:true});
+}
+function selAction(action) {
+  if (!selectedNode) return;
+  const key = nodePath(selectedNode);
+  if (action === 'clear') delete ANN[key];
+  else ANN[key] = action;
+  updateStatus(); saveState(); refreshPanels();
+  draw();
+}
+function selToggleMap() {
+  if (!selectedNode) return;
+  const key = nodePath(selectedNode);
+  if (MAPPED[key]) delete MAPPED[key];
+  else MAPPED[key] = true;
+  saveState(); draw();
+}
+function selAssignTeam() {
+  if (!selectedNode) return;
+  openTeamModal(selectedNode);
+}
+function selDuplicate() {
+  if (!selectedNode || selectedNode.data.custom) return;
+  const parent = selectedNode.parent;
+  if (!parent) return;
+  const newName = selectedNode.data.name + ' (copy)';
+  const newNode = {name: newName, custom: true};
+  if (!parent.data.children) parent.data.children = [];
+  parent.data.children.push(newNode);
+  if (parent.children) {
+    const child = d3.hierarchy(newNode);
+    child.depth = parent.depth + 1;
+    child.parent = parent;
+    child.data.type = selectedNode.data.type;
+    parent.children.push(child);
+  }
+  saveState(); draw();
+}
+function selDelete() {
+  if (!selectedNode || !selectedNode.data.custom) return;
+  if (!confirm('Delete custom topic "' + selectedNode.data.name + '"?')) return;
+  const key = nodePath(selectedNode);
+  delete ANN[key];
+  delete TEAMS[key];
+  delete NOTES[key];
+  const parent = selectedNode.parent;
+  if (parent) {
+    if (parent.children) parent.children = parent.children.filter(c => c !== selectedNode);
+    if (parent._children) parent._children = parent._children.filter(c => c !== selectedNode);
+    if (parent.data.children) parent.data.children = parent.data.children.filter(c => c.name !== selectedNode.data.name || !c.custom);
+  }
+  deselectNode();
+  updateStatus(); saveState(); refreshPanels();
+}
+
+// ─── Team assignment ──────────────────────────────────────────────────────
+let teamModalPath = '';
+function openTeamModal(d) {
+  teamModalPath = nodePath(d);
+  document.getElementById('team-modal-topic').textContent = d.data.name;
+  refreshTeamCheckboxes();
+  refreshTeamChips();
+  document.getElementById('tm-new-name').value = '';
+  document.getElementById('team-modal').classList.add('show');
+}
+function closeTeamModal() {
+  document.getElementById('team-modal').classList.remove('show');
+  teamModalPath = '';
+}
+function refreshTeamCheckboxes() {
+  const container = document.getElementById('tm-checkboxes');
+  const current = TEAMS[teamModalPath] || [];
+  if (!teamList.length) { container.innerHTML = '<span style="font-size:12px;color:var(--rh-gray-light)">No teams yet — add one below</span>'; return; }
+  container.innerHTML = teamList.map(t =>
+    `<label style="display:flex;align-items:center;gap:6px;padding:4px 0;font-size:13px;cursor:pointer"><input type="checkbox" class="tm-cb" value="${t}" ${current.includes(t)?'checked':''} style="accent-color:var(--rh-red);width:15px;height:15px"> ${t}</label>`
+  ).join('');
+}
+function refreshTeamChips() {
+  const container = document.getElementById('tm-team-list');
+  if (!teamList.length) { container.innerHTML = '<span style="font-size:11px;color:var(--rh-gray-light)">No teams yet</span>'; return; }
+  container.innerHTML = teamList.map((t, i) =>
+    `<span class="tm-chip">${t}<span class="tm-chip-del" onclick="removeTeam(${i})" title="Delete team">×</span></span>`
+  ).join('');
+}
+function addTeamFromModal() {
+  const input = document.getElementById('tm-new-name');
+  const name = input.value.trim();
+  if (!name) return;
+  if (teamList.includes(name)) { input.value = ''; return; }
+  teamList.push(name);
+  teamList.sort((a, b) => a.localeCompare(b));
+  if (!TEAMS[teamModalPath]) TEAMS[teamModalPath] = [];
+  if (!TEAMS[teamModalPath].includes(name)) TEAMS[teamModalPath].push(name);
+  refreshTeamCheckboxes();
+  refreshTeamChips();
+  refreshTeamFilter();
+  input.value = '';
+  saveState();
+}
+function removeTeam(idx) {
+  const name = teamList[idx];
+  if (!confirm(`Delete team "${name}"? Assignments using this team will be cleared.`)) return;
+  teamList.splice(idx, 1);
+  Object.keys(TEAMS).forEach(k => { TEAMS[k] = TEAMS[k].filter(t => t !== name); if (!TEAMS[k].length) delete TEAMS[k]; });
+  if (TEAM_FILTER === name) { TEAM_FILTER = ''; }
+  refreshTeamSelect();
+  refreshTeamChips();
+  refreshTeamFilter();
+  saveState();
+  refreshPanels();
+  draw();
+}
+function setTeamFilter(val) {
+  TEAM_FILTER = val;
+  refreshPanels();
+  draw();
+}
+function refreshTeamFilter() {
+  const sel = document.getElementById('teamFilter');
+  const cur = TEAM_FILTER;
+  sel.innerHTML = '<option value="">All teams</option>';
+  teamList.forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t; sel.appendChild(o); });
+  const u = document.createElement('option'); u.value = 'unassigned'; u.textContent = 'Unassigned'; sel.appendChild(u);
+  sel.value = cur;
+  document.getElementById('teamFilterWrap').style.display = teamList.length ? '' : 'none';
+}
+function assignTeam() {
+  const checked = [...document.querySelectorAll('.tm-cb:checked')].map(cb => cb.value);
+  if (checked.length) TEAMS[teamModalPath] = checked;
+  else delete TEAMS[teamModalPath];
+  closeTeamModal();
+  saveState();
+  refreshPanels();
+  draw();
+}
+
+// ─── Exports ──────────────────────────────────────────────────────────────
+function dlFile(name,content,type){
+  const blob=new Blob([content],{type});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=name;
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+function exportCSV(){
+  const rows=getSummaryRows();
+  const csv=[['Pillar','Group','Topic','Level','Status','Team','Note'],...rows.map(r=>[
+    r.dtype==='pillar'?r.name:r.pillar,
+    r.dtype==='group'?r.name:r.group,
+    r.dtype!=='pillar'&&r.dtype!=='group'?r.name:'',
+    r.level,annLabel(r.ann),r.team||'',NOTES[r.path]||''
+  ])].map(row=>row.map(c=>`"${String(c||'').replace(/"/g,'""')}"`).join(',')).join('\r\n');
+  dlFile('wom-assessment.csv',csv,'text/csv;charset=utf-8;');
+}
+function exportJSON(){
+  const payload={exported:new Date().toISOString(),ANN,MAPPED,customNodes,versions,priorityOrder,TEAMS,teamList,NOTES};
+  dlFile('wom-assessment.json',JSON.stringify(payload,null,2),'application/json');
+}
+function importJSON(evt){
+  const file=evt.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const p=JSON.parse(e.target.result);
+      if(p.exportedAs==='snapshot'){
+        if(!confirm(`Load snapshot "${p.label}"? Your current annotations will be replaced.`)){evt.target.value='';return;}
+        ANN=JSON.parse(JSON.stringify(p.ann||{}));
+        MAPPED=JSON.parse(JSON.stringify(p.mapped||{}));
+        customNodes=JSON.parse(JSON.stringify(p.custom||[]));
+        priorityOrder=p.priorityOrder||[];
+        TEAMS=JSON.parse(JSON.stringify(p.teams||{}));
+        NOTES=JSON.parse(JSON.stringify(p.notes||{}));
+        if(p.teamList) p.teamList.forEach(t=>{if(!teamList.includes(t))teamList.push(t);});
+        teamList.sort((a,b)=>a.localeCompare(b));
+        if(!versions.find(v=>v.id===p.id)) versions.unshift({id:p.id,label:p.label,timestamp:p.timestamp,ann:p.ann,custom:p.custom,priorityOrder:p.priorityOrder,teams:p.teams,teamList:p.teamList,notes:p.notes});
+      } else {
+        if(!confirm('Load full session export? This will replace all current data including version history.')){evt.target.value='';return;}
+        ANN=p.ANN||{};MAPPED=p.MAPPED||{};customNodes=p.customNodes||[];versions=p.versions||[];priorityOrder=p.priorityOrder||[];
+        TEAMS=p.TEAMS||{};teamList=p.teamList||[];NOTES=p.NOTES||{};
+      }
+      buildRoot();updateStatus();saveState();refreshTeamFilter();refreshPanels();draw();
+      dismissLanding();
+    }catch(err){alert('Could not parse JSON file. Please check it is a valid WOM export or snapshot.');}
+    evt.target.value='';
+  };
+  reader.readAsText(file);
+}
+function copyText(btn){
+  const rows=getSummaryRows();
+  let out='Workload Operational Model — Assessment\n'+'='.repeat(40)+'\n';
+  let curPillar='',curGroup='';
+  rows.forEach(r=>{
+    if(r.dtype==='pillar'){out+=`\n${r.name.toUpperCase()}\n`;curPillar=r.name;curGroup='';}
+    else if(r.dtype==='group'){out+=`  [${r.name}]\n`;curGroup=r.name;}
+    else{
+      const pfx=r.ann==='done'?'✓':r.ann==='planned'?'◑':r.ann==='risk'?'⚠':r.ann==='gap'?'?':r.ann==='na'?'⊘':r.ann?'↕':'·';
+      const ind=curGroup?'      ':'    ';
+      const lvl=r.level?` (${r.level})`:'';
+      const sta=r.ann&&r.ann!=='done'&&r.ann!=='planned'&&r.ann!=='risk'&&r.ann!=='gap'&&r.ann!=='na'?` → ${r.ann}`:'';
+      const teamTag=r.team?` [${r.team}]`:'';
+      const noteTag=NOTES[r.path]?` — ${NOTES[r.path].replace(/\n/g,' / ')}`:'';
+      out+=`${ind}${pfx} ${r.name}${lvl}${sta}${teamTag}${noteTag}\n`;
+    }
+  });
+  const done=Object.values(ANN).filter(v=>v==='done').length;
+  const plan=Object.values(ANN).filter(v=>v==='planned').length;
+  const risk=Object.values(ANN).filter(v=>v==='risk').length;
+  const gap=Object.values(ANN).filter(v=>v==='gap').length;
+  const na=Object.values(ANN).filter(v=>v==='na').length;
+  out+=`\nSummary: ${done} have this · ${plan} planned · ${risk} risk · ${gap} not considered · ${na} not relevant\n`;
+  navigator.clipboard.writeText(out).then(()=>{const o=btn.textContent;btn.textContent='Copied ✓';setTimeout(()=>btn.textContent=o,2000);}).catch(()=>{
+    const w=window.open('','_blank');
+    w.document.write('<pre style="font-family:monospace;font-size:13px;padding:20px">'+out.replace(/</g,'&lt;')+'</pre>');
+  });
+}
+
+// ─── Export: draw.io ──────────────────────────────────────────────────────
+function exportDrawio(){
+  const NW_D=160, NH_D=40, GAP_X=20, GAP_Y=60;
+  let cellId=2;
+  const cells=[];
+  const edges=[];
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function collectNodes(d,depth,sibIdx,parentId,sibCount){
+    const id=cellId++;
+    const ann=ANN[nodePath(d)];
+    const teams=TEAMS[nodePath(d)]||[];
+    const c=getColor(d);
+    let label=d.data.name;
+    if(ann&&d.depth>0){
+      const pfx=ann==='done'?'✓ ':ann==='planned'?'◑ ':ann==='risk'?'⚠ ':ann==='gap'?'? ':ann==='na'?'⊘ ':'↕ ';
+      label=pfx+label;
+    }
+    if(teams.length)label+=' ['+teams.join(', ')+']';
+    const allAtDepth=[];
+    function countAtDepth(n,curD){
+      if(curD===depth)allAtDepth.push(n);
+      [...(n.children||[]),...(n._children||[])].forEach(ch=>countAtDepth(ch,curD+1));
+    }
+    countAtDepth(ROOT,0);
+    const totalW=(allAtDepth.length)*(NW_D+GAP_X);
+    const globalIdx=allAtDepth.indexOf(d);
+    const x=globalIdx>=0?globalIdx*(NW_D+GAP_X)+(totalW>0?(totalW-allAtDepth.length*(NW_D+GAP_X))/2:0):sibIdx*(NW_D+GAP_X);
+    const y=depth*(NH_D+GAP_Y);
+    const rounded=d.data.type==='root'||d.data.type==='pillar'?'1':'0';
+    const fw=d.data.type==='root'||d.data.type==='pillar'?'1':'0';
+    const style=`shape=rectangle;whiteSpace=wrap;html=1;rounded=${rounded};fillColor=${c.f};strokeColor=${c.s};fontColor=${c.t};fontSize=11;fontStyle=${fw};`;
+    cells.push(`<mxCell id="${id}" value="${esc(label)}" style="${esc(style)}" vertex="1" parent="1"><mxGeometry x="${x}" y="${y}" width="${NW_D}" height="${NH_D}" as="geometry"/></mxCell>`);
+    if(parentId!==null){
+      const eid=cellId++;
+      edges.push(`<mxCell id="${eid}" edge="1" source="${parentId}" target="${id}" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;html=1;" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>`);
+    }
+    const kids=[...(d.children||[]),...(d._children||[])];
+    kids.forEach((ch,i)=>collectNodes(ch,depth+1,i,id,kids.length));
+  }
+  collectNodes(ROOT,0,0,null,1);
+  const xml=`<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" type="device">
+<diagram id="wom" name="WOM Assessment">
+<mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="4000" pageHeight="3000">
+<root>
+<mxCell id="0"/>
+<mxCell id="1" parent="0"/>
+${cells.join('\n')}
+${edges.join('\n')}
+</root>
+</mxGraphModel>
+</diagram>
+</mxfile>`;
+  dlFile('wom-assessment.drawio',xml,'application/xml');
+}
+
+// ─── Export: Miro CSV ─────────────────────────────────────────────────────
+function exportMiroCSV(){
+  const rows=getSummaryRows();
+  const csvRows=[['Title','Description','Status','Level','Team','Pillar','Group','Note']];
+  rows.forEach(r=>{
+    if(r.dtype==='pillar'||r.dtype==='group')return;
+    const guide=GUIDE[r.name];
+    const desc=guide?guide.desc:'';
+    csvRows.push([r.name,desc,annLabel(r.ann),r.level,r.team||'',r.pillar,r.group,NOTES[r.path]||'']);
+  });
+  const csv=csvRows.map(row=>row.map(c=>`"${String(c||'').replace(/"/g,'""')}"`).join(',')).join('\r\n');
+  dlFile('wom-miro-import.csv',csv,'text/csv;charset=utf-8;');
+}
+
+// ─── Tooltip ──────────────────────────────────────────────────────────────
+let ttTimer=null;
+const TT=document.getElementById('tooltip');
+function showTooltip(d,mx,my){
+  const name=d.data.name;
+  const guide=GUIDE[name]||(d.data.desc?{desc:d.data.desc,prompts:[]}:null);
+  if(!guide)return;
+  document.getElementById('tt-custom-badge').style.display=d.data.custom?'inline-block':'none';
+  document.getElementById('tt-title').textContent=name;
+  document.getElementById('tt-desc').textContent=guide.desc||'';
+  const dupEl=document.getElementById('tt-dup');
+  const dupList=DUPLICATE_NAMES[name];
+  const others=dupList?dupList.filter(o=>o.path!==nodePath(d)):[];
+  if(others.length){
+    const locs=others.map(o=>[o.pillar,o.group].filter(Boolean).join(' → ')+(o.level?` (${o.level})`:'')).join('; ');
+    dupEl.textContent=`⚠ This topic name also appears under: ${locs} — consider tagging both.`;
+    dupEl.style.display='block';
+  } else {
+    dupEl.style.display='none';
+  }
+  const ql=document.getElementById('tt-ql-head');
+  const pp=document.getElementById('tt-prompts');
+  pp.innerHTML='';
+  if(guide.prompts&&guide.prompts.length){
+    ql.style.display='block';
+    guide.prompts.forEach(p=>{const el=document.createElement('div');el.className='tt-prompt';el.textContent=p;pp.appendChild(el);});
+  } else {ql.style.display='none';}
+  positionTooltip(mx,my);
+  TT.classList.add('show');
+}
+function positionTooltip(mx,my){
+  const W=TT.offsetWidth||280, H=TT.offsetHeight||180;
+  const vw=window.innerWidth, vh=window.innerHeight;
+  let x=mx+14, y=my+10;
+  if(x+W>vw-8)x=mx-W-8;
+  if(y+H>vh-8)y=Math.max(8,vh-H-8);
+  TT.style.left=x+'px';TT.style.top=y+'px';
+}
+function hideTooltip(){TT.classList.remove('show');}
+
+// ─── Click handler ────────────────────────────────────────────────────────
+function handleClick(d){
+  if(d.depth===0)return;
+  if(isTopic(d)){ selectNode(d); return; }
+  if(d.children||d._children){ toggle(d); draw(); }
+}
+
+// ─── Draw ─────────────────────────────────────────────────────────────────
+var draw = function(){
+  G.selectAll('*').remove();
+  const tree=LAY(ROOT);
+  const nodes=tree.descendants();
+  const links=tree.links();
+  let x0=Infinity,x1=-Infinity,y1=-Infinity;
+  nodes.forEach(d=>{if(d.x-NH/2<x0)x0=d.x-NH/2;if(d.x+NH/2>x1)x1=d.x+NH/2;if(d.y>y1)y1=d.y;});
+  const P=20,BADGE=150,ox=P,oy=-x0+P;
+  SV.attr('width',Math.max(y1+NW+BADGE+P*2,300)).attr('height',Math.max(x1-x0+P*2,200));
+  links.forEach(l=>{
+    const sx=l.source.y+ox+NW,sy=l.source.x+oy,tx=l.target.y+ox,ty=l.target.x+oy,mx=(sx+tx)/2;
+    G.append('path').attr('fill','none').attr('stroke','#C5C4BC').attr('stroke-width',0.9)
+      .attr('d',`M${sx},${sy}C${mx},${sy} ${mx},${ty} ${tx},${ty}`);
+  });
+  nodes.forEach(d=>{
+    const c=getColor(d);
+    const ann=ANN[nodePath(d)];
+    const isAnn=!!ann&&d.depth>0;
+    const canExpand=(d.children||d._children)&&d.depth>0;
+    const isLeaf=!d.children&&!d._children&&d.depth>0;
+    const hasGuide=!!(GUIDE[d.data.name]||(d.data.custom&&d.data.desc));
+    const nx=d.y+ox,ny=d.x+oy-NH/2;
+    const isSel=selectedNode&&nodePath(d)===nodePath(selectedNode);
+    const ng=G.append('g').attr('class','nd'+(isSel?' nd-selected':'')).datum(d)
+      .attr('transform',`translate(${nx},${ny})`).style('cursor',d.depth===0?'default':'pointer')
+      .on('click',()=>handleClick(d))
+      .on('mousemove',e=>{
+        if(!hasGuide||isLeaf){hideTooltip();return;}
+        clearTimeout(ttTimer);
+        ttTimer=setTimeout(()=>showTooltip(d,e.clientX,e.clientY),220);
+      })
+      .on('mouseleave',()=>{clearTimeout(ttTimer);hideTooltip();})
+      .on('mouseover',function(){d3.select(this).select('.nr').attr('opacity',0.8);})
+      .on('mouseout',function(){d3.select(this).select('.nr').attr('opacity',1);});
+    if(isAnn){
+      ng.append('rect').attr('x',-2).attr('y',-2).attr('width',NW+4).attr('height',NH+4).attr('rx',7)
+        .attr('fill','none').attr('stroke',c.s).attr('stroke-width',2).attr('opacity',0.35).attr('pointer-events','none');
+    }
+    if(isSel){
+      ng.append('rect').attr('x',-4).attr('y',-4).attr('width',NW+8).attr('height',NH+8).attr('rx',8)
+        .attr('fill','none').attr('stroke','#0066CC').attr('stroke-width',2).attr('stroke-dasharray','5,3').attr('pointer-events','none');
+    }
+    // Custom topic: dashed border
+    const sw=d.data.type==='root'?2:d.data.type==='pillar'?1.5:isAnn?1.5:0.75;
+    const rect=ng.append('rect').attr('class','nr').attr('width',NW).attr('height',NH).attr('rx',5)
+      .attr('fill',c.f).attr('stroke',c.s).attr('stroke-width',sw);
+    if(d.data.custom&&!isAnn)rect.attr('stroke-dasharray','4,2');
+
+    const isBig=d.data.type==='root'||d.data.type==='pillar';
+    const lines=wrapName(d.data.name);
+    const fs=isBig?12:11,fw=isBig?500:400;
+    const badgeW=isAnn?12:0,indW=canExpand?14:0;
+    const cx=(NW+badgeW-indW)/2;
+    if(lines.length===1){
+      ng.append('text').attr('x',cx).attr('y',NH/2).attr('text-anchor','middle').attr('dominant-baseline','middle')
+        .attr('font-size',fs).attr('font-weight',fw).attr('fill',c.t).attr('pointer-events','none').text(lines[0]);
+    } else {
+      const lfs=Math.max(fs-1,9),gap=lfs+2;
+      const t=ng.append('text').attr('text-anchor','middle').attr('pointer-events','none')
+        .attr('font-size',lfs).attr('font-weight',fw).attr('fill',c.t);
+      t.append('tspan').attr('x',cx).attr('y',NH/2-gap/2+1).text(lines[0]);
+      t.append('tspan').attr('x',cx).attr('dy',gap).text(lines[1]);
+    }
+    if(isAnn){
+      const icon=ann==='done'?'✓':ann==='planned'?'◑':ann==='risk'?'⚠':ann==='gap'?'?':ann==='na'?'⊘':'↕';
+      ng.append('text').attr('x',6).attr('y',NH/2+1).attr('dominant-baseline','middle')
+        .attr('font-size',10).attr('font-weight',500).attr('fill',c.s).attr('pointer-events','none').text(icon);
+    }
+    // Hover dot for topics with guide (top-right for leaves, top-left for groups so it doesn't clash with the expand indicator)
+    if(hasGuide&&d.data.type==='group'&&d.depth>0){
+      ng.append('circle').attr('cx',6).attr('cy',6).attr('r',3).attr('fill',c.s).attr('opacity',0.5).attr('pointer-events','none');
+    }
+    if(canExpand){
+      ng.append('text').attr('x',NW-7).attr('y',NH/2+1).attr('text-anchor','middle').attr('dominant-baseline','middle')
+        .attr('font-size',9).attr('fill',c.s).attr('pointer-events','none')
+        .text(d.children?'▾':('▸'+(d._children?d._children.length:'')));
+      ng.append('rect').attr('x',NW-18).attr('y',2).attr('width',16).attr('height',NH-4).attr('rx',3)
+        .attr('fill','transparent').style('cursor','pointer')
+        .on('click',event=>{event.stopPropagation();toggle(d);draw();});
+    }
+    const nodeKey = nodePath(d);
+    const nodeTeams = TEAMS[nodeKey] || [];
+    const badges = [];
+    if (NOTES[nodeKey] && d.depth > 0) badges.push('✎ note');
+    if (MAPPED[nodeKey] && d.depth > 0) badges.push('⑂ mapped');
+    if (nodeTeams.length && d.depth > 0) badges.push(nodeTeams.join(', '));
+    if (badges.length && isLeaf) {
+      ng.append('text').attr('x', NW + 8).attr('y', NH/2 + 1).attr('dominant-baseline', 'middle')
+        .attr('font-size', 10).attr('font-weight', 500).attr('fill', '#6753AC')
+        .attr('pointer-events', 'none').text(badges.join('  ·  '));
+    }
+    if (TEAM_FILTER && d.depth > 0) {
+      const match = TEAM_FILTER === 'unassigned' ? !nodeTeams.length : nodeTeams.includes(TEAM_FILTER);
+      if (!match && d.data.type !== 'root' && d.data.type !== 'pillar') {
+        ng.attr('opacity', 0.25);
+      }
+    }
+  });
+}
+
+// WOM: keep the drawer in sync with every redraw
+const _drawTree = draw;
+draw = function(){ _drawTree(); renderDrawer(); };
+
+// ─── Search ───────────────────────────────────────────────────────────────
+let searchTerm = '';
+function onSearch(val) {
+  searchTerm = val.trim().toLowerCase();
+  document.getElementById('searchClear').style.display = searchTerm ? 'inline-block' : 'none';
+  if (!searchTerm) {
+    document.getElementById('searchCount').style.display = 'none';
+    draw();
+    return;
+  }
+  // Find matches first (looking through both expanded and collapsed branches)
+  const matches = [];
+  eachAll(ROOT, d => {
+    const name = (d.data.name || '').toLowerCase().replace(/\n/g, ' ');
+    if (d.depth > 0 && name.includes(searchTerm)) matches.push(d);
+  });
+  // Collapse everything below the pillars, then re-expand only the path to each match
+  eachAll(ROOT, d => {
+    if (d.depth > 0 && d.children) { d._children = d.children; d.children = null; }
+  });
+  matches.forEach(d => {
+    let node = d;
+    while (node) {
+      if (node._children) { node.children = node._children; node._children = null; }
+      node = node.parent;
+    }
+  });
+  draw();
+  highlightSearch();
+}
+function clearSearch() {
+  document.getElementById('searchBox').value = '';
+  onSearch('');
+}
+function highlightSearch() {
+  if (!searchTerm) return;
+  let count = 0;
+  document.querySelectorAll('#sv g.nd').forEach(g => {
+    const d = d3.select(g).datum();
+    if (!d) return;
+    const name = (d.data.name || '').toLowerCase().replace(/\n/g, ' ');
+    const match = name.includes(searchTerm);
+    const rect = g.querySelector('.nr');
+    if (rect) rect.style.outline = match && d.depth > 0 ? '2px solid var(--rh-red)' : 'none';
+    if (match && d.depth > 0) count++;
+  });
+  const sc = document.getElementById('searchCount');
+  sc.style.display = 'inline';
+  sc.textContent = count === 0 ? 'No matches' : count + ' match' + (count !== 1 ? 'es' : '');
+}
+
+// ─── Help modal ───────────────────────────────────────────────────────────
+function toggleHelp() {
+  const m = document.getElementById('help-modal');
+  m.classList.toggle('show');
+}
+function closeHelp() {
+  document.getElementById('help-modal').classList.remove('show');
+}
+
+// ─── Mode indicator ───────────────────────────────────────────────────────
+const MODE_LABELS = {
+  nav: null,
+  done: '✓ Mode: Have this',
+  planned: '◑ Mode: Planned',
+  risk: '⚠ Mode: Risk',
+  gap: '? Mode: Not Considered',
+  na: '⊘ Mode: Not Relevant',
+  mvp: '↕ Mode: Reclassify → MVP',
+  '2.0': '↕ Mode: Reclassify → 2.0',
+  advanced: '↕ Mode: Reclassify → Advanced',
+  clear: '✕ Mode: Clear marks'
+};
+function updateModeIndicator() { /* WOM: modes removed */ }
+
+// ─── Autosave timestamp ───────────────────────────────────────────────────
+function updateAutoSaveTime() {
+  const el = document.getElementById('autoSaveTime');
+  if (el) el.textContent = 'Saved ' + new Date().toLocaleTimeString(undefined, {hour:'2-digit', minute:'2-digit'});
+}
+
+// ─── Keyboard shortcuts (WOM) ─────────────────────────────────────────────
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (document.activeElement && ['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) { document.activeElement.blur(); return; }
+    for (const id of ['team-modal','help-modal','add-modal','history-modal']) {
+      const m = document.getElementById(id);
+      if (m && m.classList.contains('show')) { m.classList.remove('show'); return; }
+    }
+    if (document.querySelector('.wb-menu-pop.show,.wb-pop.show')) { closeMenus(); return; }
+    if (selectedNode) { deselectNode(); return; }
+    return;
+  }
+  if (['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (document.querySelector('.modal-bg.show')) return;
+  if (document.getElementById('view-assess').hidden) return;
+  const land = document.getElementById('landing'); if (land && land.style.display !== 'none') return;
+  if (e.key === '/') { e.preventDefault(); document.getElementById('searchBox').focus(); return; }
+  if (e.key === 'ArrowDown' || e.key === 'j') { e.preventDefault(); stepTopic(1); return; }
+  if (e.key === 'ArrowUp' || e.key === 'k') { e.preventDefault(); stepTopic(-1); return; }
+  if (!selectedNode) return;
+  const map = {'1':'done','2':'planned','3':'risk','4':'gap','5':'na','0':'clear','Backspace':'clear','Delete':'clear'};
+  if (map[e.key]) { e.preventDefault(); selAction(map[e.key]); }
+});
+
+// ─── Landing page ─────────────────────────────────────────────────────────
+function buildLandingCards() {
+  const container = document.getElementById('landing-cards');
+  const hasSession = Object.keys(ANN).length > 0 || customNodes.length > 0;
+  const done  = Object.values(ANN).filter(v => v === 'done').length;
+  const plan  = Object.values(ANN).filter(v => v === 'planned').length;
+  const total = Object.keys(ANN).length;
+  const customCount = customNodes.length;
+
+  if (hasSession) {
+    const summaryParts = [];
+    if (done)  summaryParts.push(`${done} ✓`);
+    if (plan)  summaryParts.push(`${plan} ◑`);
+    const remaining = total - done - plan;
+    if (remaining > 0) summaryParts.push(`${remaining} ↕`);
+    if (customCount)   summaryParts.push(`${customCount} custom`);
+    const summary = summaryParts.join(' · ') || `${total} annotation${total!==1?'s':''}`;
+
+    container.innerHTML = `
+      <div class="landing-card primary" onclick="dismissLanding()">
+        <div class="lc-icon">▶</div>
+        <div class="lc-title">Resume session</div>
+        <div class="lc-sub">Continue where you left off</div>
+        <div class="landing-resume-meta"><span class="dot"></span>${summary}</div>
+      </div>
+      <div class="landing-or">or</div>
+      <div class="landing-card" onclick="landingStartNew()">
+        <div class="lc-icon">✦</div>
+        <div class="lc-title">Start new workshop</div>
+        <div class="lc-sub">Clear current session and begin fresh</div>
+      </div>
+      <div class="landing-card" onclick="landingLoadFile()">
+        <div class="lc-icon">↑</div>
+        <div class="lc-title">Load from file</div>
+        <div class="lc-sub">Import a saved snapshot or session JSON</div>
+      </div>`;
+  } else {
+    container.innerHTML = `
+      <div class="landing-card primary" onclick="dismissLanding()">
+        <div class="lc-icon">✦</div>
+        <div class="lc-title">Start new workshop</div>
+        <div class="lc-sub">Benchmark your organisation against the WOM model</div>
+      </div>
+      <div class="landing-or">or</div>
+      <div class="landing-card" onclick="landingLoadFile()">
+        <div class="lc-icon">↑</div>
+        <div class="lc-title">Continue previous session</div>
+        <div class="lc-sub">Load a saved snapshot or session JSON file</div>
+      </div>`;
+  }
+}
+
+function dismissLanding(cb) {
+  const el = document.getElementById('landing');
+  if (!el || el.style.display === 'none') { if(cb) cb(); return; }
+  el.classList.add('dismiss');
+  setTimeout(() => {
+    el.style.display = 'none';
+    if (cb) cb();
+  }, 400);
+}
+
+function landingStartNew() {
+  const hasData = Object.keys(ANN).length > 0 || customNodes.length > 0;
+  if (hasData) {
+    if (!confirm('This will clear the current session annotations. Version history and custom topics will be kept. Continue?')) return;
+    ANN = {}; priorityOrder = []; TEAMS = {};
+    buildRoot(); updateStatus(); saveState(); refreshPanels(); draw();
+  }
+  dismissLanding();
+}
+
+function landingLoadFile() {
+  // Trigger file picker; importJSON will call dismissLanding on success
+  document.getElementById('importInput').click();
+}
+
+// Allow drag-and-drop onto the landing page itself
+document.getElementById('landing').addEventListener('dragover', e => e.preventDefault());
+document.getElementById('landing').addEventListener('drop', e => {
+  e.preventDefault();
+  const file = e.dataTransfer.files[0];
+  if (file && file.name.endsWith('.json')) handleFileDrop(file, true);
+});
+
+// ─── Init ─────────────────────────────────────────────────────────────────
+(async function initApp() {
+  const res = await fetch('data.yaml');
+  const text = await res.text();
+  const data = jsyaml.load(text);
+  GUIDE = data.tooltips;
+  BASE_DATA = data.tree;
+  initPillarGroups(BASE_DATA);
+  loadState();
+  buildRoot();
+  draw();
+  updateStatus();
+  if(typeof updateModeIndicator === "function") updateModeIndicator();
+  refreshTeamFilter();
+  buildLandingCards();
+})();
+
+// ─── Page-level drag and drop ─────────────────────────────────────────────
+let dragCounter=0;
+const overlay=document.getElementById('page-drop-overlay');
+
+function handleFileDrop(file, fromLanding){
+  if(!file||!file.name.endsWith('.json'))return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const p=JSON.parse(e.target.result);
+      if(p.exportedAs==='snapshot'){
+        if(!confirm(`Load snapshot "${p.label}"? Your current annotations will be replaced.`))return;
+        ANN=JSON.parse(JSON.stringify(p.ann||{}));
+        MAPPED=JSON.parse(JSON.stringify(p.mapped||{}));
+        customNodes=JSON.parse(JSON.stringify(p.custom||[]));
+        priorityOrder=p.priorityOrder||[];
+        TEAMS=JSON.parse(JSON.stringify(p.teams||{}));
+        NOTES=JSON.parse(JSON.stringify(p.notes||{}));
+        if(p.teamList) p.teamList.forEach(t=>{if(!teamList.includes(t))teamList.push(t);});
+        teamList.sort((a,b)=>a.localeCompare(b));
+        if(!versions.find(v=>v.id===p.id)) versions.unshift({id:p.id,label:p.label,timestamp:p.timestamp,ann:p.ann,custom:p.custom,priorityOrder:p.priorityOrder,teams:p.teams,teamList:p.teamList,notes:p.notes});
+      } else {
+        if(!confirm('Load full session export? This will replace all current data including version history.'))return;
+        ANN=p.ANN||{};MAPPED=p.MAPPED||{};customNodes=p.customNodes||[];versions=p.versions||[];priorityOrder=p.priorityOrder||[];
+        TEAMS=p.TEAMS||{};teamList=p.teamList||[];NOTES=p.NOTES||{};
+      }
+      buildRoot();updateStatus();saveState();refreshTeamFilter();refreshPanels();draw();
+      if(fromLanding) dismissLanding();
+    }catch(err){alert('Could not read the file. Make sure it is a valid WOM snapshot or session export.');}
+  };
+  reader.readAsText(file);
+}
+
+// Page-level drag events (works whether drop zone is visible or not)
+document.addEventListener('dragenter',e=>{
+  if([...e.dataTransfer.types].includes('Files')){
+    dragCounter++;
+    overlay.classList.add('show');
+  }
+});
+document.addEventListener('dragleave',()=>{
+  dragCounter--;
+  if(dragCounter<=0){dragCounter=0;overlay.classList.remove('show');}
+});
+document.addEventListener('dragover',e=>e.preventDefault());
+document.addEventListener('drop',e=>{
+  e.preventDefault();
+  dragCounter=0;overlay.classList.remove('show');
+  const file=e.dataTransfer.files[0];
+  const landingEl=document.getElementById('landing');
+  const fromLanding=landingEl&&landingEl.style.display!=='none';
+  handleFileDrop(file,fromLanding);
+});
+
+// Also hook up the existing importInput so the landing page dismisses after file pick
+document.getElementById('importInput').addEventListener('change',()=>{setTimeout(()=>{const landing=document.getElementById('landing');if(landing&&landing.style.display!=='none'&&Object.keys(ANN).length>0){dismissLanding();}},200);});
+</script>
+</div><!-- /content -->
+</body>
+</html>

@@ -1,17 +1,63 @@
-/* Custom styles added to demo */
-
-.twitter-tweet {
-    margin: auto;
+/* ---------- Workload Operational Model: capability grid ---------- */
+:root {
+  /* Level palette shared with the workshop tool (static/workshop/index.html, PAL) */
+  --wom-mvp: #F9E0A2;      --wom-mvp-b: #F0AB00;      --wom-mvp-t: #795600;
+  --wom-twozero: #BEE1F4;  --wom-twozero-b: #0066CC;  --wom-twozero-t: #004080;
+  --wom-advanced: #F4C5BE; --wom-advanced-b: #C9190B; --wom-advanced-t: #7D1007;
 }
 
-iframe {
-    border-radius: var(--radius) !important;
+/* break out of the narrow reading column */
+.wom-wrap {
+  width: min(96vw, 1800px);
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 1.5rem 0;
+  font-size: 0.72rem;
+  line-height: 1.2;
+}
+.wom-legend { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; margin-bottom: .8rem; }
+.wom-chip { padding: .25rem .6rem; border-radius: 4px; border: 1px solid var(--border); }
+.wom-chip a { box-shadow: none; text-decoration: none; font-weight: 600; color: inherit; }
+.wom-ready-chip { background: var(--entry); }
+
+.wom-flow { display: grid; grid-template-columns: repeat(6, 1fr); gap: .5rem; margin-bottom: 1rem; }
+.wom-flow-step { border: 1px solid var(--border); border-radius: 4px; padding: .4rem; text-align: center; background: var(--entry); position: relative; }
+.wom-flow-step strong { display: block; font-size: .8rem; }
+.wom-flow-step span { color: var(--secondary); }
+.wom-flow-step:not(:last-child)::after { content: "▶"; position: absolute; right: -.55rem; top: 40%; color: #3a6fd8; font-size: .6rem; }
+
+.wom-grid { display: flex; gap: .6rem; overflow-x: auto; padding-bottom: .5rem; }
+.wom-section { display: flex; flex-direction: column; flex: 1 1 auto; }
+.wom-sec-foundations { flex-grow: 3; } .wom-sec-devex { flex-grow: 1; }
+.wom-sec-prebuild, .wom-sec-build, .wom-sec-postbuild { flex-grow: 2; } .wom-sec-people { flex-grow: 1; }
+.wom-cols { display: flex; gap: .3rem; flex: 1; align-items: flex-end; }
+.wom-col { display: flex; flex-direction: column; gap: .3rem; flex: 1 1 0; min-width: 88px; }
+.wom-cap {
+  border-radius: 3px; padding: .45rem .3rem; text-align: center; min-height: 2.7rem;
+  display: flex; align-items: center; justify-content: center; border-left: 4px solid transparent;
+}
+.wom-cap.wom-mvp, .wom-chip.wom-mvp { background: var(--wom-mvp); border: 1px solid var(--wom-mvp-b); border-left-width: 4px; color: var(--wom-mvp-t); }
+.wom-cap.wom-twozero, .wom-chip.wom-twozero { background: var(--wom-twozero); border: 1px solid var(--wom-twozero-b); border-left-width: 4px; color: var(--wom-twozero-t); }
+.wom-cap.wom-advanced, .wom-chip.wom-advanced { background: var(--wom-advanced); border: 1px solid var(--wom-advanced-b); border-left-width: 4px; color: var(--wom-advanced-t); }
+.wom-star { color: #151515; font-size: .8rem; margin-left: .15rem; }
+.wom-col-name { font-weight: 700; text-align: center; padding: .35rem .2rem; border-top: 2px solid #3a6fd8; margin-top: .2rem; }
+.wom-sec-name { text-align: center; font-weight: 700; padding: .4rem; margin-top: .3rem; background: var(--entry); border: 1px solid var(--border); border-radius: 4px; }
+.wom-threats { text-align: center; color: #c00; font-style: italic; font-size: .65rem; margin-top: .3rem; text-transform: uppercase; }
+
+/* call to action */
+.wom-cta { display: inline-block; padding: .6rem 1.2rem; border-radius: 6px; background: #C9190B; color: #fff !important; font-weight: 700; box-shadow: none !important; }
+.wom-cta:hover { background: #A30000; }
+
+/* level page lists */
+.wom-list-col { font-weight: 700; margin: .8rem 0 .2rem; color: var(--secondary); }
+.wom-list li { margin-bottom: .35rem; }
+
+@media print {
+  .header, .footer, .breadcrumbs, .toc, .post-header { display: none !important; }
+  .wom-wrap { width: 100%; left: 0; transform: none; font-size: 7pt; }
+  .wom-cap { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
-.home-info ul {
-    padding-inline-start: 20px;
-}
-
-.entry-cover img {
-    border: 1px solid var(--border);
-}
+/* PaperMod leftovers */
+.home-info ul { padding-inline-start: 20px; }

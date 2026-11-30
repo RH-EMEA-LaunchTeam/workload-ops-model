@@ -1,0 +1,36 @@
+{{- /* Overview grid generated from data/capabilities.yaml. Usage: {{< capability-grid >}} */ -}}
+{{- $d := hugo.Data.capabilities -}}
+{{- $levels := dict -}}
+{{- range $d.levels }}{{ $levels = merge $levels (dict .id .) }}{{ end -}}
+<div class="wom-wrap">
+  <div class="wom-legend">
+    {{- range $d.levels }}
+    <span class="wom-chip wom-{{ .id }}"><a href="{{ relref $.Page .page }}">{{ .name }}</a> <small>{{ .leadtime }}</small></span>
+    {{- end }}
+    <span class="wom-chip wom-ready-chip">★ readiness threshold</span>
+  </div>
+  <div class="wom-flow">
+    {{- range $d.flow }}<div class="wom-flow-step"><strong>{{ .name }}</strong><span>{{ .tagline }}</span></div>{{ end }}
+  </div>
+  <div class="wom-grid">
+    {{- range $d.sections }}
+    <section class="wom-section wom-sec-{{ .id }}">
+      <div class="wom-cols">
+        {{- range .columns }}
+        <div class="wom-col">
+          {{- range .capabilities }}
+          {{- $lv := index $levels .level }}
+          <div class="wom-cap wom-{{ .level }}" data-key="{{ .name | urlize }}" title="{{ $lv.name }}: {{ .desc }}">
+            {{ .name }}{{ if .readiness }} <span class="wom-star" aria-label="readiness threshold">★</span>{{ end }}
+          </div>
+          {{- end }}
+          <div class="wom-col-name">{{ .name }}</div>
+        </div>
+        {{- end }}
+      </div>
+      <div class="wom-sec-name">{{ .name }}</div>
+      {{- with .threats }}<div class="wom-threats">{{ . }}</div>{{ end }}
+    </section>
+    {{- end }}
+  </div>
+</div>

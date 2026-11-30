@@ -1,0 +1,23 @@
+{{- /*
+  Lists every capability of one level, grouped by section and column.
+  Usage: {{< capability-list level="mvp" >}}
+*/ -}}
+{{- $level := .Get "level" -}}
+{{- range hugo.Data.capabilities.sections }}
+  {{- $caps := slice -}}
+  {{- range .columns }}{{ range where .capabilities "level" $level }}{{ $caps = $caps | append . }}{{ end }}{{ end -}}
+  {{- if $caps }}
+<h3 id="{{ .id }}">{{ .name }}</h3>
+    {{- range .columns }}
+      {{- $c := where .capabilities "level" $level }}
+      {{- if $c }}
+<p class="wom-list-col">{{ .name }}</p>
+<ul class="wom-list">
+        {{- range $c }}
+  <li><strong>{{ .name }}</strong>{{ if .readiness }} <span class="wom-star" title="Part of the readiness threshold">★</span>{{ end }}: {{ .desc | markdownify }}</li>
+        {{- end }}
+</ul>
+      {{- end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
