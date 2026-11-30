@@ -15,21 +15,22 @@
   <div class="wom-grid">
     {{- range $d.sections }}
     {{- $secName := .name }}
+    {{- $areaURL := relref $.Page (printf "/model/areas/%s" .id) }}
     <section class="wom-section wom-sec-{{ .id }}">
       <div class="wom-cols">
         {{- range .columns }}
         <div class="wom-col">
           {{- range .capabilities }}
           {{- $lv := index $levels .level }}
-          <div class="wom-cap wom-{{ .level }}" data-key="{{ .name | urlize }}" title="{{ $lv.name }}: {{ .desc }}">
+          <a class="wom-cap wom-{{ .level }}" href="{{ $areaURL }}#{{ .name | anchorize }}" title="{{ $lv.name }}: {{ .desc }}">
             {{ .name }}{{ if .readiness }} <span class="wom-star" aria-label="readiness threshold">★</span>{{ end }}
-          </div>
+          </a>
           {{- end }}
           {{- if ne .name $secName }}<div class="wom-col-name">{{ .name }}</div>{{ end }}
         </div>
         {{- end }}
       </div>
-      <div class="wom-sec-name">{{ .name }}</div>
+      <a class="wom-sec-name" href="{{ $areaURL }}">{{ .name }}</a>
       {{- with .threats }}<div class="wom-threats">{{ . }}</div>{{ end }}
     </section>
     {{- end }}

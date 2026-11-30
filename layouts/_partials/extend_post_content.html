@@ -1,0 +1,17 @@
+{{- /* WOM: previous / next links within the page's section, in weight order. */ -}}
+{{- if and .IsPage .Parent (ne .Parent.Kind "home") }}
+  {{- $list := .Parent.RegularPages.ByWeight }}
+  {{- $prev := false }}{{ $next := false }}{{ $found := false }}
+  {{- range $list }}
+    {{- if $found }}{{ if not $next }}{{ $next = . }}{{ end }}
+    {{- else if eq .RelPermalink $.RelPermalink }}{{ $found = true }}
+    {{- else }}{{ $prev = . }}{{ end }}
+  {{- end }}
+  {{- if or $prev $next }}
+<nav class="wom-pager">
+  {{- with $prev }}<a class="prev" href="{{ .RelPermalink }}"><span>← Previous</span>{{ .Title }}</a>{{ else }}<span></span>{{ end }}
+  <a class="up" href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a>
+  {{- with $next }}<a class="next" href="{{ .RelPermalink }}"><span>Next →</span>{{ .Title }}</a>{{ else }}<span></span>{{ end }}
+</nav>
+  {{- end }}
+{{- end }}

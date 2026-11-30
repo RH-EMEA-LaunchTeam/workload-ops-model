@@ -1,0 +1,6 @@
+{{- /* WOM home: render the page content only (no blog-style entry list). */ -}}
+{{- define "main" }}
+<article class="post-single wom-home">
+  <div class="post-content md-content">{{ .Content }}</div>
+</article>
+{{- end }}

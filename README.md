@@ -23,7 +23,9 @@ The capability grid draws on the [CNCF Secure Software Factory](https://github.c
 | `layouts/_partials/workshop-data.html` | Generates `/workshop/data.yaml` for the workshop tool from the data file |
 | `static/workshop/` | Workshop tool + Reliance Map (adapted from OMA Workshop Tool, Apache-2.0; see `UPSTREAM.md`) |
 | `layouts/shortcodes/capability-list.html` | Per-level capability lists (MVP / 2.0 / Advanced pages) |
-| `content/en/*.md` | Narrative pages |
+| `content/en/model/` | The model: how it works, by level, by area (area pages render from the data file) |
+| `content/en/guide/` | Facilitator guide: approach, before, during, after |
+| `layouts/home.html`, `layouts/section.html` | Home page and section (chapter list) templates |
 | `.github/workflows/hugo.yml` | Builds on PRs and deploys to GitHub Pages on `main` |
 
 ## Building locally

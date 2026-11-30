@@ -1,6 +1,8 @@
 ---
-title: "Organisational context"
+title: "1. Before: organisational context"
 description: "Short intake questions to frame the conversation."
+weight: 2
+aliases: ["/org-context/"]
 ---
 
 Ask these before diving into capabilities. They show which parts of the model matter most and how much standardisation pays off.

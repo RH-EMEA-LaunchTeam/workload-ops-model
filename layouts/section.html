@@ -1,0 +1,21 @@
+{{- /* WOM section pages ("The model", "By level", "By area", "Facilitator guide"):
+       intro content, then the section's chapters in weight order. */ -}}
+{{- define "main" }}
+<header class="page-header">
+  {{- partial "breadcrumbs.html" . }}
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}<div class="post-description">{{ . | markdownify }}</div>{{ end }}
+</header>
+{{- with .Content }}<div class="post-content">{{ . }}</div>{{ end }}
+{{- $pages := union .RegularPages .Sections }}
+<ol class="wom-chapters{{ if .Params.numbered }} numbered{{ end }}">
+  {{- range $pages.ByWeight }}
+  <li>
+    <a href="{{ .RelPermalink }}">
+      <strong>{{ .Title }}</strong>
+      {{- with .Description }}<span>{{ . | plainify }}</span>{{ end }}
+    </a>
+  </li>
+  {{- end }}
+</ol>
+{{- end }}

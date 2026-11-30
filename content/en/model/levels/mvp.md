@@ -1,10 +1,9 @@
 ---
 title: "Minimal Viable Product (MVP)"
 description: "Reproducible, automated basics."
-tags: ["mvp"]
+weight: 1
+aliases: ["/mvp/"]
 ---
-
-# Introduction
 
 **Target lead time: {{< wom "leadtime" "mvp" >}}.** {{< wom "summary" "mvp" >}}
 

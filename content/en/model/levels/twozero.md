@@ -1,10 +1,9 @@
 ---
 title: "2.0"
 description: "A trusted, standardised supply chain."
-tags: ["twozero"]
+weight: 2
+aliases: ["/twozero/"]
 ---
-
-# Introduction
 
 **Target lead time: {{< wom "leadtime" "twozero" >}}.** {{< wom "summary" "twozero" >}}
 

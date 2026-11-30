@@ -1,0 +1,74 @@
+---
+title: "How it works"
+description: "Why speed matters for security, how the model is structured, and how progress is measured."
+weight: 1
+aliases: ["/metrics/"]
+---
+
+## Why speed is a security topic
+
+Attackers now find and exploit vulnerabilities in hours, often with AI assistance. Many organisations still need weeks or months to get a fix to production. The cause is usually manual hand-offs, approval boards and fragile pipelines rather than technology.
+
+The time between a vulnerability becoming known and your fix running everywhere is your **exposure window**. Shrinking it is the main goal of this model, and faster feature delivery comes as a side effect.
+
+## How the model is structured
+
+The model has two dimensions.
+
+**Areas** follow the path of a change from left to right: the platform it runs on, the supply chain before and during the build, deployment, and the people and processes around it.
+
+| Area | What it covers |
+|---|---|
+| [Infra & Platform Foundations]({{< relref "areas/foundations" >}}) | The platform everything runs on |
+| [Developer Experience]({{< relref "areas/devex" >}}) | Making the secure path the easy path for developers |
+| [Software Supply Chain (Pre-Build)]({{< relref "areas/prebuild" >}}) | Dependencies and source going into the build |
+| [Software Supply Chain Core (Build)]({{< relref "areas/build" >}}) | The build and the artifacts it produces |
+| [Software Deployment (Post-Build)]({{< relref "areas/postbuild" >}}) | Getting artifacts to production and proving compliance |
+| [People & Process]({{< relref "areas/people" >}}) | Ownership, metrics, feedback and change processes |
+
+**Maturity levels** describe how far an organisation has come. Each level is tied to an outcome: how long a change, including a security fix, takes to reach production.
+
+| Level | Lead time | In short |
+|---|---|---|
+| Baseline | > 3 months | Manual, fragile, person-dependent |
+| [MVP]({{< relref "levels/mvp" >}}) | {{< wom "leadtime" "mvp" >}} | {{< wom "summary" "mvp" >}} |
+| [2.0]({{< relref "levels/twozero" >}}) | {{< wom "leadtime" "twozero" >}} | {{< wom "summary" "twozero" >}} |
+| [Advanced]({{< relref "levels/advanced" >}}) | {{< wom "leadtime" "advanced" >}} | {{< wom "summary" "advanced" >}} |
+
+Most organisations are a mix of levels, and that is fine. The model shows what to aim for next, not a score.
+
+## The readiness threshold ★
+
+Capabilities marked ★ make up the **readiness threshold**. This is the minimum foundation an organisation needs before more advanced, accelerated or AI-assisted delivery approaches start to pay off. In short, the build pipeline and artifact security capabilities should be at 2.0. If they are not, that gap is the first thing to close.
+
+## Overarching principles
+
+The model is based on the [CNCF Secure Software Factory](https://github.com/cncf/tag-security/blob/main/community/assessments/Use-Case-Secure-Software-Factory/secure-software-factory.md) reference, extended with developer-experience, people and process capabilities from our own field experience. Four principles run through every area:
+
+{{< principles >}}
+
+## Measuring progress
+
+Capabilities are a means. These metrics show whether they are working, and they are a good way to open a conversation.
+
+### Delivery performance (DORA)
+
+The four key metrics from the DORA research programme (*Accelerate*, Forsgren, Humble & Kim):
+
+| Metric | Question |
+|---|---|
+| **Lead time for changes** | How long from commit to running in production? |
+| **Deployment frequency** | How often do you deploy to production? |
+| **Change failure rate** | What share of deployments cause a failure? |
+| **Time to restore service** | How long does it take to recover from a failure? |
+
+### Exposure window
+
+**The time between a vulnerability becoming known and the fix running everywhere it is needed.** This is the security view of lead time, and the metric that matters most against fast, automated attackers. Measure it per severity, and compare it with your agreed fix deadlines.
+
+| Level | Lead time | Typical exposure window for a critical CVE |
+|---|---|---|
+| Baseline | > 3 months | Months |
+| MVP | {{< wom "leadtime" "mvp" >}} | Weeks |
+| 2.0 | {{< wom "leadtime" "twozero" >}} | Days |
+| Advanced | {{< wom "leadtime" "advanced" >}} | Hours |

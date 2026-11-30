@@ -1,12 +1,13 @@
 ---
-title: "Run a workshop"
-description: "Benchmark, prioritise and plan with the interactive workshop tool."
-ShowToc: false
+title: "2. During: the workshop tool"
+description: "Benchmark the organisation with the interactive workshop tool."
+weight: 3
+aliases: ["/run-a-workshop/"]
 ---
 
 The **WOM Workshop Tool** is an interactive tree of every capability in the model. It is designed for facilitated sessions: share your screen and walk through it with the customer.
 
-<p><a class="wom-cta" href="../workshop/" target="_blank">Open the Workshop Tool →</a></p>
+<p><a class="wom-cta" href="{{< url "workshop/" >}}" target="_blank">Open the Workshop Tool →</a></p>
 
 ## What it does
 
@@ -19,16 +20,12 @@ The **WOM Workshop Tool** is an interactive tree of every capability in the mode
 
 Everything stays in your browser (local storage and downloaded files). Nothing is sent to a server.
 
-## Then plan: Reliance Map
-
-Once the gap is prioritised, open the **[Reliance Map](../workshop/reliance-map/)** and import the workshop snapshot. Draw the hard, soft and parallel dependencies between items to turn the list into a realistic, sequenced roadmap. MVP, 2.0 and Advanced map to *In scope*, *Stretch* and *Out of scope*. See the [Reliance Mapping practice guide](../workshop/reliance-map/guide.html).
-
 ## Suggested flow
 
-1. Fill in the [organisational context](../org-context/) questions.
+1. Fill in the [organisational context]({{< relref "before" >}}) questions.
 2. Start at the column where the customer's pain point lives, then follow the path of a change left and right.
 3. Aim to tag every capability by the end, possibly across several sessions. Pay attention to the ★ readiness threshold capabilities.
-4. Prioritise, export, and plan with the Reliance Map.
+4. Prioritise in the tool, then continue with [After the workshop]({{< relref "after" >}}).
 
 ## Offline use
 

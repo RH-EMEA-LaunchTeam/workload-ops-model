@@ -7,14 +7,15 @@
   {{- $caps := slice -}}
   {{- range .columns }}{{ range where .capabilities "level" $level }}{{ $caps = $caps | append . }}{{ end }}{{ end -}}
   {{- if $caps }}
-<h3 id="{{ .id }}">{{ .name }}</h3>
+  {{- $areaURL := relref $.Page (printf "/model/areas/%s" .id) }}
+<h3 id="{{ .id }}"><a href="{{ $areaURL }}">{{ .name }}</a></h3>
     {{- range .columns }}
       {{- $c := where .capabilities "level" $level }}
       {{- if $c }}
 <p class="wom-list-col">{{ .name }}</p>
 <ul class="wom-list">
         {{- range $c }}
-  <li><strong>{{ .name }}</strong>{{ if .readiness }} <span class="wom-star" title="Part of the readiness threshold">★</span>{{ end }}: {{ .desc | markdownify }}</li>
+  <li><a href="{{ $areaURL }}#{{ .name | anchorize }}"><strong>{{ .name }}</strong></a>{{ if .readiness }} <span class="wom-star" title="Part of the readiness threshold">★</span>{{ end }}: {{ .desc | markdownify }}</li>
         {{- end }}
 </ul>
       {{- end }}

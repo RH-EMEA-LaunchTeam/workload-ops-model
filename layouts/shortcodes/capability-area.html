@@ -1,0 +1,29 @@
+{{- /* One area (section) of the model: every capability with its level, description and
+       collapsible discussion prompts, grouped by column and ordered MVP → 2.0 → Advanced.
+       Usage: {{< capability-area id="build" >}} */ -}}
+{{- $id := .Get "id" -}}
+{{- $d := hugo.Data.capabilities -}}
+{{- $lvname := dict -}}
+{{- range $d.levels }}{{ $lvname = merge $lvname (dict .id .name) }}{{ end -}}
+{{- range where $d.sections "id" $id }}
+  {{- $sec := . }}
+  {{- with .threats }}<p class="wom-area-threat">Defends against <strong>{{ . | lower }}</strong>.</p>{{ end }}
+  {{- range .columns }}
+    {{- if ne .name $sec.name }}<h2 id="{{ .name | anchorize }}">{{ .name }}</h2>{{ end }}
+    {{- $col := . }}
+    {{- range $lv := slice "mvp" "twozero" "advanced" }}
+      {{- range where $col.capabilities "level" $lv }}
+<div class="wom-area-cap" id="{{ .name | anchorize }}">
+  <h3><span class="wom-pill wom-{{ $lv }}">{{ index $lvname $lv }}</span> {{ .name }}{{ if .readiness }} <span class="wom-star" title="Part of the readiness threshold">★</span>{{ end }}</h3>
+  <p>{{ .desc }}</p>
+  {{- with .prompts }}
+  <details class="wom-prompts">
+    <summary>Discussion prompts</summary>
+    <ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+  </details>
+  {{- end }}
+</div>
+      {{- end }}
+    {{- end }}
+  {{- end }}
+{{- end }}

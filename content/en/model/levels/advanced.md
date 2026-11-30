@@ -1,10 +1,9 @@
 ---
 title: "Advanced"
 description: "Verified end to end."
-tags: ["advanced"]
+weight: 3
+aliases: ["/advanced/"]
 ---
-
-# Introduction
 
 **Target lead time: {{< wom "leadtime" "advanced" >}}.** {{< wom "summary" "advanced" >}}
 

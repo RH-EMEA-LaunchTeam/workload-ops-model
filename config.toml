@@ -1,6 +1,6 @@
 baseURL = "https://rh-emea-launchteam.github.io/workload-ops-model/"
 title = "Workload Operational Model"
-copyright = "Workload Operational Model contributors · Built with [Hugo](https://gohugo.io/) & [PaperMod](https://github.com/adityatelange/hugo-PaperMod)"
+copyright = "Workload Operational Model · Red Hat EMEA Launch Team"
 theme = ["github.com/adityatelange/hugo-PaperMod"]
 
 [pagination]
@@ -22,44 +22,29 @@ DefaultContentLanguage = "en"
   contentDir = "content/en"
 
     [[languages.en.menu.main]]
-      name = "How to use"
-      pageRef = "how-to-use"
+      name = "The model"
+      pageRef = "/model"
       weight = 1
 
     [[languages.en.menu.main]]
-      name = "MVP"
-      pageRef = "mvp"
+      name = "Facilitator guide"
+      pageRef = "/guide"
       weight = 2
 
     [[languages.en.menu.main]]
-      name = "2.0"
-      pageRef = "twozero"
+      name = "Workshop tool"
+      url = "workshop/"
       weight = 3
 
     [[languages.en.menu.main]]
-      name = "Advanced"
-      pageRef = "advanced"
+      name = "About"
+      pageRef = "/about"
       weight = 4
-
-    [[languages.en.menu.main]]
-      name = "Metrics"
-      pageRef = "metrics"
-      weight = 5
-
-    [[languages.en.menu.main]]
-      name = "Workshop"
-      pageRef = "run-a-workshop"
-      weight = 6
 
     [[languages.en.menu.main]]
       name = "Search"
       url = "search/"
-      weight = 7
-
-    [[languages.en.menu.main]]
-      name = "Contributing"
-      pageRef = "contribute"
-      weight = 8
+      weight = 5
 
 [minify]
 disableXML = true
@@ -81,6 +66,7 @@ ShowCodeCopyButtons = true
 ShowAllPagesInArchive = true
 ShowPageNums = true
 ShowToc = true
+TocOpen = false
 showdate = false
 
 [[params.socialIcons]]
