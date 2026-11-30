@@ -57,9 +57,24 @@
     activeMapName = params.get("map");
     activeStorageKey = activeMapName ? STORAGE_KEY + "_" + activeMapName : STORAGE_KEY;
     loadState();
+    // WOM: hand-off from the workshop tool's Prioritise tab
+    let handoff = null;
+    if (params.get("from") === "workshop") {
+      try {
+        const raw = localStorage.getItem("wom_rm_handoff");
+        localStorage.removeItem("wom_rm_handoff");
+        if (raw) {
+          const snap = JSON.parse(raw);
+          const n = Object.keys(snap.ann || {}).length;
+          if (!STATE.items.length || confirm(`Replace the current map (${STATE.items.length} items) with ${n} items from the workshop?`)) handoff = snap;
+        }
+      } catch (e) { /* ignore malformed hand-off */ }
+      history.replaceState(null, "", window.location.pathname);
+    }
     renderTopbar();
     renderApp();
     attachGlobalListeners();
+    if (handoff) importOMASnapshot(handoff);
   }
 
   function renderTopbar() {
@@ -1990,6 +2005,7 @@
     const pOrder = snap.priorityOrder || [];
     const teams = snap.teams || snap.TEAMS || {};
     const tList = snap.teamList || [];
+    const notes = snap.notes || snap.NOTES || {};
 
     const mapEntries = [];
     const fallbackEntries = [];
@@ -2014,16 +2030,16 @@
     if (!entries.length) { alert("No mapped (⑂), risk, planned, or gap items found in this WOM snapshot."); return; }
 
     STATE = { items: [], connections: [], view: { x: 0, y: 0, scale: 1 }, nextId: 1, teamList: [...tList], phaseList: [] };
-    const SPACING = 100;
+    const SPACING = 170;  // WOM: was 100; taller cards (descriptions, notes) overlapped
     entries.forEach((e, i) => {
       const t = teams[e.path];
       const teamArr = Array.isArray(t) ? [...t] : (t ? [t] : []);
       STATE.items.push({
         id: STATE.nextId++, label: e.name, scope: e.scope,
-        description: [e.pillar, e.group].filter(Boolean).join(" › "),
+        description: [...new Set([e.pillar, e.group].filter(Boolean))].join(" › "),  // WOM: no repeated area name
         needsSubMap: false, subMapName: "",
         team: teamArr,
-        phase: "", notes: "",
+        phase: "", notes: notes[e.path] || "",
         x: snapToGrid(80 + (i % 3) * 280), y: snapToGrid(60 + Math.floor(i / 3) * SPACING),
       });
     });

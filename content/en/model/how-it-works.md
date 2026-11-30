@@ -37,9 +37,23 @@ The model has two dimensions.
 
 Most organisations are a mix of levels, and that is fine. The model shows what to aim for next, not a score.
 
+**Pillars.** Every capability is also either about **People**, **Process** or **Technology**. Looking at how far each pillar has come often reveals the real blocker. Modern tooling held back by manual approvals and siloed ownership delivers little; a collaborative culture without the technical means to verify what it ships is exposed. When the pillars are out of balance, that imbalance is itself a finding.
+
 ## The readiness threshold ★
 
 Capabilities marked ★ make up the **readiness threshold**. This is the minimum foundation an organisation needs before more advanced, accelerated or AI-assisted delivery approaches start to pay off. In short, the build pipeline and artifact security capabilities should be at 2.0. If they are not, that gap is the first thing to close.
+
+## What good looks like: a critical vulnerability
+
+A critical vulnerability is announced in a library used across many applications. In a mature organisation, no single tool saves the day; the three pillars work together:
+
+| Pillar | What happens |
+|---|---|
+| **People** | The team that owns each affected application owns the fix, and has the skills and the authority to act within agreed guardrails. Nobody waits for a central team. |
+| **Process** | Policy already defines the fix deadline for this severity, the evidence required, and when the change counts as pre-approved. No change board is needed for a standard fix. |
+| **Technology** | The software inventory lists every affected application, where it runs and who owns it. A fixed version is available from a trusted source; pipelines rebuild, test, sign and attest; deployment gates verify the evidence; the fix rolls out progressively. |
+
+The result is measured in hours, not weeks: that is the exposure window shrinking.
 
 ## Overarching principles
 
@@ -72,3 +86,18 @@ The four key metrics from the DORA research programme (*Accelerate*, Forsgren, H
 | MVP | {{< wom "leadtime" "mvp" >}} | Weeks |
 | 2.0 | {{< wom "leadtime" "twozero" >}} | Days |
 | Advanced | {{< wom "leadtime" "advanced" >}} | Hours |
+
+### Adoption indicators
+
+Simple ratios that show the capabilities are actually being used, not just installed:
+
+| Indicator | Good direction |
+|---|---|
+| Applications built from golden paths or managed pipelines | Up |
+| Dependencies consumed from approved sources | Up |
+| Artifacts with signed provenance | Up |
+| Production workloads with a known composition (SBOM) | Up |
+| Long-lived credentials used by pipelines and workloads | Down |
+| Unverified artifacts admitted to production | Towards zero |
+| Time from vulnerability disclosure to knowing which workloads are affected | Down |
+| Time to show compliance evidence to an auditor | Down |

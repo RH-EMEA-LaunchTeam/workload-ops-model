@@ -14,7 +14,7 @@
     {{- range $lv := slice "mvp" "twozero" "advanced" }}
       {{- range where $col.capabilities "level" $lv }}
 <div class="wom-area-cap" id="{{ .name | anchorize }}">
-  <h3><span class="wom-pill wom-{{ $lv }}">{{ index $lvname $lv }}</span> {{ .name }}{{ if .readiness }} <span class="wom-star" title="Part of the readiness threshold">★</span>{{ end }}</h3>
+  <h3><span class="wom-pill wom-{{ $lv }}">{{ index $lvname $lv }}</span> {{ .name }}{{ if .readiness }} <span class="wom-star" title="Part of the readiness threshold">★</span>{{ end }}<span class="wom-ppt">{{ .pillar | default "technology" | title }}</span></h3>
   <p>{{ .desc }}</p>
   {{- with .prompts }}
   <details class="wom-prompts">

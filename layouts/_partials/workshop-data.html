@@ -16,7 +16,7 @@
   {{- range .columns -}}
     {{- $topics := slice -}}
     {{- range .capabilities -}}
-      {{- $t := dict "name" .name "level" (index $lv .level) -}}
+      {{- $t := dict "name" .name "level" (index $lv .level) "pillar" (.pillar | default "technology") -}}
       {{- if .readiness }}{{ $t = merge $t (dict "readiness" true) }}{{ end -}}
       {{- $topics = $topics | append $t -}}
       {{- $desc := .desc -}}

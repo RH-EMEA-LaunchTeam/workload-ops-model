@@ -43,6 +43,16 @@ by the Red Hat EMEA Ansible Launch Team (Logan Brooks and contributors).
     same layout as the site's overview: flow strip, columns stacked by level, dark area bars,
     red section bars, threat labels and ★ readiness markers. It relies on the extra `meta` block
     (flow, levels, threats) and the `readiness` flag that Hugo adds to `data.yaml`.
+  - **People / Process / Technology balance:** each topic carries a `pillar`. The progress
+    pop-over and the Summary tab show the share of relevant capabilities in place per pillar,
+    and flag a large imbalance. Pillar is included in the CSV and Miro exports and in the drawer.
+    The visible labels for the six sections now say **Area** (as on the site) instead of "Pillar".
+  - **Reliance Map hand-off:** the per-topic "Send to Reliance Map" (⑂ mapped) toggle is removed.
+    The Prioritise tab has a Top N choice and an **Open in Reliance Map** button that passes the
+    agreed gap list (priority order, teams, notes) through `localStorage` (`wom_rm_handoff`).
+    `reliance-map/assets/rm-app.js` imports it on load (`?from=workshop`) and now also keeps notes.
+    Snapshot file import still works for sharing between machines.
+    Imported cards are spaced 170px apart (was 100, cards overlapped) and no longer repeat the area name.
 - `reliance-map/`: rebranded OMA → WOM, storage key `wom_reliance_map`, neutral sample item text.
 
 ## Pulling upstream fixes

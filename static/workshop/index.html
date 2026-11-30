@@ -325,6 +325,17 @@ tr.r-mvp{background:#FDF7EE} tr.r-20{background:#EEF3FB} tr.r-adv{background:#FE
 .view-hint a{color:var(--rh-blue)}
 .pri-list{max-height:none}
 .pri-note{font-size:11px;color:var(--rh-gray-dark);margin-top:2px;white-space:pre-wrap}
+.pri-actions select{font-size:12px;padding:4px 8px;border:1px solid var(--rh-gray-200);border-radius:var(--rh-radius)}
+.pri-sep{width:1px;height:18px;background:var(--rh-gray-200);margin:0 4px}
+/* People / Process / Technology balance */
+.ppt{padding:4px 0 10px;border-bottom:1px solid var(--rh-gray-100);margin-bottom:6px}
+#sumBalance .ppt{padding:12px 16px;border-bottom:1px solid var(--rh-gray-200);margin:0}
+.ppt-title{font-size:12px;font-weight:700;margin-bottom:6px}
+.ppt-title span{font-weight:400;color:var(--rh-gray-mid);margin-left:6px}
+.ppt-row{display:grid;grid-template-columns:90px 1fr 44px;gap:10px;align-items:center;margin:4px 0;font-size:12px}
+.ppt-pct{text-align:right;font-weight:700}
+.ppt-note{font-size:11px;color:var(--rh-gray-dark);margin-top:6px}
+.dr-ppt{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--rh-gray-mid);border:1px solid var(--rh-gray-200);padding:1px 6px}
 /* status badge (shared) */
 .sb{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;color:#fff;font-size:10px;font-weight:700;font-style:normal;line-height:1;flex-shrink:0}
 .mini-legend span{display:inline-flex;align-items:center;gap:4px}
@@ -450,7 +461,7 @@ tr.r-mvp{background:#FDF7EE} tr.r-20{background:#EEF3FB} tr.r-adv{background:#FE
       <button class="vm-btn" data-vm="tree" onclick="setViewMode('tree')">⌥ Tree</button>
     </div>
     <div class="seg tree-only">
-      <button class="vbtn on" onclick="setLvl(1,this)">Pillars</button>
+      <button class="vbtn on" onclick="setLvl(1,this)">Areas</button>
       <button class="vbtn" onclick="setLvl(2,this)">Groups</button>
       <button class="vbtn" onclick="setLvl(99,this)">All topics</button>
     </div>
@@ -495,10 +506,15 @@ tr.r-mvp{background:#FDF7EE} tr.r-20{background:#EEF3FB} tr.r-adv{background:#FE
       </select>
     </div>
     <div class="panel-body">
-      <p class="view-hint">Drag to reorder. Items start sorted by maturity level. Then sequence them by dependency in the <a href="reliance-map/">Reliance Map</a>.</p>
+      <p class="view-hint">Drag to reorder. Items start sorted by maturity level. When the order is agreed, open the list in the Reliance Map to sequence it by dependency.</p>
       <div class="pri-list" id="pri-list"></div>
       <div class="no-pri" id="no-pri" style="display:none">Nothing to prioritise yet. Tag topics as Planned, Risk or Not considered in the Assess tab.</div>
-      <div class="row" style="margin-top:12px">
+      <div class="row pri-actions" style="margin-top:12px">
+        <select id="rmTopN" title="How many items to take into the Reliance Map">
+          <option value="0">All items</option><option value="5">Top 5</option><option value="10" selected>Top 10</option><option value="15">Top 15</option>
+        </select>
+        <button class="btn-primary" onclick="openInRelianceMap()">Open in Reliance Map →</button>
+        <span class="pri-sep"></span>
         <button onclick="exportPriorityCSV()">↓ Export priority list</button>
         <button onclick="copyPriorityText(this)">Copy priority list</button>
       </div>
@@ -521,9 +537,10 @@ tr.r-mvp{background:#FDF7EE} tr.r-20{background:#EEF3FB} tr.r-adv{background:#FE
         <option value="none">Not tagged yet</option>
       </select>
     </div>
+    <div id="sumBalance"></div>
     <div class="tbl-wrap">
       <table><thead><tr>
-        <th style="width:130px">Status</th><th style="width:150px">Pillar</th><th style="width:140px">Group</th>
+        <th style="width:130px">Status</th><th style="width:150px">Area</th><th style="width:90px">Pillar</th><th style="width:140px">Group</th>
         <th>Topic</th><th style="width:80px">Level</th><th style="width:110px">Team</th><th>Note</th>
       </tr></thead>
       <tbody id="sum-body"></tbody></table>
@@ -552,7 +569,7 @@ tr.r-mvp{background:#FDF7EE} tr.r-20{background:#EEF3FB} tr.r-adv{background:#FE
     <div style="font-size:13px;line-height:1.7;color:var(--rh-gray-dark);max-height:60vh;overflow-y:auto">
       <p style="margin-bottom:12px">Benchmark an organisation against the <a href="https://rh-emea-launchteam.github.io/workload-ops-model/" target="_blank" style="color:var(--rh-blue)">Workload Operational Model</a>, then prioritise what to work on next.</p>
       <p style="font-weight:700;margin:12px 0 4px">1. Assess</p>
-      <p>Switch between the <strong>Grid</strong> view (the same layout as the model overview) and the <strong>Tree</strong> view. In the tree, click a <strong>pillar or group</strong> to expand it. Click a <strong>topic</strong> to open it in the side panel, which shows its description, discussion prompts and the tagging buttons. Aim to tag every topic. The progress bar at the top shows how far you are.</p>
+      <p>Switch between the <strong>Grid</strong> view (the same layout as the model overview) and the <strong>Tree</strong> view. In the tree, click an <strong>area or group</strong> to expand it. Click a <strong>topic</strong> to open it in the side panel, which shows its description, discussion prompts and the tagging buttons. Aim to tag every topic. The progress bar at the top shows how far you are.</p>
       <ul style="margin:6px 0 6px 18px">
         <li><strong>✓ Have this</strong>: already in place</li>
         <li><strong>◑ Planned</strong>: on the roadmap</li>
@@ -561,9 +578,10 @@ tr.r-mvp{background:#FDF7EE} tr.r-20{background:#EEF3FB} tr.r-adv{background:#FE
         <li><strong>⊘ Not relevant</strong>: discussed and deliberately out of scope</li>
       </ul>
       <p>The card colour always shows the topic's maturity level. The tag appears as a round badge in the corner, and <strong>Not relevant</strong> topics fade out.</p>
+      <p>Every topic also belongs to a pillar: <strong>People</strong>, <strong>Process</strong> or <strong>Technology</strong>. Click the progress bar (or open the Summary tab) to compare them. A big gap between pillars is itself a finding.</p>
       <p>Use the <strong>note</strong> for the customer's own words, and for any disagreement with the topic's maturity level. That feedback helps improve the model.</p>
       <p style="font-weight:700;margin:12px 0 4px">2. Prioritise</p>
-      <p>The <strong>Prioritise</strong> tab lists the gaps. Drag them into order, then sequence them by dependency in the <strong>Reliance Map</strong>.</p>
+      <p>The <strong>Prioritise</strong> tab lists the gaps. Drag them into order, choose how many to take forward, and click <strong>Open in Reliance Map</strong> to sequence them by dependency.</p>
       <p style="font-weight:700;margin:12px 0 4px">Keyboard</p>
       <ul style="margin:6px 0 6px 18px">
         <li><kbd>↓</kbd> / <kbd>↑</kbd> (or <kbd>j</kbd> / <kbd>k</kbd>): next / previous topic</li>
@@ -590,14 +608,14 @@ tr.r-mvp{background:#FDF7EE} tr.r-20{background:#EEF3FB} tr.r-adv{background:#FE
       <input type="text" id="at-name" placeholder="e.g. Deprecation process">
     </div>
     <div class="form-row">
-      <label>Pillar *</label>
+      <label>Area *</label>
       <select id="at-pillar" onchange="updateGroupList()">
-        <option value="">— select pillar —</option>
+        <option value="">— select area —</option>
       </select>
     </div>
     <div class="form-row">
       <label>Group (optional)</label>
-      <select id="at-group"><option value="">— direct child of pillar —</option></select>
+      <select id="at-group"><option value="">— directly in the area —</option></select>
     </div>
     <div class="form-row">
       <label>Maturity level *</label>
@@ -835,6 +853,36 @@ function toggle(d){
 function lvlOrder(lvl){return lvl==='mvp'?0:lvl==='2.0'?1:lvl==='advanced'?2:3;}
 
 // ─── Status ───────────────────────────────────────────────────────────────
+// WOM: People / Process / Technology balance. 'In place' = Have this / (topics not marked Not relevant)
+const PPT = [['people','People'],['process','Process'],['technology','Technology']];
+function pillarOf(d){ return d.data.pillar || 'technology'; }
+function getPillarBalance(){
+  const res = PPT.map(([k,l])=>({key:k,name:l,total:0,done:0,planned:0,risk:0,gap:0,na:0,recl:0}));
+  if(!ROOT) return res;
+  eachAll(ROOT,d=>{
+    if(!isTopic(d)) return;
+    const p = res.find(r=>r.key===pillarOf(d)) || res[2];
+    p.total++;
+    const ann=ANN[nodePath(d)];
+    if(ann && p[ann]!==undefined) p[ann]++;
+  });
+  // in place = Have this / topics discussed so far (tagged, excluding Not relevant)
+  res.forEach(p=>{ p.assessed=p.done+p.planned+p.risk+p.gap; p.inPlace = p.assessed>0 ? Math.round(p.done/p.assessed*100) : 0; });
+  return res;
+}
+function balanceHTML(compact){
+  const b=getPillarBalance();
+  const MIN=3, thin=b.filter(p=>p.assessed<MIN);
+  const vals=b.map(p=>p.inPlace), spread=Math.max(...vals)-Math.min(...vals);
+  const lowest=b.reduce((a,c)=>c.inPlace<a.inPlace?c:a), highest=b.reduce((a,c)=>c.inPlace>a.inPlace?c:a);
+  const note = b.every(p=>p.assessed===0) ? 'Tag topics to see how People, Process and Technology compare.'
+    : thin.length ? `Discuss at least ${MIN} topics in each pillar to compare them (so far: ${b.map(p=>p.name+' '+p.assessed).join(', ')}).`
+    : spread>=30 ? `<strong>Imbalance:</strong> ${lowest.name} (${lowest.inPlace}%) is well behind ${highest.name} (${highest.inPlace}%). That is often the real blocker.`
+    : 'People, Process and Technology are roughly in balance.';
+  return `<div class="ppt${compact?' ppt-compact':''}"><div class="ppt-title">Balance across pillars <span>share of the topics discussed so far that are already in place</span></div>`+
+    b.map(p=>`<div class="ppt-row"><span class="ppt-name">${p.name}</span><div class="coverage-track coverage-track-sm">${coverageTrackHTML(p)}</div><span class="ppt-pct" title="${p.assessed} discussed">${p.assessed?p.inPlace+'%':'–'}</span></div>`).join('')+
+    `<div class="ppt-note">${note}</div></div>`;
+}
 function getCoverageBreakdown(){
   const overall={total:0,done:0,planned:0,risk:0,gap:0,na:0,recl:0};
   const pillars=[];
@@ -878,7 +926,8 @@ function updateStatus(){
   const gaps=plan+risk+gap;
   document.getElementById('tabPriCount').textContent=gaps?gaps:'';
   document.getElementById('coveragePillars').innerHTML=
-    `<div class="wb-pop-sub">✓ ${done} have · ◑ ${plan} planned · ⚠ ${risk} risk · ? ${gap} not considered · ⊘ ${na} not relevant</div>`+
+    balanceHTML(true)+
+    `<div class="wb-pop-sub">By area · ✓ ${done} have · ◑ ${plan} planned · ! ${risk} risk · ? ${gap} not considered · – ${na} not relevant</div>`+
     pillars.map(p=>{
       const pTagged=p.done+p.planned+p.risk+p.gap+p.na;
       const pPct=p.total?Math.round(pTagged/p.total*100):0;
@@ -954,7 +1003,7 @@ function getSummaryRows(){
     const ann=ANN[nodePath(d)]||'';
     const level=d.data.level||(d.data.type==='group'?'group':d.data.type==='pillar'?'pillar':'');
     const team=(TEAMS[nodePath(d)]||[]).join(', ');
-    rows.push({pillar,group,name:d.data.name,level,ann,dtype:d.data.type||'topic',custom:!!d.data.custom,depth:d.depth,team,path:nodePath(d)});
+    rows.push({pillar,group,name:d.data.name,level,ann,dtype:d.data.type||'topic',custom:!!d.data.custom,depth:d.depth,team,path:nodePath(d),ppt:(d.data.type==='pillar'||d.data.type==='group')?'':pillarOf(d)});
   });
   return rows;
 }
@@ -982,6 +1031,7 @@ function levelPill(level,isCustom){
   return`<span class="lvl-pill ${cls}">${lbl}${customTag}</span>`;
 }
 function buildSummaryTable(){
+  document.getElementById('sumBalance').innerHTML=balanceHTML(false);
   const rows=getSummaryRows();
   const filtered=rows.filter(r=>{
     if(SUM_FILTER!=='all'){
@@ -1014,6 +1064,7 @@ function buildSummaryTable(){
     const isDT=r.dtype!=='pillar'&&r.dtype!=='group';
     tr.innerHTML=`<td class="${annCls}">${annLabel(r.ann)||'—'}</td>
       <td style="font-weight:500;color:#085041;font-size:11px">${r.dtype==='pillar'?`<strong>${r.name}</strong>`:r.pillar}</td>
+      <td style="font-size:11px;color:var(--rh-gray-mid)">${isDT&&r.ppt?PPT.find(x=>x[0]===r.ppt)[1]:''}</td>
       <td style="color:#5F5E5A;font-style:italic;font-size:11px">${r.dtype==='group'?r.name:(r.group||'')}</td>
       <td style="${nameStyle}">${isDT||r.dtype==='group'?r.name:''}</td>
       <td>${levelPill(r.level,r.custom)}</td>
@@ -1204,6 +1255,26 @@ function buildPriorityPanel(){
     list.appendChild(div);
   });
 }
+// WOM: hand the agreed priority list to the Reliance Map (same site, via localStorage)
+function sortedPriorityItems(){
+  const orderMap={}; priorityOrder.forEach((p,i)=>orderMap[p]=i);
+  return getPriorityItems().filter(priMatch).sort((a,b)=>{
+    const oa=orderMap[a.path]!==undefined?orderMap[a.path]:9999, ob=orderMap[b.path]!==undefined?orderMap[b.path]:9999;
+    return oa!==ob ? oa-ob : lvlOrder(a.level)-lvlOrder(b.level);
+  });
+}
+function openInRelianceMap(){
+  const n=parseInt(document.getElementById('rmTopN').value,10)||0;
+  let items=sortedPriorityItems().filter(r=>['planned','risk','gap'].includes(r.ann));
+  if(n) items=items.slice(0,n);
+  if(!items.length){ alert('Nothing to take forward yet. Tag topics as Planned, Risk or Not considered first.'); return; }
+  const pick=o=>Object.fromEntries(items.filter(r=>o[r.path]!==undefined).map(r=>[r.path,o[r.path]]));
+  const payload={exportedAs:'snapshot',label:'Workshop hand-off',timestamp:new Date().toISOString(),
+    ann:Object.fromEntries(items.map(r=>[r.path,r.ann])),mapped:{},priorityOrder:items.map(r=>r.path),
+    teams:pick(TEAMS),teamList:[...teamList],notes:pick(NOTES)};
+  try{ localStorage.setItem('wom_rm_handoff',JSON.stringify(payload)); }catch(e){ alert('Could not hand over to the Reliance Map: '+e); return; }
+  window.location.href='reliance-map/?from=workshop';
+}
 function exportPriorityCSV(){
   const allItems=getPriorityItems();
   const orderMap={};priorityOrder.forEach((p,i)=>orderMap[p]=i);
@@ -1214,7 +1285,7 @@ function exportPriorityCSV(){
     return lvlOrder(a.level)-lvlOrder(b.level);
   });
   const filtered=allItems.filter(priMatch);
-  const csv=[['Priority','Pillar','Group','Topic','Level','Status','Team','Note'],...filtered.map((r,i)=>[i+1,r.pillar,r.group,r.name,r.level,annLabel(r.ann),(TEAMS[r.path]||[]).join(', '),NOTES[r.path]||''])]
+  const csv=[['Priority','Area','Group','Topic','Level','Status','Team','Note'],...filtered.map((r,i)=>[i+1,r.pillar,r.group,r.name,r.level,annLabel(r.ann),(TEAMS[r.path]||[]).join(', '),NOTES[r.path]||''])]
     .map(row=>row.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');
   dlFile('wom-priority.csv',csv,'text/csv;charset=utf-8;');
 }
@@ -1245,7 +1316,7 @@ function closeAddModal(){
 function updateGroupList(){
   const pillar=document.getElementById('at-pillar').value;
   const sel=document.getElementById('at-group');
-  sel.innerHTML='<option value="">— direct child of pillar —</option>';
+  sel.innerHTML='<option value="">— directly in the area —</option>';
   (PILLAR_GROUPS[pillar]||[]).forEach(g=>{const o=document.createElement('option');o.value=g;o.textContent=g;sel.appendChild(o);});
 }
 function addTopic(){
@@ -1294,7 +1365,7 @@ function renderDrawer(){
   if(!d){
     el.innerHTML=`<div class="dr-empty">
       <h3>Select a topic</h3>
-      <p>Click a capability card (or, in the tree, expand a pillar and click a topic) to see its description and discussion prompts and to tag it.</p>
+      <p>Click a capability card (or, in the tree, expand an area and click a topic) to see its description and discussion prompts and to tag it.</p>
       <p>Tip: select the first topic and use <kbd>↓</kbd> to walk through the model, tagging each topic with <kbd>1</kbd>–<kbd>5</kbd>.</p>
       <p class="dr-small">The card colour shows the maturity level. A round badge shows the tag.</p></div>`;
     return;
@@ -1306,7 +1377,7 @@ function renderDrawer(){
   const others=dup?dup.filter(o=>o.path!==key):[];
   el.innerHTML=`
     <div class="dr-crumb">${ancs.map(escHtml).join(' › ')}</div>
-    <div class="dr-title"><h3>${escHtml(d.data.name)}</h3>${levelPill(d.data.level,!!d.data.custom)}<button class="dr-x" title="Close (Esc)" onclick="deselectNode()">✕</button></div>
+    <div class="dr-title"><h3>${escHtml(d.data.name)}</h3><span class="dr-ppt">${PPT.find(x=>x[0]===pillarOf(d))[1]}</span>${levelPill(d.data.level,!!d.data.custom)}<button class="dr-x" title="Close (Esc)" onclick="deselectNode()">✕</button></div>
     ${guide.desc?`<p class="dr-desc">${escHtml(guide.desc)}</p>`:''}
     ${others.length?`<p class="dr-dup">⚠ Also appears under ${others.map(o=>escHtml([o.pillar,o.group].filter(Boolean).join(' › '))).join('; ')}.</p>`:''}
     ${guide.prompts&&guide.prompts.length?`<div class="dr-label">Discussion prompts</div><ul class="dr-prompts">${guide.prompts.map(p=>`<li>${escHtml(p)}</li>`).join('')}</ul>`:''}
@@ -1317,7 +1388,6 @@ function renderDrawer(){
     <textarea class="dr-note" id="drNote" placeholder="Customer's own words, evidence, or a different view on the level…" oninput="onNoteInput(this.value)">${escHtml(NOTES[key]||'')}</textarea>
     <div class="dr-row">
       <button onclick="selAssignTeam()">👥 ${teams.length?escHtml(teams.join(', ')):'Assign team'}</button>
-      <label class="dr-check"><input type="checkbox" ${MAPPED[key]?'checked':''} onchange="selToggleMap()"> Send to Reliance Map</label>
     </div>
     ${d.data.custom?`<div class="dr-row"><button class="wb-danger" onclick="selDelete()">🗑 Delete custom topic</button></div>`:''}
     <div class="dr-nav"><button onclick="stepTopic(-1)">↑ Previous</button><button onclick="stepTopic(1)">Next ↓</button></div>`;
@@ -1490,10 +1560,11 @@ function dlFile(name,content,type){
 }
 function exportCSV(){
   const rows=getSummaryRows();
-  const csv=[['Pillar','Group','Topic','Level','Status','Team','Note'],...rows.map(r=>[
+  const csv=[['Area','Group','Topic','Pillar','Level','Status','Team','Note'],...rows.map(r=>[
     r.dtype==='pillar'?r.name:r.pillar,
     r.dtype==='group'?r.name:r.group,
     r.dtype!=='pillar'&&r.dtype!=='group'?r.name:'',
+    r.ppt||'',
     r.level,annLabel(r.ann),r.team||'',NOTES[r.path]||''
   ])].map(row=>row.map(c=>`"${String(c||'').replace(/"/g,'""')}"`).join(',')).join('\r\n');
   dlFile('wom-assessment.csv',csv,'text/csv;charset=utf-8;');
@@ -1553,7 +1624,7 @@ function copyText(btn){
   const risk=Object.values(ANN).filter(v=>v==='risk').length;
   const gap=Object.values(ANN).filter(v=>v==='gap').length;
   const na=Object.values(ANN).filter(v=>v==='na').length;
-  out+=`\nSummary: ${done} have this · ${plan} planned · ${risk} risk · ${gap} not considered · ${na} not relevant\n`;
+  out+=`\nSummary: ${done} have this · ${plan} planned · ${risk} risk · ${gap} not considered · ${na} not relevant\nIn place by pillar: ${getPillarBalance().map(p=>p.name+' '+p.inPlace+'%').join(' · ')}\n`;
   navigator.clipboard.writeText(out).then(()=>{const o=btn.textContent;btn.textContent='Copied ✓';setTimeout(()=>btn.textContent=o,2000);}).catch(()=>{
     const w=window.open('','_blank');
     w.document.write('<pre style="font-family:monospace;font-size:13px;padding:20px">'+out.replace(/</g,'&lt;')+'</pre>');
@@ -1619,12 +1690,12 @@ ${edges.join('\n')}
 // ─── Export: Miro CSV ─────────────────────────────────────────────────────
 function exportMiroCSV(){
   const rows=getSummaryRows();
-  const csvRows=[['Title','Description','Status','Level','Team','Pillar','Group','Note']];
+  const csvRows=[['Title','Description','Status','Level','Pillar','Team','Area','Group','Note']];
   rows.forEach(r=>{
     if(r.dtype==='pillar'||r.dtype==='group')return;
     const guide=GUIDE[r.name];
     const desc=guide?guide.desc:'';
-    csvRows.push([r.name,desc,annLabel(r.ann),r.level,r.team||'',r.pillar,r.group,NOTES[r.path]||'']);
+    csvRows.push([r.name,desc,annLabel(r.ann),r.level,r.ppt||'',r.team||'',r.pillar,r.group,NOTES[r.path]||'']);
   });
   const csv=csvRows.map(row=>row.map(c=>`"${String(c||'').replace(/"/g,'""')}"`).join(',')).join('\r\n');
   dlFile('wom-miro-import.csv',csv,'text/csv;charset=utf-8;');
@@ -1760,7 +1831,6 @@ var draw = function(){
     const nodeTeams = TEAMS[nodeKey] || [];
     const badges = [];
     if (NOTES[nodeKey] && d.depth > 0) badges.push('✎ note');
-    if (MAPPED[nodeKey] && d.depth > 0) badges.push('⑂ mapped');
     if (nodeTeams.length && d.depth > 0) badges.push(nodeTeams.join(', '));
     if (badges.length && isLeaf) {
       ng.append('text').attr('x', NW + 8).attr('y', NH/2 + 1).attr('dominant-baseline', 'middle')
@@ -1800,7 +1870,7 @@ function gridCard(d){
   let dim=false;
   if(searchTerm && !name.toLowerCase().includes(searchTerm)) dim=true;
   if(TEAM_FILTER){ const m = TEAM_FILTER==='unassigned' ? !teams.length : teams.includes(TEAM_FILTER); if(!m) dim=true; }
-  const marks=[NOTES[key]?'✎':'', MAPPED[key]?'⑂':''].filter(Boolean).join(' ');
+  const marks=NOTES[key]?'✎':'';
   return `<div class="gc ${lvl}${ann?' t-'+ann:''}${sel?' sel':''}${dim?' dim':''}${searchTerm&&!dim?' hit':''}" data-path="${escHtml(key)}" onclick="selectByPath(this.dataset.path)" title="${escHtml(name)}">`+
     `<span class="gc-name">${escHtml(name)}${d.data.readiness?'<span class="gc-star"> ★</span>':''}</span>`+
     (marks?`<span class="gc-marks">${marks}</span>`:'')+

@@ -124,3 +124,4 @@ a.wom-sec-name { color: #fff; } a.wom-sec-name:hover { background: #A30000; }
 /* md-content underlines links; cards, bars and entry tiles are links but should not look like text links */
 .md-content a.wom-cap, .md-content a.wom-sec-name, .md-content .wom-entry a,
 .md-content a.wom-cap *, .md-content .wom-entry a * { text-decoration: none !important; box-shadow: none !important; }
+.wom-ppt { margin-left: auto; font-size: .68rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--secondary); border: 1px solid var(--border); padding: .05rem .4rem; }
