@@ -341,7 +341,17 @@ tr.r-mvp{background:#FDF7EE} tr.r-20{background:#EEF3FB} tr.r-adv{background:#FE
 .mini-legend span{display:inline-flex;align-items:center;gap:4px}
 .st .sb{width:18px;height:18px}
 .st.on{font-weight:600;border-color:var(--rh-black)!important;background:var(--rh-gray-100)!important;color:var(--rh-black)!important}
-.tree-wrap[hidden],.grid-wrap[hidden]{display:none!important}
+.tree-wrap[hidden],.grid-wrap[hidden],.mind-wrap[hidden]{display:none!important}
+.mind-wrap{flex:1;position:relative;overflow:hidden;background:var(--rh-white);border:1px solid var(--rh-gray-200);border-radius:var(--rh-radius)}
+.mind-wrap svg{display:block;width:100%;height:100%;cursor:grab}
+.mind-wrap svg:active{cursor:grabbing}
+.mind-hint{position:absolute;left:10px;bottom:8px;font-size:11px;color:var(--rh-gray-mid);background:rgba(255,255,255,.85);padding:2px 6px;pointer-events:none}
+.mm-leaf .mm-box{transition:filter .12s}
+.mm-leaf:hover .mm-box{filter:brightness(.92)}
+.mm-leaf.t-na{opacity:.35}
+.mm-leaf.dim{opacity:.15}
+.mm-leaf.hit .mm-box{stroke:#151515;stroke-width:1.5}
+.mm-leaf.sel .mm-box{stroke:#151515;stroke-width:2.5}
 /* grid view: same layout as the site's overview */
 .grid-wrap{flex:1;overflow:auto;background:var(--rh-white);border:1px solid var(--rh-gray-200);border-radius:var(--rh-radius);padding:14px}
 .g-flow{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-bottom:14px;min-width:1100px}
@@ -459,6 +469,7 @@ tr.r-mvp{background:#FDF7EE} tr.r-20{background:#EEF3FB} tr.r-adv{background:#FE
     <div class="seg seg-view">
       <button class="vm-btn" data-vm="grid" onclick="setViewMode('grid')">▦ Grid</button>
       <button class="vm-btn" data-vm="tree" onclick="setViewMode('tree')">⌥ Tree</button>
+      <button class="vm-btn" data-vm="mind" onclick="setViewMode('mind')">✳ Mind map</button>
     </div>
     <div class="seg tree-only">
       <button class="vbtn on" onclick="setLvl(1,this)">Areas</button>
@@ -488,6 +499,7 @@ tr.r-mvp{background:#FDF7EE} tr.r-20{background:#EEF3FB} tr.r-adv{background:#FE
   <div class="assess-body">
     <div class="tree-wrap"><svg id="sv" style="display:block;min-width:200px"></svg></div>
     <div class="grid-wrap" id="gridWrap" hidden></div>
+    <div class="mind-wrap" id="mindWrap" hidden><svg id="mindSvg"></svg><div class="mind-hint">Scroll to zoom · drag to pan · double-click to reset</div></div>
     <aside class="drawer" id="drawer"></aside>
   </div>
 </section>
@@ -569,7 +581,7 @@ tr.r-mvp{background:#FDF7EE} tr.r-20{background:#EEF3FB} tr.r-adv{background:#FE
     <div style="font-size:13px;line-height:1.7;color:var(--rh-gray-dark);max-height:60vh;overflow-y:auto">
       <p style="margin-bottom:12px">Benchmark an organisation against the <a href="https://rh-emea-launchteam.github.io/workload-ops-model/" target="_blank" style="color:var(--rh-blue)">Workload Operational Model</a>, then prioritise what to work on next.</p>
       <p style="font-weight:700;margin:12px 0 4px">1. Assess</p>
-      <p>Switch between the <strong>Grid</strong> view (the same layout as the model overview) and the <strong>Tree</strong> view. In the tree, click an <strong>area or group</strong> to expand it. Click a <strong>topic</strong> to open it in the side panel, which shows its description, discussion prompts and the tagging buttons. Aim to tag every topic. The progress bar at the top shows how far you are.</p>
+      <p>Switch between the <strong>Grid</strong> view (the same layout as the model overview), the <strong>Tree</strong> view and the <strong>Mind map</strong> (the whole model radiating from the centre; scroll to zoom, drag to pan). In the tree, click an <strong>area or group</strong> to expand it. Click a <strong>topic</strong> to open it in the side panel, which shows its description, discussion prompts and the tagging buttons. Aim to tag every topic. The progress bar at the top shows how far you are.</p>
       <ul style="margin:6px 0 6px 18px">
         <li><strong>✓ Have this</strong>: already in place</li>
         <li><strong>◑ Planned</strong>: on the roadmap</li>
@@ -1401,7 +1413,7 @@ function onNoteInput(v){
   clearTimeout(noteTimer);
   noteTimer=setTimeout(()=>{saveState();refreshPanels();
     // WOM: redraw only the view to update the ✎ marker; redrawing the drawer would replace the textarea and lose the caret
-    if(VIEW_MODE==='grid') renderGrid(); else _drawTree();
+    if(VIEW_MODE==='grid') renderGrid(); else if(VIEW_MODE==='mind') renderMind(); else _drawTree();
   },400);
 }
 // WOM: the note box grows with its content (no manual dragging)
@@ -1863,6 +1875,7 @@ function applyViewMode(){
   document.querySelectorAll('.vm-btn').forEach(b=>b.classList.toggle('on', b.dataset.vm===VIEW_MODE));
   document.querySelector('.tree-wrap').hidden = VIEW_MODE!=='tree';
   document.getElementById('gridWrap').hidden = VIEW_MODE!=='grid';
+  document.getElementById('mindWrap').hidden = VIEW_MODE!=='mind';
   document.querySelectorAll('.tree-only').forEach(e=>e.style.display = VIEW_MODE==='tree' ? '' : 'none');
 }
 function gridCard(d){
@@ -1898,6 +1911,128 @@ function renderGrid(){
   }).join('');
   el.innerHTML = (flow?`<div class="g-flow">${flow}</div>`:'') + `<div class="g-grid">${sections}</div>`;
 }
+// ─── Mind map view (WOM): radial layout of the whole model ────────────────
+const MM_AREA_COLORS = ['#5E40BE','#147878','#C46100','#A60000','#004D99','#3D7317','#6A6E73','#8A2BE2'];
+let MM_ZOOM = null, MM_T = null;
+function renderMind(){
+  const svgEl = document.getElementById('mindSvg');
+  if (!svgEl || !BASE_DATA) return;
+  const wrap = document.getElementById('mindWrap');
+  const W = wrap.clientWidth || 900, H = wrap.clientHeight || 700;
+  const svg = d3.select(svgEl).attr('width', W).attr('height', H);
+  svg.selectAll('*').remove();
+  const g = svg.append('g');
+
+  const root = d3.hierarchy(buildData());           // full model incl. custom topics, independent of tree collapse
+  const leaves = root.leaves().length;
+  // Two fans (right / left) with an empty wedge at the top and bottom, so no label is vertical.
+  const GAP = 30 * Math.PI / 180;                     // empty wedge half-width either side of 12 and 6 o'clock
+  const areas = root.children || [];
+  const counts = areas.map(a => a.leaves().length);
+  let split = 1, bestDiff = Infinity;                 // first `split` areas go right, the rest left (balanced)
+  for (let k = 1; k < areas.length; k++) {
+    const right = counts.slice(0, k).reduce((x, y) => x + y, 0), diff = Math.abs(right - (leaves - right));
+    if (diff < bestDiff) { bestDiff = diff; split = k; }
+  }
+  const slots = list => { const seq = []; let prev = null, prevArea = null;
+    list.forEach(a => a.leaves().forEach(l => {
+      seq.push([l, prev === null ? 0 : prev.parent === l.parent ? 1 : prevArea === a ? 1.8 : 3]); prev = l; prevArea = a; }));
+    return seq; };
+  const sides = [[areas.slice(0, split), GAP, Math.PI - GAP], [areas.slice(split), Math.PI + GAP, 2 * Math.PI - GAP]];
+  const weights = sides.map(([list]) => slots(list).reduce((t, [, w]) => t + w, 0));
+  const R = Math.max(300, Math.max(...weights) * 26 / (Math.PI - 2 * GAP));   // ~26px between neighbouring labels
+  sides.forEach(([list, a0, a1]) => {
+    const seq = slots(list), total = seq.reduce((t, [, w]) => t + w, 0) || 1; let pos = 0;
+    seq.forEach(([l, w]) => { pos += w; l.x = seq.length > 1 ? a0 + (a1 - a0) * (pos / total) : (a0 + a1) / 2; });
+  });
+  root.eachAfter(d => { if (d.children) d.x = (d.children[0].x + d.children[d.children.length - 1].x) / 2; });
+  root.each(d => { d.y = d.depth === 0 ? 0 : !d.children ? R : d.depth === 1 ? R * 0.32 : R * 0.64; });
+  const areaColor = {};
+  (root.children || []).forEach((a, i) => areaColor[a.data.name] = MM_AREA_COLORS[i % MM_AREA_COLORS.length]);
+  const colorOf = d => d.depth === 0 ? '#151515' : areaColor[d.ancestors().reverse()[1].data.name];
+  const pt = (a, r) => [r * Math.sin(a), -r * Math.cos(a)];
+
+  // branches
+  g.append('g').attr('fill', 'none').selectAll('path').data(root.links()).join('path')
+    .attr('stroke', l => colorOf(l.target)).attr('stroke-opacity', l => l.source.depth === 0 ? 0.9 : 0.55)
+    .attr('stroke-width', l => l.source.depth === 0 ? 4 : l.source.depth === 1 ? 2.2 : 1.2)
+    .attr('d', d3.linkRadial().angle(d => d.x).radius(d => d.y));
+
+  // leaves (capabilities): level-coloured label, status badge, rotated radially, flipped on the left half
+  const LV = {mvp: ['#F9E0A2', '#795600'], '2.0': ['#BEE1F4', '#004080'], advanced: ['#F4C5BE', '#7D1007']};
+  const selKey = selectedNode ? nodePath(selectedNode) : null;
+  const leafG = g.append('g').selectAll('g').data(root.leaves().filter(d => d.depth > 0)).join('g')
+    .attr('class', d => {
+      const key = nodePath(d), ann = ANN[key], name = d.data.name.toLowerCase();
+      const teams = TEAMS[key] || [];
+      let dim = false;
+      if (searchTerm && !name.includes(searchTerm)) dim = true;
+      if (TEAM_FILTER) { const m = TEAM_FILTER === 'unassigned' ? !teams.length : teams.includes(TEAM_FILTER); if (!m) dim = true; }
+      return 'mm-leaf' + (ann ? ' t-' + ann : '') + (key === selKey ? ' sel' : '') + (dim ? ' dim' : '') + (searchTerm && !dim ? ' hit' : '');
+    })
+    .attr('transform', d => `rotate(${d.x * 180 / Math.PI - 90}) translate(${d.y},0)`)
+    .style('cursor', 'pointer')
+    .on('click', (e, d) => { e.stopPropagation(); selectByPath(nodePath(d)); });
+  leafG.each(function (d) {
+    // group frame: x axis points outward from the centre. Boxes always sit outward (x >= 10);
+    // on the left half the text is rotated 180° so it reads left-to-right and upright.
+    const el = d3.select(this), left = d.x > Math.PI;
+    const lines = wrapName(d.data.name);
+    const [bg, fg] = d.data.custom ? ['#E8DAFF', '#2A185A'] : (LV[d.data.level] || ['#F4F4F4', '#3C3F42']);
+    const w = Math.max(...lines.map(l => l.length)) * 6.1 + 14 + (d.data.readiness ? 10 : 0), h = lines.length * 12 + 8;
+    const x0 = 10;
+    el.append('circle').attr('r', 3.5).attr('fill', colorOf(d));
+    el.append('rect').attr('class', 'mm-box').attr('x', x0).attr('y', -h / 2).attr('width', w).attr('height', h).attr('rx', 2).attr('fill', bg);
+    const t = el.append('text').attr('font-size', 10.5).attr('font-weight', 500).attr('fill', fg)
+      .attr('text-anchor', left ? 'end' : 'start').attr('transform', left ? 'rotate(180)' : null);
+    const tx = left ? -(x0 + 7) : x0 + 7;
+    lines.forEach((ln, i) => {
+      const ts = t.append('tspan').attr('x', tx).attr('y', -((lines.length - 1) * 12) / 2 + i * 12 + 3.5).text(ln);
+      if (i === lines.length - 1 && d.data.readiness) t.append('tspan').attr('fill', '#151515').text(' ★');
+    });
+    const key = nodePath(d), st = STATUS_STYLE[ANN[key]];
+    if (st) {
+      const bx = x0 + w, by = left ? h / 2 : -h / 2;      // outer corner that appears at the top on screen
+      el.append('circle').attr('cx', bx).attr('cy', by).attr('r', 7).attr('fill', st.c).attr('stroke', '#fff').attr('stroke-width', 1.5);
+      el.append('text').attr('x', bx).attr('y', by).attr('dy', '0.35em').attr('text-anchor', 'middle').attr('font-size', 8.5).attr('font-weight', 700)
+        .attr('fill', '#fff').attr('transform', left ? `rotate(180 ${bx} ${by})` : null).text(st.i);
+    }
+    if (NOTES[key]) {
+      const nx = x0 + w + 12;
+      el.append('text').attr('x', nx).attr('y', 0).attr('dy', '0.35em').attr('text-anchor', 'middle').attr('font-size', 10).attr('fill', '#6753AC')
+        .attr('transform', left ? `rotate(180 ${nx} 0)` : null).text('✎');
+    }
+  });
+
+  // inner nodes: groups (small pills) and areas (coloured pills), horizontal for readability
+  const inner = root.descendants().filter(d => d.depth > 0 && d.children);
+  const innerG = g.append('g').selectAll('g').data(inner).join('g')
+    .attr('transform', d => { const [x, y] = pt(d.x, d.y); return `translate(${x},${y})`; });
+  innerG.each(function (d) {
+    const el = d3.select(this), area = d.depth === 1, c = colorOf(d);
+    const lines = area ? wrapName(d.data.name.replace(/\n/g, ' ')) : [d.data.name];
+    const fs = area ? 11.5 : 10, w = Math.max(...lines.map(l => l.length)) * (area ? 6.9 : 5.9) + 16, h = lines.length * (fs + 3) + 8;
+    el.append('rect').attr('x', -w / 2).attr('y', -h / 2).attr('width', w).attr('height', h).attr('rx', area ? 4 : 3)
+      .attr('fill', area ? c : '#fff').attr('stroke', c).attr('stroke-width', area ? 0 : 1.5);
+    const t = el.append('text').attr('text-anchor', 'middle').attr('font-size', fs).attr('font-weight', area ? 700 : 600).attr('fill', area ? '#fff' : c);
+    lines.forEach((ln, i) => t.append('tspan').attr('x', 0).attr('y', -((lines.length - 1) * (fs + 3)) / 2 + i * (fs + 3) + fs / 3).text(ln));
+  });
+
+  // centre
+  const cg = g.append('g');
+  cg.append('circle').attr('r', 46).attr('fill', '#151515');
+  cg.append('text').attr('text-anchor', 'middle').attr('dy', '0.35em').attr('font-size', 20).attr('font-weight', 800).attr('fill', '#fff').text('WOM');
+
+  // zoom & pan; keep the user's view across redraws, fit on first render / double-click
+  const extent = R + 190;
+  const fit = d3.zoomIdentity.translate(W / 2, H / 2).scale(Math.min(W, H) / (2 * extent));
+  MM_ZOOM = d3.zoom().scaleExtent([0.2, 4]).on('zoom', e => { MM_T = e.transform; g.attr('transform', e.transform); });
+  svg.call(MM_ZOOM).on('dblclick.zoom', null).on('dblclick', () => svg.transition().duration(300).call(MM_ZOOM.transform, fit));
+  svg.call(MM_ZOOM.transform, MM_T || fit);
+  svg.on('click', e => { if (e.target === svgEl && selectedNode) deselectNode(); });
+}
+window.addEventListener('resize', () => { if (VIEW_MODE === 'mind') { MM_T = null; renderMind(); } });
+
 function selectByPath(p){
   let found=null;
   eachAll(ROOT,d=>{ if(!found && nodePath(d)===p) found=d; });
@@ -1906,7 +2041,7 @@ function selectByPath(p){
 
 // WOM: keep the drawer in sync with every redraw; render the active view
 const _drawTree = draw;
-draw = function(){ if (VIEW_MODE==='grid') renderGrid(); else _drawTree(); renderDrawer(); };
+draw = function(){ if (VIEW_MODE==='grid') renderGrid(); else if (VIEW_MODE==='mind') renderMind(); else _drawTree(); renderDrawer(); };
 
 // ─── Search ───────────────────────────────────────────────────────────────
 let searchTerm = '';
@@ -1945,8 +2080,8 @@ function clearSearch() {
 function highlightSearch() {
   if (!searchTerm) return;
   let count = 0;
-  if (VIEW_MODE==='grid') {
-    count = document.querySelectorAll('#gridWrap .gc.hit').length;
+  if (VIEW_MODE==='grid' || VIEW_MODE==='mind') {
+    count = document.querySelectorAll(VIEW_MODE==='grid' ? '#gridWrap .gc.hit' : '#mindSvg .mm-leaf.hit').length;
     const sc0 = document.getElementById('searchCount');
     sc0.style.display = 'inline';
     sc0.textContent = count === 0 ? 'No matches' : count + ' match' + (count !== 1 ? 'es' : '');

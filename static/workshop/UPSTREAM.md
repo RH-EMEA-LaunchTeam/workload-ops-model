@@ -53,6 +53,11 @@ by the Red Hat EMEA Ansible Launch Team.
     `reliance-map/assets/rm-app.js` imports it on load (`?from=workshop`) and now also keeps notes.
     Snapshot file import still works for sharing between machines.
     Imported cards are spaced 170px apart (was 100, cards overlapped) and no longer repeat the area name.
+  - **Mind map view** (third view: Grid | Tree | Mind map): radial layout of the whole model in
+    two fans (right / left) with an empty 30° wedge at the top and bottom so no label is vertical
+    (max tilt 60°), linkRadial branches, with one branch colour per area, level-coloured capability labels,
+    tag badges, ✎ markers and ★. Scroll to zoom, drag to pan, double-click to reset. Clicking a
+    capability opens the side panel; search and team filter dim non-matching capabilities.
   - **Note box** grows with its content (no manual resizing). Typing no longer loses focus: the
     delayed refresh after typing redraws only the view (for the ✎ marker), not the drawer.
 - `reliance-map/`: rebranded OMA → WOM, storage key `wom_reliance_map`, neutral sample item text.
