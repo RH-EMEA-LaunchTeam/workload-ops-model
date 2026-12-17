@@ -352,6 +352,14 @@ tr.r-mvp{background:#FDF7EE} tr.r-20{background:#EEF3FB} tr.r-adv{background:#FE
 .mm-leaf.dim{opacity:.15}
 .mm-leaf.hit .mm-box{stroke:#151515;stroke-width:1.5}
 .mm-leaf.sel .mm-box{stroke:#151515;stroke-width:2.5}
+/* perspectives filter (WOM) */
+.wb-persp{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
+.wb-persp button{font-size:11.5px;padding:3px 9px;border:1px solid var(--rh-gray-200);background:#fff;color:var(--rh-gray-dark);cursor:pointer;font-family:var(--rh-font-text);border-radius:var(--rh-radius)}
+.wb-persp button:hover{border-color:var(--rh-gray-mid)}
+.wb-persp button.on{background:var(--rh-black);border-color:var(--rh-black);color:#fff}
+.wb-persp .pp-lbl{font-size:10.5px;color:var(--rh-gray-mid);text-transform:uppercase;letter-spacing:.05em;margin-right:4px}
+.dr-persp{font-size:11.5px;color:var(--rh-gray-mid);margin:-2px 0 10px}
+.dr-persp b{font-weight:600;color:var(--rh-gray-dark)}
 /* grid view: same layout as the site's overview */
 .grid-wrap{flex:1;overflow:auto;background:var(--rh-white);border:1px solid var(--rh-gray-200);border-radius:var(--rh-radius);padding:14px}
 .g-flow{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-bottom:14px;min-width:1100px}
@@ -417,6 +425,7 @@ tr.r-mvp{background:#FDF7EE} tr.r-20{background:#EEF3FB} tr.r-adv{background:#FE
     <button class="wb-tab" data-tab="priority" onclick="showTab('priority')">Prioritise <span class="wb-count" id="tabPriCount"></span></button>
     <button class="wb-tab" data-tab="summary" onclick="showTab('summary')">Summary</button>
   </div>
+  <div class="wb-persp" id="perspBar" role="group" aria-label="Perspectives" title="Show the full model, or only the perspectives you pick (click several to combine)"></div>
   <div class="wb-progress" onclick="togglePillarProgress(event)" title="Workshop progress: click for a per-pillar breakdown">
     <div class="coverage-track" id="coverageTrack"></div>
     <span class="wb-pct" id="coveragePct">0%</span>
@@ -589,6 +598,7 @@ tr.r-mvp{background:#FDF7EE} tr.r-20{background:#EEF3FB} tr.r-adv{background:#FE
         <li><strong>? Not considered</strong>: never thought about, a real gap</li>
         <li><strong>⊘ Not relevant</strong>: discussed and deliberately out of scope</li>
       </ul>
+      <p>Use <strong>View</strong> in the top bar to show the <strong>Full model</strong> or only one or more <strong>perspectives</strong> (Governance, Supply Chain Security, Application Delivery, Platform Reliability). Pick the ones that match the people in the room. A capability can sit in several perspectives; its status, note and teams are shared, so tagging it once is enough. Progress and the Prioritise and Summary tabs follow the selected view.</p>
       <p>The card colour always shows the topic's maturity level. The tag appears as a round badge in the corner, and <strong>Not relevant</strong> topics fade out.</p>
       <p>Every topic also belongs to a pillar: <strong>People</strong>, <strong>Process</strong> or <strong>Technology</strong>. Click the progress bar (or open the Summary tab) to compare them. A big gap between pillars is itself a finding.</p>
       <p>Use the <strong>note</strong> for the customer's own words, and for any disagreement with the topic's maturity level. That feedback helps improve the model.</p>
@@ -716,7 +726,7 @@ const PAL = {
 // ─── Base tree data ───────────────────────────────────────────────────────
 
 // ─── State ────────────────────────────────────────────────────────────────
-let ANN = {};           // nodePath → annotation
+let ANN = {};           // topic key → annotation. Topic key = capability id (custom topics: 'custom-<slug>'); see nodePath()
 let customNodes = [];   // [{name,pillar,group,level,desc}]
 let versions = [];      // [{id,label,timestamp,ann,custom}]
 let priorityOrder = []; // array of nodePaths in user-defined order
@@ -786,11 +796,12 @@ function flashSaved() {
 
 // ─── Build tree data (merging custom nodes) ───────────────────────────────
 function buildData() {
+  if (PERSP.length) return buildPerspData();
   const data = JSON.parse(JSON.stringify(BASE_DATA));
   customNodes.forEach(cn => {
     const pillarNode = data.children.find(c=>c.name===cn.pillar);
     if (!pillarNode) return;
-    const node = {name:cn.name, level:cn.level, custom:true};
+    const node = {id:customId(cn.name), name:cn.name, level:cn.level, custom:true};
     if (cn.group) {
       const grpNode = pillarNode.children && pillarNode.children.find(c=>c.name===cn.group&&c.type==='group');
       if (grpNode) { grpNode.children = grpNode.children||[]; grpNode.children.push(node); return; }
@@ -801,6 +812,86 @@ function buildData() {
   return data;
 }
 
+// ─── Perspectives (WOM) ───────────────────────────────────────────────────
+// The same capabilities sliced by concern. PERSP = selected perspective ids ([] = Full model).
+// State is keyed by capability id, so a topic tagged in one perspective shows the same status in all of them.
+let PERSP = (()=>{ try { const v = JSON.parse(localStorage.getItem('wom_perspectives')||'[]'); return Array.isArray(v)?v:[]; } catch(e){ return []; } })();
+let CATALOG = {};     // capability id → topic data (from the Full model tree)
+let NAME_TO_ID = {};  // capability name → id (migrates sessions saved before ids existed)
+let AREA_OF = {};     // capability id → {area, group} in the Full model
+let PMEMB = {};       // capability id → [{p: perspective short name, d: domain}]
+const slugify = t => String(t).toLowerCase().replace(/[&/]/g,' ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const customId = name => 'custom-' + slugify(name);
+function initCatalog(){
+  CATALOG = {}; NAME_TO_ID = {}; AREA_OF = {}; PMEMB = {};
+  (BASE_DATA.children||[]).forEach(area => (area.children||[]).forEach(c => {
+    const add = (t, group) => { if (!t.id) return; CATALOG[t.id] = t; NAME_TO_ID[t.name] = t.id; AREA_OF[t.id] = {area: area.name, group}; };
+    if (c.type === 'group') (c.children||[]).forEach(t => add(t, c.name)); else add(c, '');
+  }));
+  (META.perspectives||[]).forEach(p => p.domains.forEach(dm => dm.ids.forEach(id => (PMEMB[id] = PMEMB[id] || []).push({p: p.short, d: dm.name}))));
+  PERSP = PERSP.filter(id => (META.perspectives||[]).some(p => p.id === id));
+}
+function buildPerspData(){
+  const ps = (META.perspectives||[]).filter(p => PERSP.includes(p.id));
+  const byLevel = (a, b) => lvlOrder(a.level) - lvlOrder(b.level);
+  const customs = customNodes.map(cn => ({id: customId(cn.name), name: cn.name, level: cn.level, custom: true}));
+  const children = ps.map(p => ({name: p.name, type: 'pillar', tagline: p.tagline, children: p.domains.map(dm => ({name: dm.name, type: 'group',
+    children: dm.ids.filter(id => CATALOG[id]).map(id => JSON.parse(JSON.stringify(CATALOG[id]))).sort(byLevel)}))}));
+  if (customs.length) {
+    const grp = {name: 'Custom topics', type: 'group', children: customs};
+    if (children.length === 1) children[0].children.push(grp); else children.push({name: 'Custom topics', type: 'pillar', children: [grp]});
+  }
+  return {name: ps.length === 1 ? ps[0].name : 'Workload\nOperational Model', type: 'root', children};
+}
+function renderPerspBar(){
+  const el = document.getElementById('perspBar');
+  if (!el) return;
+  const ps = META.perspectives || [];
+  el.innerHTML = `<span class="pp-lbl">View</span><button class="${PERSP.length?'':'on'}" onclick="togglePersp('')">Full model</button>` +
+    ps.map(p => `<button class="${PERSP.includes(p.id)?'on':''}" onclick="togglePersp('${p.id}')" title="${escHtml(p.name)}: ${escHtml(p.tagline||'')}">${escHtml(p.short)}</button>`).join('');
+}
+function togglePersp(id){
+  if (!id) PERSP = [];
+  else PERSP = PERSP.includes(id) ? PERSP.filter(x => x !== id) : (META.perspectives||[]).map(p => p.id).filter(x => x === id || PERSP.includes(x));
+  try { localStorage.setItem('wom_perspectives', JSON.stringify(PERSP)); } catch(e){}
+  const keep = selectedNode ? nodePath(selectedNode) : null;
+  selectedNode = null; MM_T = null;
+  buildRoot(); renderPerspBar(); updateStatus(); refreshPanels();
+  if (keep) selectByPath(keep); else draw();
+}
+// Session keys used to be the topic's path ("Workload Operational Model|Area|Group|Topic"); map them to ids.
+function legacyKey(k){
+  if (typeof k !== 'string' || !k.includes('|')) return k;
+  const name = k.split('|').pop();
+  if (NAME_TO_ID[name]) return NAME_TO_ID[name];
+  if (customNodes.some(cn => cn.name === name)) return customId(name);
+  return k;
+}
+function migrateKeys(o){ if (!o) return o; const out = {}; Object.keys(o).forEach(k => { out[legacyKey(k)] = o[k]; }); return out; }
+function migrateSession(){
+  ANN = migrateKeys(ANN); TEAMS = migrateKeys(TEAMS); NOTES = migrateKeys(NOTES); MAPPED = migrateKeys(MAPPED);
+  priorityOrder = [...new Set((priorityOrder||[]).map(legacyKey))];
+  (versions||[]).forEach(v => { v.ann = migrateKeys(v.ann); v.teams = migrateKeys(v.teams); v.notes = migrateKeys(v.notes); v.mapped = migrateKeys(v.mapped);
+    if (v.priorityOrder) v.priorityOrder = [...new Set(v.priorityOrder.map(legacyKey))];
+    (v.custom||[]).forEach(cn => { if (LV_LEGACY[cn.level]) cn.level = LV_LEGACY[cn.level]; }); });
+}
+// Display name for a topic key (ids, custom ids and legacy paths)
+function topicName(k){
+  if (CATALOG[k]) return CATALOG[k].name;
+  const cn = customNodes.find(c => customId(c.name) === k);
+  return cn ? cn.name : String(k).split('|').pop();
+}
+// Names for the Reliance Map, which shows "area › group" under each item
+function topicLabels(keys){
+  const out = {};
+  keys.forEach(k => {
+    if (CATALOG[k]) { out[k] = {name: CATALOG[k].name, area: AREA_OF[k].area, group: AREA_OF[k].group}; return; }
+    const cn = customNodes.find(c => customId(c.name) === k);
+    if (cn) out[k] = {name: cn.name, area: cn.pillar, group: cn.group || ''};
+  });
+  return out;
+}
+
 // WOM: Reclassify was removed. Older sessions stored the level in ANN (overwriting the status); move it to the note.
 const STATUS_SET = new Set(['done','planned','risk','gap','na']);
 // WOM: level ids and labels. Levels were renamed (MVP -> Minimum, 2.0 -> Operationalised) in Dec 2026; LV_LEGACY maps old saved values.
@@ -809,6 +900,7 @@ const LV_LEGACY = {mvp:'minimum', '2.0':'operationalised', twozero:'operationali
 const lvLabel = v => LV_LABEL[LV_LEGACY[v]||v] || v;
 function normalizeAnn(){
   customNodes.forEach(cn=>{ if (LV_LEGACY[cn.level]) cn.level = LV_LEGACY[cn.level]; });
+  migrateSession();
   Object.keys(ANN).forEach(k=>{
     const v = ANN[k];
     if (STATUS_SET.has(v)) return;
@@ -843,7 +935,10 @@ function eachAll(n,fn){
   fn(n);
   [...(n.children||[]),...(n._children||[])].forEach(c=>eachAll(c,fn));
 }
+// WOM: the state key. Topics use their capability id, so the same capability shares its status, note and
+// teams wherever it appears (Full model or any perspective). Areas and groups keep a path.
 function nodePath(d){
+  if (d.data.id) return d.data.id;
   return d.ancestors().reverse().map(a=>a.data.name.replace(/\n/g,'')).join('|');
 }
 function getColor(d){
@@ -876,8 +971,10 @@ function pillarOf(d){ return d.data.pillar || 'technology'; }
 function getPillarBalance(){
   const res = PPT.map(([k,l])=>({key:k,name:l,total:0,done:0,planned:0,risk:0,gap:0,na:0,recl:0}));
   if(!ROOT) return res;
+  const seen=new Set();
   eachAll(ROOT,d=>{
     if(!isTopic(d)) return;
+    if(seen.has(nodePath(d))) return; seen.add(nodePath(d));
     const p = res.find(r=>r.key===pillarOf(d)) || res[2];
     p.total++;
     const ann=ANN[nodePath(d)];
@@ -904,6 +1001,7 @@ function getCoverageBreakdown(){
   const overall={total:0,done:0,planned:0,risk:0,gap:0,na:0,recl:0};
   const pillars=[];
   if(!ROOT) return{overall,pillars};
+  const seen=new Set();
   (ROOT.children||[]).forEach(pillarNode=>{
     const p={name:pillarNode.data.name,total:0,done:0,planned:0,risk:0,gap:0,na:0,recl:0};
     eachAll(pillarNode,d=>{
@@ -919,7 +1017,16 @@ function getCoverageBreakdown(){
       else p.recl++;
     });
     pillars.push(p);
-    Object.keys(overall).forEach(k=>overall[k]+=p[k]);
+  });
+  // overall counts each capability once, even if it sits in several of the selected perspectives
+  eachAll(ROOT,d=>{
+    if(!isTopic(d)||seen.has(nodePath(d)))return;
+    seen.add(nodePath(d));
+    overall.total++;
+    const ann=ANN[nodePath(d)];
+    if(!ann)return;
+    if(ann==='done')overall.done++; else if(ann==='planned')overall.planned++; else if(ann==='risk')overall.risk++;
+    else if(ann==='gap')overall.gap++; else if(ann==='na')overall.na++; else overall.recl++;
   });
   return{overall,pillars};
 }
@@ -1099,7 +1206,7 @@ function saveNamedVersion(){
   saveState();
   // Download the snapshot as a JSON file
   const filename='wom-snapshot-'+snap.label.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.json';
-  dlFile(filename,JSON.stringify({...snap,exportedAs:'snapshot'},null,2),'application/json');
+  dlFile(filename,JSON.stringify({...snap,exportedAs:'snapshot',labels:topicLabels(Object.keys(snap.ann||{}))},null,2),'application/json');
   refreshPanels();
 }
 function restoreVersion(idx){
@@ -1127,7 +1234,7 @@ function diffVersions(idx){
   const allKeys=new Set([...Object.keys(cur),...Object.keys(old)]);
   const added=[],changed=[],removed=[];
   allKeys.forEach(k=>{
-    const shortK=k.split('|').slice(-1)[0];
+    const shortK=topicName(k);
     if(cur[k]&&!old[k])added.push(`${shortK} → ${annLabel(cur[k])}`);
     else if(!cur[k]&&old[k])removed.push(`${shortK} (was ${annLabel(old[k])})`);
     else if(cur[k]!==old[k])changed.push(`${shortK}: ${annLabel(old[k])} → ${annLabel(cur[k])}`);
@@ -1144,7 +1251,7 @@ function downloadSnapshot(idx){
   const v=versions[idx];
   if(!v)return;
   const filename='wom-snapshot-'+v.label.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.json';
-  dlFile(filename,JSON.stringify({...v,exportedAs:'snapshot'},null,2),'application/json');
+  dlFile(filename,JSON.stringify({...v,exportedAs:'snapshot',labels:topicLabels(Object.keys(v.ann||{}))},null,2),'application/json');
 }
 function buildHistoryPanel(){
   const list=document.getElementById('ver-list');
@@ -1180,11 +1287,12 @@ function buildHistoryPanel(){
 
 // ─── Priority panel ───────────────────────────────────────────────────────
 function getPriorityItems(){
-  const rows=[];
+  const rows=[], seen=new Set();
   eachAll(ROOT,d=>{
     if(d.depth===0||d.data.type==='pillar'||d.data.type==='group')return;
     const ann=ANN[nodePath(d)];
-    if(!ann)return;
+    if(!ann||seen.has(nodePath(d)))return;
+    seen.add(nodePath(d));
     const ancs=d.ancestors().reverse();
     const pillar=ancs[1]?ancs[1].data.name:'';
     let group='';
@@ -1286,7 +1394,7 @@ function openInRelianceMap(){
   const pick=o=>Object.fromEntries(items.filter(r=>o[r.path]!==undefined).map(r=>[r.path,o[r.path]]));
   const payload={exportedAs:'snapshot',label:'Workshop hand-off',timestamp:new Date().toISOString(),
     ann:Object.fromEntries(items.map(r=>[r.path,r.ann])),mapped:{},priorityOrder:items.map(r=>r.path),
-    teams:pick(TEAMS),teamList:[...teamList],notes:pick(NOTES)};
+    teams:pick(TEAMS),teamList:[...teamList],notes:pick(NOTES),labels:topicLabels(items.map(r=>r.path))};
   try{ localStorage.setItem('wom_rm_handoff',JSON.stringify(payload)); }catch(e){ alert('Could not hand over to the Reliance Map: '+e); return; }
   window.location.href='reliance-map/?from=workshop';
 }
@@ -1394,7 +1502,8 @@ function renderDrawer(){
     <div class="dr-crumb">${ancs.map(escHtml).join(' › ')}</div>
     <div class="dr-title"><h3>${escHtml(d.data.name)}</h3><span class="dr-ppt">${PPT.find(x=>x[0]===pillarOf(d))[1]}</span>${levelPill(d.data.level,!!d.data.custom)}<button class="dr-x" title="Close (Esc)" onclick="deselectNode()">✕</button></div>
     ${guide.desc?`<p class="dr-desc">${escHtml(guide.desc)}</p>`:''}
-    ${others.length?`<p class="dr-dup">⚠ Also appears under ${others.map(o=>escHtml([o.pillar,o.group].filter(Boolean).join(' › '))).join('; ')}.</p>`:''}
+    ${PMEMB[key]?`<p class="dr-persp"><b>Perspectives:</b> ${PMEMB[key].map(m=>escHtml(m.p+' › '+m.d)).join(' · ')}</p>`:''}
+    ${!PMEMB[key]&&others.length?`<p class="dr-dup">⚠ Also appears under ${others.map(o=>escHtml([o.pillar,o.group].filter(Boolean).join(' › '))).join('; ')}.</p>`:''}
     ${guide.prompts&&guide.prompts.length?`<div class="dr-label">Discussion prompts</div><ul class="dr-prompts">${guide.prompts.map(p=>`<li>${escHtml(p)}</li>`).join('')}</ul>`:''}
     <div class="dr-label">Status</div>
     <div class="dr-status">${STATUS_BTNS.map(([k,i,l],n)=>`<button class="st st-${k}${ann===k?' on':''}" onclick="selAction('${k}')" title="Key ${n+1}"><span class="sb" style="background:${STATUS_STYLE[k].c}">${i}</span>${l}<kbd>${n+1}</kbd></button>`).join('')}
@@ -1579,10 +1688,12 @@ function dlFile(name,content,type){
 }
 function exportCSV(){
   const rows=getSummaryRows();
-  const csv=[['Area','Group','Topic','Pillar','Level','Status','Team','Note'],...rows.map(r=>[
+  const csv=[['Area','Group','Topic','Id','Perspectives','Pillar','Level','Status','Team','Note'],...rows.map(r=>[
     r.dtype==='pillar'?r.name:r.pillar,
     r.dtype==='group'?r.name:r.group,
     r.dtype!=='pillar'&&r.dtype!=='group'?r.name:'',
+    r.dtype!=='pillar'&&r.dtype!=='group'?r.path:'',
+    (PMEMB[r.path]||[]).map(m=>m.p+' › '+m.d).join('; '),
     r.ppt||'',
     r.level,annLabel(r.ann),r.team||'',NOTES[r.path]||''
   ])].map(row=>row.map(c=>`"${String(c||'').replace(/"/g,'""')}"`).join(',')).join('\r\n');
@@ -1901,14 +2012,16 @@ function renderGrid(){
   const el=document.getElementById('gridWrap');
   if(!el||!ROOT)return;
   const kids=n=>[...(n.children||[]),...(n._children||[])];
-  const flow=(META.flow||[]).map(f=>`<div class="gf-step"><strong>${escHtml(f.name)}</strong><span>${escHtml(f.tagline)}</span></div>`).join('');
+  const one=PERSP.length===1?(META.perspectives||[]).find(p=>p.id===PERSP[0]):null;
+  const flow=one?one.flow.map(f=>`<div class="gf-step"><strong>${escHtml(f)}</strong></div>`).join('')
+    :PERSP.length?'':(META.flow||[]).map(f=>`<div class="gf-step"><strong>${escHtml(f.name)}</strong><span>${escHtml(f.tagline)}</span></div>`).join('');
   const sections=kids(ROOT).map(p=>{
     const groups=kids(p).filter(c=>c.data.type==='group');
     const loose=kids(p).filter(c=>c.data.type!=='group');
     const cols=groups.map(g=>({name:g.data.name,topics:kids(g)}));
     if(loose.length) cols.push({name:groups.length?'Other':p.data.name,topics:loose,noLabel:!groups.length});
     const colsHtml=cols.map(c=>`<div class="g-col">${c.topics.map(gridCard).join('')}${c.noLabel?'':`<div class="g-colname">${escHtml(c.name)}</div>`}</div>`).join('');
-    const threat=(META.threats||{})[p.data.name];
+    const threat=p.data.tagline||(META.threats||{})[p.data.name];
     return `<section class="g-sec" style="flex-grow:${Math.max(1,cols.length)}"><div class="g-cols">${colsHtml}</div>`+
       `<div class="g-secname">${escHtml(p.data.name)}</div>${threat?`<div class="g-threat">${escHtml(threat)}</div>`:''}</section>`;
   }).join('');
@@ -1926,7 +2039,12 @@ function renderMind(){
   svg.selectAll('*').remove();
   const g = svg.append('g');
 
-  const root = d3.hierarchy(buildData());           // full model incl. custom topics, independent of tree collapse
+  let mdata = buildData(), centre = 'WOM';          // full model incl. custom topics, independent of tree collapse
+  if (PERSP.length === 1 && mdata.children.length === 1) {   // one perspective: its domains radiate from the centre
+    centre = ((META.perspectives||[]).find(p => p.id === PERSP[0]) || {}).short || mdata.children[0].name;
+    mdata = mdata.children[0];
+  }
+  const root = d3.hierarchy(mdata);
   const leaves = root.leaves().length;
   // Two fans (right / left) with an empty wedge at the top and bottom, so no label is vertical.
   const GAP = 30 * Math.PI / 180;                     // empty wedge half-width either side of 12 and 6 o'clock
@@ -1949,7 +2067,8 @@ function renderMind(){
     seq.forEach(([l, w]) => { pos += w; l.x = seq.length > 1 ? a0 + (a1 - a0) * (pos / total) : (a0 + a1) / 2; });
   });
   root.eachAfter(d => { if (d.children) d.x = (d.children[0].x + d.children[d.children.length - 1].x) / 2; });
-  root.each(d => { d.y = d.depth === 0 ? 0 : !d.children ? R : d.depth === 1 ? R * 0.32 : R * 0.64; });
+  const r1 = root.height <= 2 ? 0.48 : 0.32;            // no group ring (single perspective): give the domains more room
+  root.each(d => { d.y = d.depth === 0 ? 0 : !d.children ? R : d.depth === 1 ? R * r1 : R * 0.64; });
   const areaColor = {};
   (root.children || []).forEach((a, i) => areaColor[a.data.name] = MM_AREA_COLORS[i % MM_AREA_COLORS.length]);
   const colorOf = d => d.depth === 0 ? '#151515' : areaColor[d.ancestors().reverse()[1].data.name];
@@ -2024,7 +2143,10 @@ function renderMind(){
   // centre
   const cg = g.append('g');
   cg.append('circle').attr('r', 46).attr('fill', '#151515');
-  cg.append('text').attr('text-anchor', 'middle').attr('dy', '0.35em').attr('font-size', 20).attr('font-weight', 800).attr('fill', '#fff').text('WOM');
+  const cl = centre === 'WOM' ? ['WOM'] : wrapName(centre.length > 12 ? centre.replace(' ', '\n') : centre);
+  const cfs = cl.length > 1 || centre.length > 6 ? 12 : 20;
+  const ct = cg.append('text').attr('text-anchor', 'middle').attr('font-size', cfs).attr('font-weight', 800).attr('fill', '#fff');
+  cl.forEach((ln, i) => ct.append('tspan').attr('x', 0).attr('y', -((cl.length - 1) * (cfs + 2)) / 2 + i * (cfs + 2)).attr('dy', '0.35em').text(ln));
 
   // zoom & pan; keep the user's view across redraws, fit on first render / double-click
   const extent = R + 190;
@@ -2252,6 +2374,8 @@ document.getElementById('landing').addEventListener('drop', e => {
   META = data.meta || {};
   BASE_DATA = data.tree;
   initPillarGroups(BASE_DATA);
+  initCatalog();
+  renderPerspBar();
   applyViewMode();
   loadState();
   buildRoot();

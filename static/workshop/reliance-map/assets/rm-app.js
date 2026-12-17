@@ -2006,15 +2006,16 @@
     const teams = snap.teams || snap.TEAMS || {};
     const tList = snap.teamList || [];
     const notes = snap.notes || snap.NOTES || {};
+    const labels = snap.labels || {};  // WOM: keys are capability ids; labels give name / area / group
 
     const mapEntries = [];
     const fallbackEntries = [];
     const FALLBACK_SCOPE = { risk: "in", planned: "stretch", gap: "out" };
     for (const [path, status] of Object.entries(ann)) {
-      const parts = path.split("|");
-      const name = parts[parts.length - 1];
-      const group = parts.length >= 3 ? parts[parts.length - 2] : "";
-      const pillar = parts.length >= 2 ? parts[1] : "";
+      const parts = path.split("|"), lab = labels[path];
+      const name = lab ? lab.name : parts[parts.length - 1];
+      const group = lab ? lab.group : parts.length >= 3 ? parts[parts.length - 2] : "";
+      const pillar = lab ? lab.area : parts.length >= 2 ? parts[1] : "";
       const rank = pOrder.indexOf(path);
       const entry = { path, name, group, pillar, status, rank: rank >= 0 ? rank : 9999 };
       if (mapped[path]) {

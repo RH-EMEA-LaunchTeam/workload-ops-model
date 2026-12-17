@@ -60,6 +60,21 @@ by the Red Hat EMEA Ansible Launch Team.
     capability opens the side panel; search and team filter dim non-matching capabilities.
   - **Note box** grows with its content (no manual resizing). Typing no longer loses focus: the
     delayed refresh after typing redraws only the view (for the ✎ marker), not the drawer.
+  - **Levels renamed** to Minimum / Operationalised / Advanced (ids `minimum`, `operationalised`,
+    `advanced`). `LV_LEGACY` maps the old `mvp` / `2.0` values in saved sessions.
+  - **State keyed by capability id.** `nodePath()` returns the topic's `id` (custom topics:
+    `custom-<slug>`), not the `Model|Area|Group|Topic` path, so a capability keeps one status,
+    note and team list wherever it appears. `migrateSession()` (run from `normalizeAnn()`) maps
+    old path keys to ids by name, including saved snapshots.
+  - **Perspectives** (View chips in the top bar: Full model | Governance | Supply Chain Security |
+    Application Delivery | Platform Reliability, multi-select, kept in `wom_perspectives`).
+    `buildPerspData()` rebuilds the tree as perspective → domain → capability from `meta.perspectives`;
+    every view, progress, Prioritise and Summary follow it. Counts de-duplicate capabilities that sit
+    in several selected perspectives. With one perspective the mind map radiates its domains from
+    the centre and the grid shows the perspective's flow. The side panel lists every perspective and
+    domain a capability belongs to; the CSV export gains Id and Perspectives columns.
+  - Snapshots and the Reliance Map hand-off carry a `labels` map (id → name, area, group);
+    `rm-app.js` uses it to label imported cards.
 - `reliance-map/`: rebranded OMA → WOM, storage key `wom_reliance_map`, neutral sample item text.
 
 ## Pulling upstream fixes
