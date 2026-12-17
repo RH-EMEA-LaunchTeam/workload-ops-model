@@ -15,7 +15,7 @@ In the workshop tool, open the **Prioritise** tab. It lists every capability tag
 
 ## Sequence it: Reliance Map
 
-In the **Prioritise** tab, choose how many items to take forward (for example the top 10) and click **Open in Reliance Map**. The list opens in the [Reliance Map]({{< url "workshop/reliance-map/" >}}) in your priority order, with teams and notes. Draw the hard, soft and parallel dependencies between items to turn the list into a realistic, sequenced roadmap. MVP, 2.0 and Advanced map to *In scope*, *Stretch* and *Out of scope*. See the [Reliance Mapping practice guide]({{< url "workshop/reliance-map/guide.html" >}}).
+In the **Prioritise** tab, choose how many items to take forward (for example the top 10) and click **Open in Reliance Map**. The list opens in the [Reliance Map]({{< url "workshop/reliance-map/" >}}) in your priority order, with teams and notes. Draw the hard, soft and parallel dependencies between items to turn the list into a realistic, sequenced roadmap. Minimum, Operationalised and Advanced map to *In scope*, *Stretch* and *Out of scope*. See the [Reliance Mapping practice guide]({{< url "workshop/reliance-map/guide.html" >}}).
 
 ## Report back
 

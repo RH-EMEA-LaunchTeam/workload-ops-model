@@ -1,11 +1,11 @@
 # Workload Operational Model: single source of truth for every capability.
 #
-# The overview grid, the benchmark and the MVP / 2.0 / Advanced pages are all generated
+# The overview grid, the benchmark and the Minimum / Operationalised / Advanced pages are all generated
 # from this file. To change the model, edit this file only.
 #
 # Per capability:
 #   name       short label shown in the grid
-#   level      mvp | twozero | advanced
+#   level      minimum | operationalised | advanced
 #   pillar     people | process | technology (used for the People / Process / Technology balance view)
 #   readiness  true if the capability is part of the "readiness threshold" (the minimum needed
 #              before accelerated / AI-assisted delivery pays off)
@@ -16,14 +16,14 @@
 # Level assignments are a FIRST PASS for team review.
 
 levels:
-  - id: mvp
-    name: MVP
-    page: mvp
+  - id: minimum
+    name: Minimum
+    page: minimum
     leadtime: "< 1 month"
     summary: Reproducible, automated basics. Changes reach production in weeks, not quarters.
-  - id: twozero
-    name: "2.0"
-    page: twozero
+  - id: operationalised
+    name: Operationalised
+    page: operationalised
     leadtime: "< 1 week"
     summary: A trusted, standardised supply chain. What is built is known, signed and promoted automatically.
   - id: advanced
@@ -64,7 +64,7 @@ sections:
       - name: Foundational
         capabilities:
           - name: Platform Types
-            level: mvp
+            level: minimum
             pillar: technology
             desc: Know which runtime platforms you operate (VMs, containers, edge, cloud) and which workloads run where.
             prompts:
@@ -72,7 +72,7 @@ sections:
               - "If I picked a random application, could you tell me where it runs and who operates that platform?"
               - "Which platform causes the most delivery friction, and why?"
           - name: Observability
-            level: mvp
+            level: minimum
             pillar: technology
             desc: Infrastructure and platform metrics, logs and alerts are collected centrally.
             prompts:
@@ -80,7 +80,7 @@ sections:
               - "Where do infrastructure logs and metrics end up, and who looks at them?"
               - "Walk me through the last platform incident. How long did it take to understand what was happening?"
           - name: Infra SLAs
-            level: mvp
+            level: minimum
             pillar: process
             desc: Availability and recovery targets for the platform are defined and communicated.
             prompts:
@@ -88,7 +88,7 @@ sections:
               - "Do application teams know what they can expect from the platform when something breaks?"
               - "When was the last time an SLA was missed, and what changed afterwards?"
           - name: Platform Variance
-            level: twozero
+            level: operationalised
             pillar: technology
             desc: The number of platform flavours is deliberately reduced. Every variant has a cost in patching, testing and skills.
             prompts:
@@ -96,7 +96,7 @@ sections:
               - "What does every additional variant cost you in patching, testing and skills?"
               - "Is there a deliberate decision process before a new platform type is introduced?"
           - name: Operating System Variance
-            level: twozero
+            level: operationalised
             pillar: technology
             desc: A small set of standard base operating systems and images is maintained and patched centrally.
             prompts:
@@ -114,7 +114,7 @@ sections:
       - name: Infra Automation
         capabilities:
           - name: Provisioning Management
-            level: mvp
+            level: minimum
             pillar: technology
             desc: Infrastructure is provisioned through automation, not tickets and manual steps.
             prompts:
@@ -122,7 +122,7 @@ sections:
               - "How many tickets and manual steps are involved between the request and a usable environment?"
               - "Could you rebuild an environment from scratch if you lost it tonight?"
           - name: Config as Code
-            level: mvp
+            level: minimum
             pillar: technology
             desc: Infrastructure and platform configuration lives in version control and is applied automatically.
             prompts:
@@ -130,7 +130,7 @@ sections:
               - "Are configuration changes reviewed the same way application code is?"
               - "If someone changes a setting by hand, how would you know?"
           - name: Patching Capabilities
-            level: mvp
+            level: minimum
             pillar: technology
             desc: Platforms can be patched on a predictable, short cycle without heroics or long outages.
             prompts:
@@ -138,7 +138,7 @@ sections:
               - "How long does a full platform patch cycle take today, and what slows it down?"
               - "Can you patch without a maintenance window, or does every patch need downtime negotiation?"
           - name: Config Drift Detection
-            level: twozero
+            level: operationalised
             pillar: technology
             desc: Differences between the declared and the actual state are detected and reconciled automatically.
             prompts:
@@ -156,7 +156,7 @@ sections:
       - name: Platform Services
         capabilities:
           - name: Identity Management
-            level: mvp
+            level: minimum
             pillar: technology
             desc: Humans and workloads authenticate against a central identity provider with role-based access.
             prompts:
@@ -164,7 +164,7 @@ sections:
               - "How is access to source code, pipelines and environments granted and revoked when people move teams?"
               - "How do workloads prove their identity to each other and to external services?"
           - name: Secrets Management
-            level: mvp
+            level: minimum
             pillar: technology
             desc: No bare secrets in git. Secrets come from a central store and are injected at runtime; at higher maturity they are short-lived and delivered only into memory.
             prompts:
@@ -172,7 +172,7 @@ sections:
               - "How are secrets delivered to running workloads, and can someone with platform access read them?"
               - "How long does it take to rotate a leaked credential everywhere it is used?"
           - name: Config Management
-            level: mvp
+            level: minimum
             pillar: technology
             desc: Application configuration is managed per environment, separately from the code.
             prompts:
@@ -180,7 +180,7 @@ sections:
               - "Who can change production configuration, and how is that change tracked?"
               - "Has a configuration difference between environments ever caused a production issue?"
           - name: Externalised Configuration
-            level: twozero
+            level: operationalised
             pillar: technology
             desc: Twelve-factor style. Configuration lives in the environment, so the same artifact runs unchanged everywhere.
             prompts:
@@ -188,7 +188,7 @@ sections:
               - "Do you rebuild an application to change an environment-specific value?"
               - "How do developers discover what configuration an application expects?"
           - name: Platform Provisioning
-            level: twozero
+            level: operationalised
             pillar: technology
             desc: Teams get environments, namespaces and platform services through self-service, in minutes.
             prompts:
@@ -196,7 +196,7 @@ sections:
               - "What guardrails (quotas, policies, network rules) come with a self-service environment by default?"
               - "What percentage of platform requests still go through a ticket queue?"
           - name: Application Observability
-            level: twozero
+            level: operationalised
             pillar: technology
             desc: Teams see their own application metrics, logs and traces without filing requests.
             prompts:
@@ -219,7 +219,7 @@ sections:
       - name: Platform Engineering
         capabilities:
           - name: Standard Tooling
-            level: mvp
+            level: minimum
             pillar: technology
             desc: A fixed, supported set of developer tools and languages, so not every team reinvents its toolchain.
             prompts:
@@ -227,7 +227,7 @@ sections:
               - "Is there a supported toolchain, and what happens when a team wants something outside it?"
               - "How much time do teams spend maintaining their own tooling instead of building features?"
           - name: Developer Documentation
-            level: mvp
+            level: minimum
             pillar: technology
             desc: A single place for how to build, deploy and operate on the platform.
             prompts:
@@ -235,7 +235,7 @@ sections:
               - "How up to date is that documentation, and who owns it?"
               - "How long does it take a new hire to get their first change into production?"
           - name: Managed Pipelines
-            level: twozero
+            level: operationalised
             pillar: technology
             desc: Teams consume centrally maintained pipelines instead of writing and securing their own.
             prompts:
@@ -243,7 +243,7 @@ sections:
               - "When a security control has to be added to every pipeline, how long does the rollout take?"
               - "Who is accountable for a pipeline that a team copied two years ago and never updated?"
           - name: Golden Paths
-            level: twozero
+            level: operationalised
             pillar: technology
             desc: Opinionated, pre-approved templates that take a new service from zero to production with security built in.
             prompts:
@@ -282,7 +282,7 @@ sections:
       - name: Dependency Management
         capabilities:
           - name: Central Artifact & Metadata Storage
-            level: mvp
+            level: minimum
             pillar: technology
             readiness: true
             desc: All third-party and internal dependencies are pulled through a central, controlled repository.
@@ -291,7 +291,7 @@ sections:
               - "If an upstream package were removed or compromised tomorrow, what would break?"
               - "Can you list every third-party component that entered your builds last month?"
           - name: Artifact Scanning / Validation
-            level: mvp
+            level: minimum
             pillar: technology
             readiness: true
             desc: Dependencies and images are scanned for known vulnerabilities and licence issues (SCA) before use.
@@ -300,7 +300,7 @@ sections:
               - "What happens when a scan finds a critical issue: does the build stop, or is a report sent somewhere?"
               - "Who triages scan findings, and how big is the backlog?"
           - name: Dependency Freshness & Pinning
-            level: twozero
+            level: operationalised
             pillar: technology
             readiness: true
             desc: Dependencies are pinned to exact versions or digests and kept up to date automatically.
@@ -309,7 +309,7 @@ sections:
               - "How are dependency updates proposed and merged: automatically, or when someone remembers?"
               - "How old is the oldest dependency in your most critical application?"
           - name: Artifact Origin Policy
-            level: twozero
+            level: operationalised
             pillar: process
             desc: Only approved sources and registries are allowed. Everything else is blocked.
             prompts:
@@ -317,7 +317,7 @@ sections:
               - "Could a developer pull an image from a random public registry into production today?"
               - "Who decides when a new source is trusted?"
           - name: Artifact Lifecycle Management
-            level: twozero
+            level: operationalised
             pillar: process
             desc: Retention, deprecation and clean-up rules for artifacts and images are defined and enforced.
             prompts:
@@ -325,7 +325,7 @@ sections:
               - "Can you tell which artifacts are still in use and which can be deleted safely?"
               - "How do you deprecate a base image or library version that teams still depend on?"
           - name: Trusted Base Images
-            level: twozero
+            level: operationalised
             pillar: technology
             desc: "Teams build on a small catalogue of approved, maintained and regularly rebuilt base images, and builds are checked to use them."
             prompts:
@@ -343,7 +343,7 @@ sections:
       - name: Developer Integration
         capabilities:
           - name: Developer Environment
-            level: mvp
+            level: minimum
             pillar: technology
             desc: A fast, consistent inner loop (code, build, test locally) that mirrors the pipeline.
             prompts:
@@ -351,7 +351,7 @@ sections:
               - "Does the local build behave the same way as the pipeline build?"
               - "What slows developers down most on a typical day?"
           - name: SCM Signed History
-            level: twozero
+            level: operationalised
             pillar: technology
             readiness: true
             desc: Commits are signed, and signatures are verified against identities in the central identity provider.
@@ -391,7 +391,7 @@ sections:
       - name: Pipeline Automation
         capabilities:
           - name: Standardised Build
-            level: mvp
+            level: minimum
             pillar: technology
             readiness: true
             desc: Every build runs in a pipeline. There are no manual or laptop builds, and builds follow a common, centrally owned pattern.
@@ -400,7 +400,7 @@ sections:
               - "Do builds follow a common, centrally owned pattern, or is each one unique?"
               - "Could you rebuild last month's release and get the same result?"
           - name: Automated Test Coverage
-            level: mvp
+            level: minimum
             pillar: technology
             readiness: true
             desc: Unit, integration and security tests run automatically on every change and gate the pipeline.
@@ -409,7 +409,7 @@ sections:
               - "Do failing tests actually block the pipeline, or are they often skipped?"
               - "How long are your acceptance phases, and how much of that could be automated?"
           - name: Pipelines Observation
-            level: twozero
+            level: operationalised
             pillar: technology
             desc: Pipeline runs, durations and failures are measured and visible.
             prompts:
@@ -417,7 +417,7 @@ sections:
               - "Which pipeline stage is the slowest, and why?"
               - "Who notices when pipelines start getting slower over time?"
           - name: Automated Promotion
-            level: twozero
+            level: operationalised
             pillar: technology
             desc: Artifacts that pass all gates are promoted automatically, with no manual hand-offs.
             prompts:
@@ -425,7 +425,7 @@ sections:
               - "How many manual hand-offs are there between commit and production?"
               - "What would have to be true for promotion to happen automatically?"
           - name: Pipeline Audit / Signing
-            level: twozero
+            level: operationalised
             pillar: technology
             readiness: true
             desc: Pipeline definitions are version-controlled, reviewed and tamper-evident, and every run is logged.
@@ -452,7 +452,7 @@ sections:
       - name: Artifact Security
         capabilities:
           - name: Secure Bill of Materials
-            level: twozero
+            level: operationalised
             pillar: technology
             readiness: true
             desc: An SBOM (e.g. SPDX or CycloneDX) is generated for every artifact and stored with it.
@@ -461,7 +461,7 @@ sections:
               - "Are customers or regulators already asking for SBOMs?"
               - "Does anyone actually query the SBOMs, or are they generated and forgotten?"
           - name: Artifact Signing
-            level: twozero
+            level: operationalised
             pillar: technology
             readiness: true
             desc: Every artifact and image is signed at build time.
@@ -501,7 +501,7 @@ sections:
       - name: Distribution
         capabilities:
           - name: Artifact & Metadata Storage
-            level: mvp
+            level: minimum
             pillar: technology
             desc: Released artifacts and their metadata (SBOM, signatures, scan results) are stored immutably.
             prompts:
@@ -509,7 +509,7 @@ sections:
               - "Could someone overwrite a released tag or version?"
               - "How long would it take to retrieve the full evidence for a release from a year ago?"
           - name: Environment Promotion
-            level: mvp
+            level: minimum
             pillar: technology
             desc: The same immutable artifact (by digest) is promoted through environments. It is never rebuilt per environment.
             prompts:
@@ -517,7 +517,7 @@ sections:
               - "Do you ever rebuild for each environment, and what risk does that introduce?"
               - "How do you know that what you tested is what you deployed?"
           - name: Release Documentation
-            level: mvp
+            level: minimum
             pillar: process
             desc: Release notes and change records are generated from version control and pipeline data.
             prompts:
@@ -525,7 +525,7 @@ sections:
               - "How much of that is copied by hand from tickets and commits?"
               - "Could an auditor reconstruct what changed in a release without asking anyone?"
           - name: GitOps Delivery
-            level: twozero
+            level: operationalised
             pillar: technology
             desc: CI and CD are decoupled. Desired state lives in git, and promotions (including business approval) happen through pull requests.
             prompts:
@@ -533,7 +533,7 @@ sections:
               - "Are CI and CD decoupled, or does the build pipeline push straight to production?"
               - "Could business or operations approval happen as a review on a pull request instead of in a meeting?"
           - name: Deployment Templating
-            level: twozero
+            level: operationalised
             pillar: technology
             desc: Deployments use shared, parameterised templates rather than hand-written manifests per environment.
             prompts:
@@ -567,7 +567,7 @@ sections:
       - name: Continuous Compliance
         capabilities:
           - name: Audit Trail
-            level: mvp
+            level: minimum
             pillar: technology
             desc: Who changed what, when and why is recorded for code, pipelines and deployments.
             prompts:
@@ -575,7 +575,7 @@ sections:
               - "How long does it take to answer an auditor's question about a specific change?"
               - "Are audit logs tamper-proof and kept for as long as regulations require?"
           - name: Vulnerability Mgmt & Response
-            level: mvp
+            level: minimum
             pillar: process
             readiness: true
             desc: Vulnerabilities are triaged and fixed within defined deadlines, and the patch path to production is known and fast.
@@ -584,7 +584,7 @@ sections:
               - "Attackers now weaponise vulnerabilities in hours. How does that compare to your patch timeline?"
               - "Who decides the priority of a fix, and what usually delays it?"
           - name: Change Traceability
-            level: twozero
+            level: operationalised
             pillar: process
             desc: Any running workload can be traced back to the commit, pipeline run and approvals that produced it.
             prompts:
@@ -592,7 +592,7 @@ sections:
               - "How long does it take to answer 'what exactly is running in production right now?'"
               - "Is that traceability automatic, or rebuilt by hand for every audit?"
           - name: Policy as Code
-            level: twozero
+            level: operationalised
             pillar: process
             readiness: true
             desc: Security and compliance rules are written as code, versioned and evaluated automatically in pipelines and at deployment.
@@ -601,7 +601,7 @@ sections:
               - "How many manual checks does a change go through before production?"
               - "If a rule changes, how long until every pipeline enforces it?"
           - name: Software Inventory & Impact Analysis
-            level: twozero
+            level: operationalised
             pillar: process
             readiness: true
             desc: "Every release is linked to its components, its owner and where it runs, so \"which applications contain this vulnerable library, where do they run and who owns them?\" can be answered in minutes."
@@ -641,7 +641,7 @@ sections:
       - name: People & Process
         capabilities:
           - name: Team Formation
-            level: mvp
+            level: minimum
             pillar: people
             desc: A team owns the delivery platform as a product, with a clear owner.
             prompts:
@@ -649,7 +649,7 @@ sections:
               - "Do platform engineers work on the platform full-time, or alongside other jobs?"
               - "How do application teams get help when they're stuck?"
           - name: Platform Feature Requests
-            level: mvp
+            level: minimum
             pillar: process
             desc: Application teams have a visible way to request and track platform capabilities.
             prompts:
@@ -657,7 +657,7 @@ sections:
               - "Is the platform backlog visible to the teams who use it?"
               - "How do you decide what the platform team works on next?"
           - name: Fix Deadlines by Severity
-            level: mvp
+            level: minimum
             pillar: process
             desc: Agreed remediation deadlines per vulnerability severity, tracked and reported.
             prompts:
@@ -665,7 +665,7 @@ sections:
               - "How often are those deadlines met, and who tracks them?"
               - "What happens when a deadline is missed?"
           - name: Team and Platform Metrics
-            level: twozero
+            level: operationalised
             pillar: process
             desc: Delivery metrics (lead time, deployment frequency, change failure rate, time to restore, exposure window) are measured and shared.
             prompts:
@@ -673,7 +673,7 @@ sections:
               - "Do you measure your exposure window: the time from a vulnerability being disclosed to the fix being live?"
               - "Who sees these metrics, and do they influence decisions?"
           - name: Feedback Loops
-            level: twozero
+            level: operationalised
             pillar: people
             desc: Platform and application teams regularly review metrics, incidents and developer feedback, and act on them.
             prompts:
@@ -681,7 +681,7 @@ sections:
               - "How do incidents and developer feedback turn into platform improvements?"
               - "When did the platform last change direction because of user feedback?"
           - name: Automated Change Approval
-            level: twozero
+            level: operationalised
             pillar: process
             desc: Standard changes that pass the automated gates are pre-approved. Manual boards handle only exceptions.
             prompts:
@@ -689,7 +689,7 @@ sections:
               - "Which changes could be pre-approved if they pass all the automated gates?"
               - "What would your risk and compliance teams need to see to trust automated approval?"
           - name: Security Ownership & Champions
-            level: twozero
+            level: operationalised
             pillar: people
             desc: "Security is a shared responsibility. Each team has a named security champion and takes part in assessing the risks of its own changes, instead of escalating everything to a central team."
             prompts:
@@ -697,7 +697,7 @@ sections:
               - "Does each team have someone who acts as its security point of contact, with extra training?"
               - "How involved are product teams in assessing the risks of their own changes?"
           - name: Skills & Cross-skilling
-            level: twozero
+            level: operationalised
             pillar: people
             desc: "Security, operations and platform knowledge is spread deliberately through training, pairing and communities of practice, rather than concentrated in a few specialists."
             prompts:
@@ -705,7 +705,7 @@ sections:
               - "How do developers learn secure delivery practices: formal training, pairing, communities of practice?"
               - "What happens to delivery when a key specialist is on holiday?"
           - name: Exception Management
-            level: twozero
+            level: operationalised
             pillar: process
             desc: "When a control cannot be met, the exception is recorded with a justification, an owner, compensating controls and an expiry date, and it is reviewed when it expires."
             prompts:
@@ -713,7 +713,7 @@ sections:
               - "How many exceptions are currently open, and do any of them expire?"
               - "Have teams ever worked around a control because getting an exception took too long?"
           - name: Security Incident Response
-            level: twozero
+            level: operationalised
             pillar: process
             desc: "Defined procedures, inventories and ownership records let teams quickly find, contain and fix everything affected by a compromised dependency or artifact."
             prompts:

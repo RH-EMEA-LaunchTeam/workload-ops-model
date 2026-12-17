@@ -4,4 +4,4 @@ description: "Every capability grouped by area, following the path of a change f
 weight: 3
 ---
 
-Each area page lists its capabilities from MVP to Advanced, with a short description and discussion prompts you can use to assess where an organisation stands.
+Each area page lists its capabilities from Minimum to Advanced, with a short description and discussion prompts you can use to assess where an organisation stands.

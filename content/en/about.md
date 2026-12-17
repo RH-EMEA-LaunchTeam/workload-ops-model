@@ -33,7 +33,7 @@ To add or move a capability, edit its entry:
 
 ```yaml
 - name: Artifact Signing
-  level: twozero        # mvp | twozero | advanced
+  level: operationalised  # minimum | operationalised | advanced
   readiness: true       # optional: part of the readiness threshold
   desc: Every artifact and image is signed at build time.
   prompts:              # three open questions for facilitators (workshop tool)

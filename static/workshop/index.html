@@ -485,8 +485,8 @@ tr.r-mvp{background:#FDF7EE} tr.r-20{background:#EEF3FB} tr.r-adv{background:#FE
       <select class="team-filter-select" id="teamFilter" onchange="setTeamFilter(this.value)"><option value="">All teams</option></select>
     </span>
     <div class="mini-legend">
-      <span><i style="background:#F9E0A2;border-color:#F0AB00"></i>MVP</span>
-      <span><i style="background:#BEE1F4;border-color:#0066CC"></i>2.0</span>
+      <span><i style="background:#F9E0A2;border-color:#F0AB00"></i>Minimum</span>
+      <span><i style="background:#BEE1F4;border-color:#0066CC"></i>Operationalised</span>
       <span><i style="background:#F4C5BE;border-color:#C9190B"></i>Advanced</span>
       <span class="ml-sep"></span>
       <span><b class="sb" style="background:#3E8635">✓</b>Have</span>
@@ -633,8 +633,8 @@ tr.r-mvp{background:#FDF7EE} tr.r-20{background:#EEF3FB} tr.r-adv{background:#FE
       <label>Maturity level *</label>
       <select id="at-level">
         <option value="">— select level —</option>
-        <option value="mvp">MVP</option>
-        <option value="2.0">2.0</option>
+        <option value="minimum">Minimum</option>
+        <option value="operationalised">Operationalised</option>
         <option value="advanced">Advanced</option>
       </select>
     </div>
@@ -702,8 +702,8 @@ const PAL = {
   root:     {f:'#151515',s:'#151515',t:'#FFFFFF'},
   pillar:   {f:'#EE0000',s:'#C00000',t:'#FFFFFF'},
   group:    {f:'#3C3F42',s:'#212427',t:'#FFFFFF'},
-  mvp:      {f:'#F9E0A2',s:'#F0AB00',t:'#795600'},
-  '2.0':    {f:'#BEE1F4',s:'#0066CC',t:'#004080'},
+  minimum:  {f:'#F9E0A2',s:'#F0AB00',t:'#795600'},
+  operationalised:{f:'#BEE1F4',s:'#0066CC',t:'#004080'},
   advanced: {f:'#F4C5BE',s:'#C9190B',t:'#7D1007'},
   done:     {f:'#BDE5B8',s:'#3E8635',t:'#1E4F18'},
   planned:  {f:'#FCF7E0',s:'#F0AB00',t:'#795600'},
@@ -803,11 +803,16 @@ function buildData() {
 
 // WOM: Reclassify was removed. Older sessions stored the level in ANN (overwriting the status); move it to the note.
 const STATUS_SET = new Set(['done','planned','risk','gap','na']);
+// WOM: level ids and labels. Levels were renamed (MVP -> Minimum, 2.0 -> Operationalised) in Dec 2026; LV_LEGACY maps old saved values.
+const LV_LABEL = {minimum:'Minimum', operationalised:'Operationalised', advanced:'Advanced'};
+const LV_LEGACY = {mvp:'minimum', '2.0':'operationalised', twozero:'operationalised'};
+const lvLabel = v => LV_LABEL[LV_LEGACY[v]||v] || v;
 function normalizeAnn(){
+  customNodes.forEach(cn=>{ if (LV_LEGACY[cn.level]) cn.level = LV_LEGACY[cn.level]; });
   Object.keys(ANN).forEach(k=>{
     const v = ANN[k];
     if (STATUS_SET.has(v)) return;
-    const lbl = v==='mvp'?'MVP':v==='2.0'?'2.0':v==='advanced'?'Advanced':v;
+    const lbl = lvLabel(v);
     NOTES[k] = (NOTES[k] ? NOTES[k] + '\n' : '') + 'Suggested level: ' + lbl;
     delete ANN[k];
   });
@@ -862,7 +867,7 @@ function toggle(d){
   if(d.children){d._children=d.children;d.children=null;}
   else if(d._children){d.children=d._children;d._children=null;}
 }
-function lvlOrder(lvl){return lvl==='mvp'?0:lvl==='2.0'?1:lvl==='advanced'?2:3;}
+function lvlOrder(lvl){return lvl==='minimum'?0:lvl==='operationalised'?1:lvl==='advanced'?2:3;}
 
 // ─── Status ───────────────────────────────────────────────────────────────
 // WOM: People / Process / Technology balance. 'In place' = Have this / (topics not marked Not relevant)
@@ -1030,15 +1035,13 @@ function annLabel(ann){
   if(ann==='risk')return'⚠ Risk';
   if(ann==='gap')return'? Not Considered';
   if(ann==='na')return'⊘ Not Relevant';
-  if(ann==='mvp')return'↕ → MVP';
-  if(ann==='2.0')return'↕ → 2.0';
-  if(ann==='advanced')return'↕ → Advanced';
+  if(LV_LABEL[ann])return'↕ → '+LV_LABEL[ann];
   return ann;
 }
 function levelPill(level,isCustom){
   if(!level||level==='pillar')return'';
-  const cls=isCustom?'lvl-custom':level==='mvp'?'lvl-mvp':level==='2.0'?'lvl-20':level==='advanced'?'lvl-adv':'lvl-grp';
-  const lbl=level==='mvp'?'MVP':level==='2.0'?'2.0':level==='advanced'?'Advanced':level;
+  const cls=isCustom?'lvl-custom':level==='minimum'?'lvl-mvp':level==='operationalised'?'lvl-20':level==='advanced'?'lvl-adv':'lvl-grp';
+  const lbl=lvLabel(level);
   const customTag=isCustom?' ★':'';
   return`<span class="lvl-pill ${cls}">${lbl}${customTag}</span>`;
 }
@@ -1069,7 +1072,7 @@ function buildSummaryTable(){
   noRow.style.display='none';
   filtered.forEach(r=>{
     const tr=document.createElement('tr');
-    const rowCls=r.ann==='done'?'r-done':r.ann==='planned'?'r-plan':r.ann==='risk'?'r-risk':r.ann==='gap'?'r-gap':r.ann==='na'?'r-na':r.ann==='mvp'?'r-mvp':r.ann==='2.0'?'r-20':r.ann==='advanced'?'r-adv':'';
+    const rowCls=r.ann==='done'?'r-done':r.ann==='planned'?'r-plan':r.ann==='risk'?'r-risk':r.ann==='gap'?'r-gap':r.ann==='na'?'r-na':r.ann==='minimum'?'r-mvp':r.ann==='operationalised'?'r-20':r.ann==='advanced'?'r-adv':'';
     if(rowCls)tr.className=rowCls;
     const annCls=r.ann==='done'?'ann-done':r.ann==='planned'?'ann-plan':r.ann==='risk'?'ann-risk':r.ann==='gap'?'ann-gap':r.ann==='na'?'ann-na':r.ann?'ann-recl':'ann-none';
     const nameStyle=r.dtype==='pillar'?'font-weight:500;color:#085041':r.dtype==='group'?'color:#5F5E5A;font-style:italic':'color:#222';
@@ -1229,7 +1232,7 @@ function buildPriorityPanel(){
     if(item.level!==lastLvl){
       const gh=document.createElement('div');
       gh.className='pri-group-head';
-      const lvlName=item.level==='mvp'?'MVP':item.level==='2.0'?'2.0':item.level==='advanced'?'Advanced':'Other';
+      const lvlName=LV_LABEL[item.level]||'Other';
       gh.innerHTML=`<span>${lvlName}</span><div class="pri-group-line"></div>`;
       list.appendChild(gh);
       lastLvl=item.level;
@@ -1880,7 +1883,7 @@ function applyViewMode(){
 }
 function gridCard(d){
   const key=nodePath(d), ann=ANN[key], st=STATUS_STYLE[ann];
-  const lvl=d.data.custom?'custom':(d.data.level==='2.0'?'l20':d.data.level==='advanced'?'ladv':'lmvp');
+  const lvl=d.data.custom?'custom':(d.data.level==='operationalised'?'l20':d.data.level==='advanced'?'ladv':'lmvp');
   const sel=selectedNode&&nodePath(selectedNode)===key;
   const name=d.data.name;
   const teams=TEAMS[key]||[];
@@ -1959,7 +1962,7 @@ function renderMind(){
     .attr('d', d3.linkRadial().angle(d => d.x).radius(d => d.y));
 
   // leaves (capabilities): level-coloured label, status badge, rotated radially, flipped on the left half
-  const LV = {mvp: ['#F9E0A2', '#795600'], '2.0': ['#BEE1F4', '#004080'], advanced: ['#F4C5BE', '#7D1007']};
+  const LV = {minimum: ['#F9E0A2', '#795600'], operationalised: ['#BEE1F4', '#004080'], advanced: ['#F4C5BE', '#7D1007']};
   const selKey = selectedNode ? nodePath(selectedNode) : null;
   const leafG = g.append('g').selectAll('g').data(root.leaves().filter(d => d.depth > 0)).join('g')
     .attr('class', d => {
@@ -2118,8 +2121,8 @@ const MODE_LABELS = {
   risk: '⚠ Mode: Risk',
   gap: '? Mode: Not Considered',
   na: '⊘ Mode: Not Relevant',
-  mvp: '↕ Mode: Reclassify → MVP',
-  '2.0': '↕ Mode: Reclassify → 2.0',
+  minimum: '↕ Mode: Reclassify → Minimum',
+  operationalised: '↕ Mode: Reclassify → Operationalised',
   advanced: '↕ Mode: Reclassify → Advanced',
   clear: '✕ Mode: Clear marks'
 };

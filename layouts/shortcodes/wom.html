@@ -1,4 +1,4 @@
-{{- /* Small data helpers. Usage: {{< wom "leadtime" "mvp" >}} | {{< wom "summary" "mvp" >}} | {{< wom "count" "mvp" >}} */ -}}
+{{- /* Small data helpers. Usage: {{< wom "leadtime" "minimum" >}} | {{< wom "summary" "minimum" >}} | {{< wom "count" "minimum" >}} */ -}}
 {{- $what := .Get 0 -}}{{- $id := .Get 1 -}}
 {{- $d := hugo.Data.capabilities -}}
 {{- if eq $what "count" -}}

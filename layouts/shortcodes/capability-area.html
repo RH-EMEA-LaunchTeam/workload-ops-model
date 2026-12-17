@@ -1,5 +1,5 @@
 {{- /* One area (section) of the model: every capability with its level, description and
-       collapsible discussion prompts, grouped by column and ordered MVP → 2.0 → Advanced.
+       collapsible discussion prompts, grouped by column and ordered Minimum → Operationalised → Advanced.
        Usage: {{< capability-area id="build" >}} */ -}}
 {{- $id := .Get "id" -}}
 {{- $d := hugo.Data.capabilities -}}
@@ -11,7 +11,7 @@
   {{- range .columns }}
     {{- if ne .name $sec.name }}<h2 id="{{ .name | anchorize }}">{{ .name }}</h2>{{ end }}
     {{- $col := . }}
-    {{- range $lv := slice "mvp" "twozero" "advanced" }}
+    {{- range $lv := slice "minimum" "operationalised" "advanced" }}
       {{- range where $col.capabilities "level" $lv }}
 <div class="wom-area-cap" id="{{ .name | anchorize }}">
   <h3><span class="wom-pill wom-{{ $lv }}">{{ index $lvname $lv }}</span> {{ .name }}{{ if .readiness }} <span class="wom-star" title="Part of the readiness threshold">★</span>{{ end }}<span class="wom-ppt">{{ .pillar | default "technology" | title }}</span></h3>

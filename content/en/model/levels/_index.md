@@ -1,6 +1,6 @@
 ---
 title: "By level"
-description: "Every capability grouped by maturity level, from MVP to Advanced."
+description: "Every capability grouped by maturity level, from Minimum to Advanced."
 weight: 2
 numbered: true
 ---

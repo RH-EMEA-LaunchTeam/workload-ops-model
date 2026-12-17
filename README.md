@@ -1,6 +1,6 @@
 # Workload Operational Model
 
-A capability-based, **tool-agnostic** operational model for delivering software securely and fast, from source code to production. It is organised in three maturity levels (MVP, 2.0, Advanced) across platform, supply chain, deployment, people and process.
+A capability-based, **tool-agnostic** operational model for delivering software securely and fast, from source code to production. It is organised in three maturity levels (Minimum, Operationalised, Advanced) across platform, supply chain, deployment, people and process.
 
 Rendered site: https://rh-emea-launchteam.github.io/workload-ops-model/
 
@@ -22,7 +22,7 @@ The capability grid draws on the [CNCF Secure Software Factory](https://github.c
 | `layouts/shortcodes/capability-grid.html` | Overview grid generated from the data file |
 | `layouts/_partials/workshop-data.html` | Generates `/workshop/data.yaml` for the workshop tool from the data file |
 | `static/workshop/` | Workshop tool + Reliance Map (adapted from OMA Workshop Tool, Apache-2.0; see `UPSTREAM.md`) |
-| `layouts/shortcodes/capability-list.html` | Per-level capability lists (MVP / 2.0 / Advanced pages) |
+| `layouts/shortcodes/capability-list.html` | Per-level capability lists (Minimum / Operationalised / Advanced pages) |
 | `content/en/model/` | The model: how it works, by level, by area (area pages render from the data file) |
 | `content/en/guide/` | Facilitator guide: approach, before, during, after |
 | `layouts/home.html`, `layouts/section.html` | Home page and section (chapter list) templates |

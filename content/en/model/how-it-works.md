@@ -31,8 +31,8 @@ The model has two dimensions.
 | Level | Lead time | In short |
 |---|---|---|
 | Baseline | > 3 months | Manual, fragile, person-dependent |
-| [MVP]({{< relref "levels/mvp" >}}) | {{< wom "leadtime" "mvp" >}} | {{< wom "summary" "mvp" >}} |
-| [2.0]({{< relref "levels/twozero" >}}) | {{< wom "leadtime" "twozero" >}} | {{< wom "summary" "twozero" >}} |
+| [Minimum]({{< relref "levels/minimum" >}}) | {{< wom "leadtime" "minimum" >}} | {{< wom "summary" "minimum" >}} |
+| [Operationalised]({{< relref "levels/operationalised" >}}) | {{< wom "leadtime" "operationalised" >}} | {{< wom "summary" "operationalised" >}} |
 | [Advanced]({{< relref "levels/advanced" >}}) | {{< wom "leadtime" "advanced" >}} | {{< wom "summary" "advanced" >}} |
 
 Most organisations are a mix of levels, and that is fine. The model shows what to aim for next, not a score.
@@ -41,7 +41,7 @@ Most organisations are a mix of levels, and that is fine. The model shows what t
 
 ## The readiness threshold ★
 
-Capabilities marked ★ make up the **readiness threshold**. This is the minimum foundation an organisation needs before more advanced, accelerated or AI-assisted delivery approaches start to pay off. In short, the build pipeline and artifact security capabilities should be at 2.0. If they are not, that gap is the first thing to close.
+Capabilities marked ★ make up the **readiness threshold**. This is the minimum foundation an organisation needs before more advanced, accelerated or AI-assisted delivery approaches start to pay off. In short, the build pipeline and artifact security capabilities should be at Operationalised. If they are not, that gap is the first thing to close.
 
 ## What good looks like: a critical vulnerability
 
@@ -83,8 +83,8 @@ The four key metrics from the DORA research programme (*Accelerate*, Forsgren, H
 | Level | Lead time | Typical exposure window for a critical CVE |
 |---|---|---|
 | Baseline | > 3 months | Months |
-| MVP | {{< wom "leadtime" "mvp" >}} | Weeks |
-| 2.0 | {{< wom "leadtime" "twozero" >}} | Days |
+| Minimum | {{< wom "leadtime" "minimum" >}} | Weeks |
+| Operationalised | {{< wom "leadtime" "operationalised" >}} | Days |
 | Advanced | {{< wom "leadtime" "advanced" >}} | Hours |
 
 ### Adoption indicators
