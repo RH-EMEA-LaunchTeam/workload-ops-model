@@ -6,7 +6,7 @@ A good-practice model for **delivering software securely and fast**, from source
 
 {{< capability-grid >}}
 
-Each card is a capability, coloured by the maturity level where we typically see it introduced. Click a card for the details.
+Each card is a capability, coloured by the maturity level where we typically see it introduced. Click a card for the details. Use the tabs to switch from the full model to a single [perspective](model/perspectives/): governance, supply chain security, application delivery or platform reliability.
 
 {{< entry-cards >}}
 

@@ -1,7 +1,7 @@
 ---
 title: "By level"
 description: "Every capability grouped by maturity level, from Minimum to Advanced."
-weight: 2
+weight: 3
 numbered: true
 ---
 

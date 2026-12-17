@@ -1,0 +1,19 @@
+{{- /* One capability as a card with level, pillar, description, perspectives and prompts.
+  Context: dict "cap" <capability> "page" <page> "idx" <wom-index> ["hide" <perspective id to leave out of the tags>] */ -}}
+{{- $c := .cap -}}{{ $idx := .idx -}}{{ $page := .page -}}{{ $hide := .hide | default "" -}}
+{{- $lv := index $idx.levels $c.level -}}
+<div class="wom-area-cap" id="{{ $c.name | anchorize }}">
+  <h3><span class="wom-pill wom-{{ $c.level }}">{{ $lv.name }}</span> {{ $c.name }}{{ if $c.readiness }} <span class="wom-star" title="Part of the readiness threshold">★</span>{{ end }}<span class="wom-ppt">{{ $c.pillar | default "technology" | title }}</span></h3>
+  <p>{{ $c.desc }}</p>
+  {{- $tags := slice }}{{ range index $idx.memb $c.id }}{{ if ne .pid $hide }}{{ $tags = $tags | append . }}{{ end }}{{ end }}
+  {{- with $tags }}
+  <p class="wom-cap-persp">{{ if $hide }}Also in{{ else }}Perspectives{{ end }}:
+    {{- range $i, $m := . }}{{ if $i }},{{ end }} <a href="{{ relref $page (printf "/model/perspectives/%s" $m.pid) }}#{{ $m.domain | anchorize }}">{{ $m.short }} › {{ $m.domain }}</a>{{ end }}</p>
+  {{- end }}
+  {{- with $c.prompts }}
+  <details class="wom-prompts">
+    <summary>Discussion prompts</summary>
+    <ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+  </details>
+  {{- end }}
+</div>

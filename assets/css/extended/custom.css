@@ -37,8 +37,7 @@
 /* grid */
 .wom-grid { display: flex; gap: .5rem; overflow-x: auto; padding-bottom: .5rem; }
 .wom-section { display: flex; flex-direction: column; flex: 1 1 auto; }
-.wom-sec-foundations { flex-grow: 4; } .wom-sec-devex { flex-grow: 1; }
-.wom-sec-prebuild, .wom-sec-postbuild { flex-grow: 2; } .wom-sec-build { flex-grow: 3; } .wom-sec-people { flex-grow: 2; }
+/* section widths are set inline from the number of columns (capability-grid.html) */
 .wom-cols { display: flex; gap: 3px; flex: 1; align-items: flex-end; }
 .wom-col { display: flex; flex-direction: column; gap: 3px; flex: 1 1 0; min-width: 88px; }
 
@@ -122,6 +121,42 @@ a.wom-sec-name { color: #fff; } a.wom-sec-name:hover { background: #A30000; }
 .wom-prompts ul { margin-top: .4rem; }
 .wom-prompts li { font-size: .9rem; }
 /* md-content underlines links; cards, bars and entry tiles are links but should not look like text links */
-.md-content a.wom-cap, .md-content a.wom-sec-name, .md-content .wom-entry a,
+.md-content a.wom-cap, .md-content a.wom-sec-name, .md-content a.wom-col-name, .md-content .wom-entry a,
 .md-content a.wom-cap *, .md-content .wom-entry a * { text-decoration: none !important; box-shadow: none !important; }
 .wom-ppt { margin-left: auto; font-size: .68rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--secondary); border: 1px solid var(--border); padding: .05rem .4rem; }
+
+/* ---------- perspectives ---------- */
+/* overview tabs */
+.wom-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; margin-bottom: 1rem; }
+.wom-tabs button { font: inherit; font-size: .8rem; font-weight: 600; padding: .45rem .9rem; border: 0; cursor: pointer; background: var(--code-bg, var(--entry)); color: var(--secondary); border-bottom: 3px solid transparent; }
+.wom-tabs button:hover { color: var(--primary); }
+.wom-tabs button[aria-selected="true"] { color: var(--primary); border-bottom-color: #EE0000; }
+.wom-view[hidden] { display: none; }
+.wom-flow-persp .wom-flow-step { padding: .55rem .5rem; }
+a.wom-col-name { display: block; color: #fff; text-decoration: none; box-shadow: none !important; }
+a.wom-col-name:hover { background: #212427; }
+.wom-view[data-view]:not([data-view="full"]) .wom-col { min-width: 120px; }
+
+/* executive stack */
+.wom-stack { display: flex; flex-direction: column; align-items: stretch; margin: 1.5rem 0; }
+.wom-stack-layer { display: flex; flex-direction: column; align-items: center; gap: .35rem; padding: 1rem 1.2rem; text-align: center; background: var(--code-bg, var(--entry)); border-left: 5px solid #3C3F42; color: inherit; text-decoration: none; box-shadow: none !important; }
+.wom-stack-layer:hover { background: var(--border); }
+.wom-stack-layer strong { font-size: 1.05rem; text-transform: uppercase; letter-spacing: .06em; }
+.wom-stack-flow { font-family: var(--font-mono, ui-monospace, monospace); font-size: .85rem; }
+.wom-stack-domains { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem; }
+.wom-stack-domains span { font-size: .72rem; padding: .1rem .45rem; border: 1px solid var(--border); color: var(--secondary); }
+.wom-stack-layer em { font-size: .85rem; color: var(--secondary); }
+.wom-stack-governance { border-left-color: #6753AC; } .wom-stack-supplychain { border-left-color: #EE0000; }
+.wom-stack-delivery { border-left-color: #0066CC; } .wom-stack-reliability { border-left-color: #3E8635; }
+.wom-stack-link { width: 2px; height: 1.1rem; background: var(--border); align-self: center; }
+.md-content .wom-stack-layer, .md-content .wom-stack-layer * { text-decoration: none !important; }
+
+/* perspective pages */
+.wom-pflow { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .5rem 0 1rem; font-weight: 600; }
+.wom-pflow > span:not(.wom-pflow-arrow) { padding: .25rem .6rem; background: var(--code-bg, var(--entry)); }
+.wom-pflow-arrow { color: var(--secondary); }
+.wom-domains td { vertical-align: top; }
+.wom-domain-caps { white-space: nowrap; }
+.wom-dot { display: inline-block; width: .7rem; height: .7rem; margin-right: 2px; }
+.wom-dot.wom-minimum { background: var(--wom-minimum-b); } .wom-dot.wom-operationalised { background: var(--wom-operationalised-b); } .wom-dot.wom-advanced { background: var(--wom-advanced-b); }
+.wom-cap-persp { font-size: .8rem; color: var(--secondary); }

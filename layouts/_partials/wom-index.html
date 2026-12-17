@@ -1,0 +1,18 @@
+{{- /* Lookup tables over data/capabilities.yaml. Use with partialCached "wom-index.html" . "wom".
+  Returns dict:
+    caps   id -> dict cap (the YAML entry), area (section id), areaName
+    memb   id -> slice of dict pid, pname, short, domain (every perspective/domain the capability is in)
+    levels id -> level entry */ -}}
+{{- $d := hugo.Data.capabilities -}}
+{{- $caps := dict -}}
+{{- range $s := $d.sections }}{{ range .columns }}{{ range .capabilities -}}
+  {{- $caps = merge $caps (dict .id (dict "cap" . "area" $s.id "areaName" $s.name)) -}}
+{{- end }}{{ end }}{{ end -}}
+{{- $memb := dict -}}
+{{- range $p := $d.perspectives }}{{ range $dom := .domains }}{{ range .capabilities -}}
+  {{- $m := index $memb . | default slice -}}
+  {{- $memb = merge $memb (dict . ($m | append (dict "pid" $p.id "pname" $p.name "short" $p.short "domain" $dom.name))) -}}
+{{- end }}{{ end }}{{ end -}}
+{{- $levels := dict -}}
+{{- range $d.levels }}{{ $levels = merge $levels (dict .id .) }}{{ end -}}
+{{- return (dict "caps" $caps "memb" $memb "levels" $levels) -}}

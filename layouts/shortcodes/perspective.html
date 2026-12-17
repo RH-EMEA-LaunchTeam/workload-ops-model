@@ -1,0 +1,30 @@
+{{- /* One perspective: its flow, a domain overview table and every capability grouped by domain.
+       Usage: {{< perspective id="delivery" >}} */ -}}
+{{- $id := .Get "id" -}}
+{{- $d := hugo.Data.capabilities -}}
+{{- $idx := partialCached "wom-index.html" . "wom" -}}
+{{- range where $d.perspectives "id" $id }}
+{{- $p := . }}
+<div class="wom-pflow">{{ range $i, $f := .flow }}{{ if $i }}<span class="wom-pflow-arrow">→</span>{{ end }}<span>{{ $f }}</span>{{ end }}</div>
+{{- $n := 0 }}{{ range .domains }}{{ $n = add $n (len .capabilities) }}{{ end }}
+<p>This perspective has <strong>{{ len .domains }} domains</strong> and <strong>{{ $n }} capabilities</strong>. Capabilities that also belong to other perspectives say so; each is assessed once, wherever it appears.</p>
+<table class="wom-domains">
+  <thead><tr><th>Domain</th><th>Covers</th><th>Capabilities</th></tr></thead>
+  <tbody>
+  {{- range .domains }}
+    <tr><td><a href="#{{ .name | anchorize }}">{{ .name }}</a></td><td>{{ .desc }}</td><td class="wom-domain-caps">
+      {{- range .capabilities }}{{ with index $idx.caps . }}<span class="wom-dot wom-{{ .cap.level }}" title="{{ .cap.name }}"></span>{{ end }}{{ end }}</td></tr>
+  {{- end }}
+  </tbody>
+</table>
+{{- range .domains }}
+<h2 id="{{ .name | anchorize }}">{{ .name }}</h2>
+<p class="wom-area-threat">{{ .desc }}</p>
+  {{- $ids := .capabilities }}
+  {{- range $lv := slice "minimum" "operationalised" "advanced" }}
+    {{- range $ids }}{{ with index $idx.caps . }}{{ if eq .cap.level $lv }}
+      {{- partial "wom-cap-card.html" (dict "cap" .cap "page" $.Page "idx" $idx "hide" $p.id) }}
+    {{- end }}{{ end }}{{ end }}
+  {{- end }}
+{{- end }}
+{{- end }}

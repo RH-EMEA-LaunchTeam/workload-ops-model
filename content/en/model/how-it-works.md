@@ -13,7 +13,7 @@ The time between a vulnerability becoming known and your fix running everywhere 
 
 ## How the model is structured
 
-The model has two dimensions.
+The model has three dimensions: areas, perspectives and maturity levels.
 
 **Areas** follow the path of a change from left to right: the platform it runs on, the supply chain before and during the build, deployment, and the people and processes around it.
 
@@ -25,6 +25,15 @@ The model has two dimensions.
 | [Software Supply Chain Core (Build)]({{< relref "areas/build" >}}) | The build and the artifacts it produces |
 | [Software Deployment (Post-Build)]({{< relref "areas/postbuild" >}}) | Getting artifacts to production and proving compliance |
 | [People & Process]({{< relref "areas/people" >}}) | Ownership, metrics, feedback and change processes |
+
+**Perspectives** slice the same capabilities by concern rather than by position in the flow. Each one has its own domains and suits a different audience, and a capability can belong to several. Pick the perspectives that match the people in the room; everything else stays in the model and can be brought in later.
+
+| Perspective | Flow | Builds confidence in |
+|---|---|---|
+| [Organisational Governance]({{< relref "perspectives/governance" >}}) | Strategy · Risk · Policy · Accountability | Decisions |
+| [Software Supply Chain Security]({{< relref "perspectives/supplychain" >}}) | Dependency trust → Build trust → Runtime trust | The software |
+| [Application Delivery]({{< relref "perspectives/delivery" >}}) | Develop → Build → Test → Release → Operate | Delivery |
+| [Platform Reliability]({{< relref "perspectives/reliability" >}}) | Provision → Configure → Observe → Sustain | The platform |
 
 **Maturity levels** describe how far an organisation has come. Each level is tied to an outcome: how long a change, including a security fix, takes to reach production.
 

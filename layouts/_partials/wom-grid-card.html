@@ -1,0 +1,5 @@
+{{- /* One grid tile. Context: dict "c" <capability> "url" <area page URL> "idx" <wom-index> */ -}}
+{{- $c := .c }}{{ $lv := index .idx.levels $c.level -}}
+<a class="wom-cap wom-{{ $c.level }}" href="{{ .url }}#{{ $c.name | anchorize }}" title="{{ $lv.name }}: {{ $c.desc }}">
+  {{ $c.name }}{{ if $c.readiness }} <span class="wom-star" aria-label="readiness threshold">★</span>{{ end }}
+</a>

@@ -1,0 +1,18 @@
+{{- /* Executive view: the four perspectives stacked, governance on top, platform at the bottom.
+       Each layer links to its page. Usage: {{< perspective-stack >}} */ -}}
+{{- $d := hugo.Data.capabilities -}}
+{{- $idx := partialCached "wom-index.html" . "wom" -}}
+<div class="wom-stack">
+{{- range $i, $p := $d.perspectives }}
+  {{- if $i }}<div class="wom-stack-link" aria-hidden="true"></div>{{ end }}
+  <a class="wom-stack-layer wom-stack-{{ .id }}" href="{{ relref $.Page (printf "/model/perspectives/%s" .id) }}">
+    <strong>{{ .name }}</strong>
+    <span class="wom-stack-flow">{{ delimit .flow (cond (eq .id "governance") " · " " → ") }}</span>
+    {{- $doms := slice }}{{ range .domains }}{{ $doms = $doms | append .name }}{{ end }}
+    {{- if ne (delimit $doms ",") (delimit .flow ",") }}
+    <span class="wom-stack-domains">{{ range .domains }}<span>{{ .name }}</span>{{ end }}</span>
+    {{- end }}
+    <em>{{ .tagline }}</em>
+  </a>
+{{- end }}
+</div>

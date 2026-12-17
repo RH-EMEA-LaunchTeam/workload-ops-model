@@ -1,31 +1,33 @@
-{{- /* Overview grid generated from data/capabilities.yaml. Usage: {{< capability-grid >}} */ -}}
+{{- /* Overview grid generated from data/capabilities.yaml. Usage: {{< capability-grid >}}
+  Tabs switch between the Full model (areas along the delivery flow) and one panel per perspective
+  (domains as columns). The selected tab is kept in the URL hash (#view-<id>). */ -}}
 {{- $d := hugo.Data.capabilities -}}
-{{- $levels := dict -}}
-{{- range $d.levels }}{{ $levels = merge $levels (dict .id .) }}{{ end -}}
+{{- $idx := partialCached "wom-index.html" . "wom" -}}
 <div class="wom-wrap">
+  <div class="wom-tabs" role="tablist">
+    <button role="tab" data-view="full" aria-selected="true">Full model</button>
+    {{- range $d.perspectives }}<button role="tab" data-view="{{ .id }}" aria-selected="false">{{ .short }}</button>{{ end }}
+  </div>
   <div class="wom-legend">
     {{- range $d.levels }}
     <span class="wom-chip wom-{{ .id }}"><a href="{{ relref $.Page .page }}">{{ .name }}</a> <small>{{ .leadtime }}</small></span>
     {{- end }}
     <span class="wom-chip wom-ready-chip">★ readiness threshold</span>
   </div>
-  <div class="wom-flow">
+
+  <div class="wom-view" data-view="full">
+  <div class="wom-flow" style="grid-template-columns: repeat({{ len $d.flow }}, 1fr)">
     {{- range $d.flow }}<div class="wom-flow-step"><strong>{{ .name }}</strong><span>{{ .tagline }}</span></div>{{ end }}
   </div>
   <div class="wom-grid">
     {{- range $d.sections }}
     {{- $secName := .name }}
     {{- $areaURL := relref $.Page (printf "/model/areas/%s" .id) }}
-    <section class="wom-section wom-sec-{{ .id }}">
+    <section class="wom-section wom-sec-{{ .id }}" style="flex-grow: {{ len .columns }}">
       <div class="wom-cols">
         {{- range .columns }}
         <div class="wom-col">
-          {{- range .capabilities }}
-          {{- $lv := index $levels .level }}
-          <a class="wom-cap wom-{{ .level }}" href="{{ $areaURL }}#{{ .name | anchorize }}" title="{{ $lv.name }}: {{ .desc }}">
-            {{ .name }}{{ if .readiness }} <span class="wom-star" aria-label="readiness threshold">★</span>{{ end }}
-          </a>
-          {{- end }}
+          {{- range .capabilities }}{{ partial "wom-grid-card.html" (dict "c" . "url" $areaURL "idx" $idx) }}{{ end }}
           {{- if ne .name $secName }}<div class="wom-col-name">{{ .name }}</div>{{ end }}
         </div>
         {{- end }}
@@ -35,4 +37,46 @@
     </section>
     {{- end }}
   </div>
+  </div>
+
+  {{- range $p := $d.perspectives }}
+  {{- $purl := relref $.Page (printf "/model/perspectives/%s" .id) }}
+  <div class="wom-view" data-view="{{ .id }}" hidden>
+  <div class="wom-flow wom-flow-persp" style="grid-template-columns: repeat({{ len .flow }}, 1fr)">
+    {{- range .flow }}<div class="wom-flow-step"><strong>{{ . }}</strong></div>{{ end }}
+  </div>
+  <div class="wom-grid">
+    <section class="wom-section" style="flex-grow: 1">
+      <div class="wom-cols">
+        {{- range .domains }}
+        <div class="wom-col">
+          {{- $ids := .capabilities }}
+          {{- range $lv := slice "minimum" "operationalised" "advanced" }}{{ range $ids }}{{ with index $idx.caps . }}{{ if eq .cap.level $lv }}
+            {{- partial "wom-grid-card.html" (dict "c" .cap "url" (relref $.Page (printf "/model/areas/%s" .area)) "idx" $idx) }}
+          {{- end }}{{ end }}{{ end }}{{ end }}
+          <a class="wom-col-name" href="{{ $purl }}#{{ .name | anchorize }}">{{ .name }}</a>
+        </div>
+        {{- end }}
+      </div>
+      <a class="wom-sec-name" href="{{ $purl }}">{{ .name }}</a>
+      <div class="wom-threats">{{ .tagline }}</div>
+    </section>
+  </div>
+  </div>
+  {{- end }}
 </div>
+<script>
+(function(){
+  var wrap = document.currentScript.previousElementSibling;
+  var tabs = wrap.querySelectorAll('.wom-tabs [data-view]'), views = wrap.querySelectorAll('.wom-view');
+  function show(v, push){
+    var ok = false; views.forEach(function(el){ if (el.dataset.view === v) ok = true; });
+    if (!ok) v = 'full';
+    views.forEach(function(el){ el.hidden = el.dataset.view !== v; });
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', t.dataset.view === v); });
+    if (push) history.replaceState(null, '', v === 'full' ? location.pathname : '#view-' + v);
+  }
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ show(t.dataset.view, true); }); });
+  var m = location.hash.match(/^#view-(.+)$/); if (m) show(m[1], false);
+})();
+</script>

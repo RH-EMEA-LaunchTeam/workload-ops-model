@@ -18,12 +18,14 @@ The capability grid draws on the [CNCF Secure Software Factory](https://github.c
 
 | Path | What |
 |---|---|
-| `data/capabilities.yaml` | **Single source of truth.** Every capability, its level and its description |
-| `layouts/shortcodes/capability-grid.html` | Overview grid generated from the data file |
+| `data/capabilities.yaml` | **Single source of truth.** Every capability (id, level, description, prompts), the full-model layout and the perspectives |
+| `layouts/shortcodes/capability-grid.html` | Overview grid generated from the data file, with a tab per perspective |
+| `layouts/shortcodes/perspective*.html` | Perspective pages and the stacked overview of all four perspectives |
+| `layouts/_partials/wom-validate.html` | Build-time checks: unique ids, every perspective id exists, every capability is in a perspective |
 | `layouts/_partials/workshop-data.html` | Generates `/workshop/data.yaml` for the workshop tool from the data file |
 | `static/workshop/` | Workshop tool + Reliance Map (adapted from OMA Workshop Tool, Apache-2.0; see `UPSTREAM.md`) |
 | `layouts/shortcodes/capability-list.html` | Per-level capability lists (Minimum / Operationalised / Advanced pages) |
-| `content/en/model/` | The model: how it works, by level, by area (area pages render from the data file) |
+| `content/en/model/` | The model: how it works, by perspective, by level, by area (rendered from the data file) |
 | `content/en/guide/` | Facilitator guide: approach, before, during, after |
 | `layouts/home.html`, `layouts/section.html` | Home page and section (chapter list) templates |
 | `.github/workflows/hugo.yml` | Builds on PRs and deploys to GitHub Pages on `main` |

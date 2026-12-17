@@ -27,12 +27,13 @@ Missing a capability, disagree with a level, or have a better description? [Open
 
 ### Via pull request
 
-The site is generated with [Hugo](https://gohugo.io/). **All capabilities live in one file:** [`data/capabilities.yaml`](https://github.com/RH-EMEA-LaunchTeam/workload-ops-model/blob/main/data/capabilities.yaml). The overview, the area and level pages **and the workshop tool** are all generated from it. (Adding a whole new area also needs a small page in `content/en/model/areas/`.)
+The site is generated with [Hugo](https://gohugo.io/). **All capabilities live in one file:** [`data/capabilities.yaml`](https://github.com/RH-EMEA-LaunchTeam/workload-ops-model/blob/main/data/capabilities.yaml). The overview, the perspective, area and level pages **and the workshop tool** are all generated from it. (Adding a whole new area also needs a small page in `content/en/model/areas/`.)
 
-To add or move a capability, edit its entry:
+To add or move a capability, edit its entry in `sections`, then add its `id` to at least one domain under `perspectives` (the build fails otherwise):
 
 ```yaml
-- name: Artifact Signing
+- id: artifact-signing    # stable, never change it: workshop sessions are keyed by it
+  name: Artifact Signing
   level: operationalised  # minimum | operationalised | advanced
   readiness: true       # optional: part of the readiness threshold
   desc: Every artifact and image is signed at build time.
