@@ -1,0 +1,16 @@
+{{- /* Build-time checks on data/capabilities.yaml (called once, from the home page head).
+  Fails the build if: a capability id is missing or duplicated, a perspective references an unknown id,
+  or a capability belongs to no perspective. */ -}}
+{{- $d := hugo.Data.capabilities -}}
+{{- $ids := dict -}}
+{{- range $d.sections }}{{ range .columns }}{{ range .capabilities -}}
+  {{- if not .id }}{{ errorf "capabilities.yaml: %q has no id" .name }}{{ end -}}
+  {{- if index $ids .id }}{{ errorf "capabilities.yaml: duplicate id %q" .id }}{{ end -}}
+  {{- $ids = merge $ids (dict .id .name) -}}
+{{- end }}{{ end }}{{ end -}}
+{{- $used := dict -}}
+{{- range $p := $d.perspectives }}{{ range $p.domains }}{{ range .capabilities -}}
+  {{- if not (index $ids .) }}{{ errorf "capabilities.yaml: perspective %q references unknown id %q" $p.id . }}{{ end -}}
+  {{- $used = merge $used (dict . true) -}}
+{{- end }}{{ end }}{{ end -}}
+{{- range $id, $name := $ids }}{{ if not (index $used $id) }}{{ errorf "capabilities.yaml: %q (%s) is in no perspective" $name $id }}{{ end }}{{ end -}}
