@@ -352,6 +352,17 @@ tr.r-mvp{background:#FDF7EE} tr.r-20{background:#EEF3FB} tr.r-adv{background:#FE
 .mm-leaf.dim{opacity:.15}
 .mm-leaf.hit .mm-box{stroke:#151515;stroke-width:1.5}
 .mm-leaf.sel .mm-box{stroke:#151515;stroke-width:2.5}
+/* assessment file: engagement label, imported (not yet reviewed) items, evidence (WOM) */
+.rh-eng{margin-left:10px;font-size:12px;color:var(--rh-gray-300)}
+.rh-eng:not(:empty)::before{content:"· ";color:var(--rh-gray-mid)}
+.gc.imp{outline:1.5px dashed #6753AC;outline-offset:-4px}
+.ml-imp{display:inline-block;width:10px;height:10px;border:1.5px dashed #6753AC;margin-right:4px;vertical-align:-1px}
+.dr-imp{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#6753AC;border:1px dashed #6753AC;padding:1px 6px;border-radius:var(--rh-radius);cursor:help}
+.dr-evidence{margin:0 0 10px 16px;font-size:12px;color:var(--rh-gray-dark)}
+.dr-evidence li{margin-bottom:4px}
+.dr-evidence span{color:var(--rh-gray-mid)}
+.merge-rules{font-size:12.5px;margin:0 0 12px 18px;color:var(--rh-gray-dark)}
+.merge-rules li{margin-bottom:4px}
 /* perspectives filter (WOM) */
 .wb-persp{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
 .wb-persp button{font-size:11.5px;padding:3px 9px;border:1px solid var(--rh-gray-200);background:#fff;color:var(--rh-gray-dark);cursor:pointer;font-family:var(--rh-font-text);border-radius:var(--rh-radius)}
@@ -408,7 +419,7 @@ tr.r-mvp{background:#FDF7EE} tr.r-20{background:#EEF3FB} tr.r-adv{background:#FE
 <header class="rh-header">
   <span style="font-family:var(--rh-font-display);font-size:16px;font-weight:700;color:var(--rh-white);letter-spacing:.05em">WOM</span>
   <div class="rh-divider"></div>
-  <span class="rh-title">Workload Operational Model</span>
+  <span class="rh-title">Workload Operational Model</span><span class="rh-eng" id="engTag"></span>
   <div class="rh-header-right">
     <span class="rh-header-tag">v5.0.0</span>
     <a href="reliance-map/" style="font-size:11px;padding:2px 9px;border-radius:99px;border:1px solid var(--rh-gray-dark);background:transparent;color:var(--rh-gray-300);cursor:pointer;font-family:var(--rh-font-text);text-decoration:none">Reliance Map</a>
@@ -440,6 +451,7 @@ tr.r-mvp{background:#FDF7EE} tr.r-20{background:#EEF3FB} tr.r-adv{background:#FE
         <button onclick="saveNamedVersion()">↓ Save snapshot…</button>
         <button onclick="document.getElementById('importInput').click()">↑ Load snapshot or session…</button>
         <button onclick="openHistory()">Version history…</button>
+        <button onclick="openEngagement()">Engagement details…</button>
         <hr>
         <button onclick="openAddModal()">+ Add custom topic…</button>
         <hr>
@@ -452,7 +464,7 @@ tr.r-mvp{background:#FDF7EE} tr.r-20{background:#EEF3FB} tr.r-adv{background:#FE
       <div class="wb-menu-pop" id="menu-export">
         <button onclick="exportCSV()">Assessment (CSV)</button>
         <button onclick="exportPriorityCSV()">Priority list (CSV)</button>
-        <button onclick="exportJSON()">Full session (JSON)</button>
+        <button onclick="exportJSON()">Assessment file (JSON)</button>
         <button onclick="exportDrawio()">Diagram (draw.io)</button>
         <button onclick="exportMiroCSV()">Miro import (CSV)</button>
         <hr>
@@ -503,6 +515,7 @@ tr.r-mvp{background:#FDF7EE} tr.r-20{background:#EEF3FB} tr.r-adv{background:#FE
       <span><b class="sb" style="background:#EC7A08">!</b>Risk</span>
       <span><b class="sb" style="background:#009596">?</b>Not considered</span>
       <span><b class="sb" style="background:#8A8D90">–</b>Not relevant (faded)</span>
+      <span><i class="ml-imp"></i>Imported, to review</span>
     </div>
   </div>
   <div class="assess-body">
@@ -611,7 +624,8 @@ tr.r-mvp{background:#FDF7EE} tr.r-20{background:#EEF3FB} tr.r-adv{background:#FE
         <li><kbd>/</kbd>: search · <kbd>Esc</kbd>: close the panel or menus</li>
       </ul>
       <p style="font-weight:700;margin:12px 0 4px">Saving</p>
-      <p>Everything auto-saves in this browser. <strong>Session → Save snapshot</strong> downloads a JSON file you can share or reload later (or drag it onto the page).</p>
+      <p>Everything auto-saves in this browser. <strong>Session → Save snapshot</strong> downloads a JSON file you can share or reload later (or drag it onto the page). <strong>Session → Engagement details</strong> records who and what the assessment is for.</p>
+      <p><strong>Export → Assessment file</strong> saves the whole session as one record per capability (status, note, teams, evidence, and when and by whom it was last updated). Load it at the next session to carry on, or merge two files. Items pre-filled from a file have a dashed outline until you confirm or change them.</p>
       <p style="font-weight:500;color:var(--rh-black);margin-bottom:4px">About this tool</p>
       <p>Built on the <a href="https://rh-emea-launchteam.github.io/workload-ops-model/" target="_blank" style="color:var(--rh-blue)">WOM model</a> by the EMEA Launch Team, adapted from the OMA Workshop Tool by the EMEA Ansible Launch Team (Apache-2.0). Source on <a href="https://github.com/RH-EMEA-LaunchTeam/workload-ops-model" target="_blank" style="color:var(--rh-blue)">GitHub</a>.</p>
     </div>
@@ -656,6 +670,32 @@ tr.r-mvp{background:#FDF7EE} tr.r-20{background:#EEF3FB} tr.r-adv{background:#FE
       <button onclick="closeAddModal()">Cancel</button>
       <button onclick="addTopic()" class="btn-primary">Add topic</button>
     </div>
+  </div>
+</div>
+
+<!-- Engagement details (WOM) -->
+<div class="modal-bg" id="eng-modal">
+  <div class="modal" style="width:440px">
+    <h2>Engagement details</h2>
+    <p class="view-hint">Saved with the session and in the assessment file, so the next session starts from the same record.</p>
+    <div class="form-row"><label>Customer or engagement</label><input type="text" id="eg-customer" placeholder="e.g. Payments platform modernisation"></div>
+    <div class="form-row"><label>Date</label><input type="date" id="eg-date"></div>
+    <div class="form-row"><label>Facilitators</label><input type="text" id="eg-facilitators" placeholder="Names, comma-separated"></div>
+    <div class="form-row"><label>Scope and notes</label><textarea id="eg-scope" placeholder="Teams, applications or platforms in scope; agreed goals…"></textarea></div>
+    <div class="modal-btns"><button onclick="closeEngagement()">Cancel</button><button class="btn-primary" onclick="saveEngagement()">Save</button></div>
+  </div>
+</div>
+
+<!-- Merge or replace when loading an assessment file (WOM) -->
+<div class="modal-bg" id="merge-modal">
+  <div class="modal" style="width:460px">
+    <h2>Load assessment file</h2>
+    <p class="view-hint" id="merge-text"></p>
+    <ul class="merge-rules">
+      <li><strong>Merge</strong>: the most recently updated status wins; notes, evidence and teams are combined.</li>
+      <li><strong>Replace</strong>: the current session is replaced by the file.</li>
+    </ul>
+    <div class="modal-btns"><button onclick="mergeChoice(null)">Cancel</button><button onclick="mergeChoice('replace')">Replace</button><button class="btn-primary" onclick="mergeChoice('merge')">Merge</button></div>
   </div>
 </div>
 
@@ -734,6 +774,8 @@ let TEAMS = {};         // nodePath → [team names]
 let teamList = [];      // managed list of team names
 let MAPPED = {};        // nodePath → true (tagged for reliance map)
 let NOTES = {};         // nodePath → free-text note (WOM)
+let CAPMETA = {};       // topic key → {updated, source: 'facilitator'|'imported'|…, evidence: [text | {text, ref, date}]} (WOM)
+let ENGAGEMENT = {};    // {customer, date, facilitators, scope} (WOM)
 let TEAM_FILTER = '';   // '' = all, 'unassigned', or a team name
 let MODE = 'nav';
 let SUM_FILTER = 'all';
@@ -765,7 +807,7 @@ function initPillarGroups(tree){
 const LS_KEY = 'wom_model_state';
 function saveState() {
   try {
-    localStorage.setItem(LS_KEY, JSON.stringify({ANN,customNodes,versions,priorityOrder,TEAMS,teamList,MAPPED,NOTES}));
+    localStorage.setItem(LS_KEY, JSON.stringify({ANN,customNodes,versions,priorityOrder,TEAMS,teamList,MAPPED,NOTES,CAPMETA,ENGAGEMENT}));
     flashSaved();
     updateAutoSaveTime();
   } catch(e){}
@@ -785,6 +827,8 @@ function loadState() {
     teamList = p.teamList || [];
     MAPPED = p.MAPPED || {};
     NOTES = p.NOTES || {};
+    CAPMETA = p.CAPMETA || {};
+    ENGAGEMENT = p.ENGAGEMENT || {};
   } catch(e){}
 }
 function flashSaved() {
@@ -869,7 +913,7 @@ function legacyKey(k){
 }
 function migrateKeys(o){ if (!o) return o; const out = {}; Object.keys(o).forEach(k => { out[legacyKey(k)] = o[k]; }); return out; }
 function migrateSession(){
-  ANN = migrateKeys(ANN); TEAMS = migrateKeys(TEAMS); NOTES = migrateKeys(NOTES); MAPPED = migrateKeys(MAPPED);
+  ANN = migrateKeys(ANN); TEAMS = migrateKeys(TEAMS); NOTES = migrateKeys(NOTES); MAPPED = migrateKeys(MAPPED); CAPMETA = migrateKeys(CAPMETA);
   priorityOrder = [...new Set((priorityOrder||[]).map(legacyKey))];
   (versions||[]).forEach(v => { v.ann = migrateKeys(v.ann); v.teams = migrateKeys(v.teams); v.notes = migrateKeys(v.notes); v.mapped = migrateKeys(v.mapped);
     if (v.priorityOrder) v.priorityOrder = [...new Set(v.priorityOrder.map(legacyKey))];
@@ -1080,7 +1124,7 @@ function setLvl(max,btn){
 function setMode(){ /* WOM: modes removed; tagging happens in the side drawer */ }
 function resetAll(){
   if(!confirm('Clear all tags, notes and team assignments? Custom topics and version history are kept.'))return;
-  ANN={};TEAMS={};NOTES={};MAPPED={};
+  ANN={};TEAMS={};NOTES={};MAPPED={};CAPMETA={};
   updateStatus();
   saveState();
   refreshPanels();
@@ -1200,7 +1244,7 @@ function buildSummaryTable(){
 function saveNamedVersion(){
   const label=prompt('Name this snapshot (e.g. "After session 1"):','Snapshot '+new Date().toLocaleDateString());
   if(label===null)return;
-  const snap={id:Date.now(),label:label||'Unnamed',timestamp:new Date().toISOString(),ann:{...ANN},mapped:{...MAPPED},custom:JSON.parse(JSON.stringify(customNodes)),priorityOrder:[...priorityOrder],teams:{...TEAMS},teamList:[...teamList],notes:{...NOTES}};
+  const snap={id:Date.now(),label:label||'Unnamed',timestamp:new Date().toISOString(),ann:{...ANN},mapped:{...MAPPED},custom:JSON.parse(JSON.stringify(customNodes)),priorityOrder:[...priorityOrder],teams:{...TEAMS},teamList:[...teamList],notes:{...NOTES},capmeta:JSON.parse(JSON.stringify(CAPMETA))};
   versions.unshift(snap);
   if(versions.length>20)versions.pop();
   saveState();
@@ -1219,6 +1263,7 @@ function restoreVersion(idx){
   TEAMS=JSON.parse(JSON.stringify(v.teams||{}));
   teamList=v.teamList?[...v.teamList]:[];
   NOTES=JSON.parse(JSON.stringify(v.notes||{}));
+  CAPMETA=JSON.parse(JSON.stringify(v.capmeta||{}));
   buildRoot();
   updateStatus();
   saveState();
@@ -1500,11 +1545,12 @@ function renderDrawer(){
   const others=dup?dup.filter(o=>o.path!==key):[];
   el.innerHTML=`
     <div class="dr-crumb">${ancs.map(escHtml).join(' › ')}</div>
-    <div class="dr-title"><h3>${escHtml(d.data.name)}</h3><span class="dr-ppt">${PPT.find(x=>x[0]===pillarOf(d))[1]}</span>${levelPill(d.data.level,!!d.data.custom)}<button class="dr-x" title="Close (Esc)" onclick="deselectNode()">✕</button></div>
+    <div class="dr-title"><h3>${escHtml(d.data.name)}</h3>${(CAPMETA[key]||{}).source==='imported'?'<span class="dr-imp" title="Pre-filled from an assessment file. Confirm the status (click it again) or change it to mark it as reviewed.">Imported</span>':''}<span class="dr-ppt">${PPT.find(x=>x[0]===pillarOf(d))[1]}</span>${levelPill(d.data.level,!!d.data.custom)}<button class="dr-x" title="Close (Esc)" onclick="deselectNode()">✕</button></div>
     ${guide.desc?`<p class="dr-desc">${escHtml(guide.desc)}</p>`:''}
     ${PMEMB[key]?`<p class="dr-persp"><b>Perspectives:</b> ${PMEMB[key].map(m=>escHtml(m.p+' › '+m.d)).join(' · ')}</p>`:''}
     ${!PMEMB[key]&&others.length?`<p class="dr-dup">⚠ Also appears under ${others.map(o=>escHtml([o.pillar,o.group].filter(Boolean).join(' › '))).join('; ')}.</p>`:''}
     ${guide.prompts&&guide.prompts.length?`<div class="dr-label">Discussion prompts</div><ul class="dr-prompts">${guide.prompts.map(p=>`<li>${escHtml(p)}</li>`).join('')}</ul>`:''}
+    ${evidenceHTML(key)}
     <div class="dr-label">Status</div>
     <div class="dr-status">${STATUS_BTNS.map(([k,i,l],n)=>`<button class="st st-${k}${ann===k?' on':''}" onclick="selAction('${k}')" title="Key ${n+1}"><span class="sb" style="background:${STATUS_STYLE[k].c}">${i}</span>${l}<kbd>${n+1}</kbd></button>`).join('')}
       ${ann?`<button class="st st-clear" onclick="selAction('clear')" title="Key 0">Clear<kbd>0</kbd></button>`:''}</div>
@@ -1522,6 +1568,7 @@ function onNoteInput(v){
   if(!selectedNode)return;
   const key=nodePath(selectedNode);
   if(v.trim())NOTES[key]=v; else delete NOTES[key];
+  touch(key);
   clearTimeout(noteTimer);
   noteTimer=setTimeout(()=>{saveState();refreshPanels();
     // WOM: redraw only the view to update the ✎ marker; redrawing the drawer would replace the textarea and lose the caret
@@ -1549,6 +1596,7 @@ function selAction(action) {
   const key = nodePath(selectedNode);
   if (action === 'clear') delete ANN[key];
   else ANN[key] = action;
+  touch(key);   // re-clicking the current status confirms an imported value
   updateStatus(); saveState(); refreshPanels();
   draw();
 }
@@ -1672,6 +1720,7 @@ function assignTeam() {
   const checked = [...document.querySelectorAll('.tm-cb:checked')].map(cb => cb.value);
   if (checked.length) TEAMS[teamModalPath] = checked;
   else delete TEAMS[teamModalPath];
+  touch(teamModalPath);
   closeTeamModal();
   saveState();
   refreshPanels();
@@ -1699,39 +1748,154 @@ function exportCSV(){
   ])].map(row=>row.map(c=>`"${String(c||'').replace(/"/g,'""')}"`).join(',')).join('\r\n');
   dlFile('wom-assessment.csv',csv,'text/csv;charset=utf-8;');
 }
+// ─── Assessment file (WOM, schemaVersion 2) ──────────────────────────────
+// One record per capability, keyed by its stable id, plus engagement details and session extras.
+// Older files (session exports with ANN/NOTES…, and snapshots) still load. Schema: assessment.schema.json
+const ASSESSMENT_FORMAT = 'wom-assessment', ASSESSMENT_VERSION = 2;
+const STATUS_OUT = {done:'have', planned:'planned', risk:'risk', gap:'not-considered', na:'not-relevant'};
+const STATUS_IN = {have:'done', done:'done', planned:'planned', risk:'risk', 'not-considered':'gap', gap:'gap', 'not-relevant':'na', na:'na'};
+function touch(key){ CAPMETA[key] = {...(CAPMETA[key]||{}), updated: new Date().toISOString(), source: 'facilitator'}; }
+function evidenceHTML(key){
+  const ev = (CAPMETA[key]||{}).evidence;
+  if (!ev || !ev.length) return '';
+  return `<div class="dr-label">Evidence</div><ul class="dr-evidence">${ev.map(e => typeof e === 'string' ? `<li>${escHtml(e)}</li>`
+    : `<li>${escHtml(e.text||'')}${e.ref||e.date?` <span>(${escHtml([e.ref,e.date].filter(Boolean).join(', '))})</span>`:''}</li>`).join('')}</ul>`;
+}
+function buildAssessment(){
+  const keys = new Set([...Object.keys(ANN), ...Object.keys(NOTES), ...Object.keys(TEAMS), ...Object.keys(CAPMETA), ...Object.keys(MAPPED)]);
+  const capabilities = {};
+  [...keys].sort().forEach(k => {
+    const m = CAPMETA[k] || {}, r = {name: topicName(k)};
+    if (ANN[k]) r.status = STATUS_OUT[ANN[k]] || ANN[k];
+    if (NOTES[k]) r.note = NOTES[k];
+    if (TEAMS[k] && TEAMS[k].length) r.teams = [...TEAMS[k]];
+    if (m.evidence && m.evidence.length) r.evidence = m.evidence;
+    if (MAPPED[k]) r.mapped = true;
+    if (m.source) r.source = m.source;
+    if (m.updated) r.updated = m.updated;
+    if (Object.keys(r).length > 1) capabilities[k] = r;
+  });
+  return {format: ASSESSMENT_FORMAT, schemaVersion: ASSESSMENT_VERSION, exported: new Date().toISOString(),
+    engagement: ENGAGEMENT, capabilities,
+    customTopics: customNodes.map(cn => ({id: customId(cn.name), ...cn})),
+    priorityOrder, teamList, snapshots: versions};
+}
 function exportJSON(){
-  const payload={exported:new Date().toISOString(),ANN,MAPPED,customNodes,versions,priorityOrder,TEAMS,teamList,NOTES};
-  dlFile('wom-assessment.json',JSON.stringify(payload,null,2),'application/json');
+  const tag = [ENGAGEMENT.customer, ENGAGEMENT.date].filter(Boolean).join('-');
+  dlFile('wom-assessment' + (tag ? '-' + slugify(tag) : '') + '.json', JSON.stringify(buildAssessment(), null, 2), 'application/json');
+}
+function parseAssessment(p){
+  const x = {ann:{}, notes:{}, teams:{}, mapped:{}, capmeta:{}};
+  Object.entries(p.capabilities || {}).forEach(([k0, r]) => {
+    if (!r || typeof r !== 'object') return;
+    const k = CATALOG[k0] || k0.startsWith('custom-') ? k0 : (NAME_TO_ID[r.name] || legacyKey(k0));
+    if (STATUS_IN[r.status]) x.ann[k] = STATUS_IN[r.status];
+    if (r.note) x.notes[k] = String(r.note);
+    if (Array.isArray(r.teams) && r.teams.length) x.teams[k] = r.teams.map(String);
+    if (r.mapped) x.mapped[k] = true;
+    const m = {source: r.source || 'imported'};
+    if (r.updated) m.updated = r.updated;
+    if (r.evidence) m.evidence = [].concat(r.evidence).filter(Boolean);
+    x.capmeta[k] = m;
+  });
+  return x;
+}
+function applyAssessment(p, mode){
+  const x = parseAssessment(p);
+  const customs = (p.customTopics || []).filter(c => c && c.name).map(({id, ...cn}) => ({...cn, level: LV_LEGACY[cn.level] || cn.level}));
+  if (mode === 'replace') {
+    ANN = x.ann; NOTES = x.notes; TEAMS = x.teams; MAPPED = x.mapped; CAPMETA = x.capmeta;
+    customNodes = customs; priorityOrder = p.priorityOrder || []; versions = p.snapshots || [];
+    teamList = [...(p.teamList || [])]; ENGAGEMENT = {...(p.engagement || {})};
+  } else {
+    Object.keys(x.capmeta).forEach(k => {
+      const cur = CAPMETA[k] || {}, inc = x.capmeta[k];
+      const fileWins = x.ann[k] && (!ANN[k] || (inc.updated && (!cur.updated || inc.updated > cur.updated)));
+      if (fileWins) ANN[k] = x.ann[k];
+      if (x.notes[k]) NOTES[k] = !NOTES[k] ? x.notes[k] : NOTES[k].includes(x.notes[k]) ? NOTES[k] : NOTES[k] + '\n' + x.notes[k];
+      if (x.teams[k]) TEAMS[k] = [...new Set([...(TEAMS[k] || []), ...x.teams[k]])];
+      if (x.mapped[k]) MAPPED[k] = true;
+      const ev = [...(cur.evidence || [])];
+      (inc.evidence || []).forEach(e => { if (!ev.some(o => JSON.stringify(o) === JSON.stringify(e))) ev.push(e); });
+      const m = {source: fileWins ? inc.source : (cur.source || inc.source)};
+      const upd = [cur.updated, inc.updated].filter(Boolean).sort().pop(); if (upd) m.updated = upd;
+      if (ev.length) m.evidence = ev;
+      CAPMETA[k] = m;
+    });
+    customs.forEach(cn => { if (!customNodes.some(c => c.name === cn.name)) customNodes.push(cn); });
+    (p.priorityOrder || []).forEach(k => { if (!priorityOrder.includes(k)) priorityOrder.push(k); });
+    (p.snapshots || []).forEach(v => { if (!versions.some(o => o.id === v.id)) versions.push(v); });
+    teamList = [...new Set([...teamList, ...(p.teamList || [])])];
+    Object.entries(p.engagement || {}).forEach(([f, v]) => { if (v && !ENGAGEMENT[f]) ENGAGEMENT[f] = v; });
+  }
+  Object.values(TEAMS).forEach(ts => ts.forEach(t => { if (!teamList.includes(t)) teamList.push(t); }));
+  teamList.sort((a, b) => a.localeCompare(b));
+}
+let MERGE_PENDING = null;
+function openMergeModal(p, done){
+  const caps = Object.values(p.capabilities || {}), withStatus = caps.filter(r => r && STATUS_IN[r.status]).length;
+  const who = p.engagement && p.engagement.customer ? ` for <strong>${escHtml(p.engagement.customer)}</strong>` : '';
+  document.getElementById('merge-text').innerHTML = `This file has <strong>${caps.length}</strong> capability records (${withStatus} with a status)${who}. The current session already has data.`;
+  MERGE_PENDING = done;
+  document.getElementById('merge-modal').classList.add('show');
+}
+function mergeChoice(mode){
+  document.getElementById('merge-modal').classList.remove('show');
+  const done = MERGE_PENDING; MERGE_PENDING = null;
+  if (mode && done) done(mode);
+}
+// Loads any supported file: assessment file (v2), session export (v1) or snapshot.
+function readSessionFile(text, onLoaded){
+  let p;
+  try { p = JSON.parse(text); } catch(e) { alert('Could not read the file. Make sure it is a valid WOM assessment file, session export or snapshot.'); return; }
+  const finish = () => { buildRoot(); updateStatus(); saveState(); refreshTeamFilter(); refreshPanels(); renderEngagementTag(); draw(); if (onLoaded) onLoaded(); };
+  if (p.format === ASSESSMENT_FORMAT || (p.schemaVersion >= 2 && p.capabilities)) {
+    const hasData = Object.keys(ANN).length || Object.keys(NOTES).length || customNodes.length;
+    if (!hasData) { applyAssessment(p, 'replace'); finish(); return; }
+    openMergeModal(p, mode => { applyAssessment(p, mode); finish(); });
+    return;
+  }
+  if (p.exportedAs === 'snapshot') {
+    if (!confirm(`Load snapshot "${p.label}"? Your current annotations will be replaced.`)) return;
+    ANN = JSON.parse(JSON.stringify(p.ann || {}));
+    MAPPED = JSON.parse(JSON.stringify(p.mapped || {}));
+    customNodes = JSON.parse(JSON.stringify(p.custom || []));
+    priorityOrder = p.priorityOrder || [];
+    TEAMS = JSON.parse(JSON.stringify(p.teams || {}));
+    NOTES = JSON.parse(JSON.stringify(p.notes || {}));
+    CAPMETA = JSON.parse(JSON.stringify(p.capmeta || {}));
+    if (p.teamList) p.teamList.forEach(t => { if (!teamList.includes(t)) teamList.push(t); });
+    teamList.sort((a, b) => a.localeCompare(b));
+    if (!versions.find(v => v.id === p.id)) versions.unshift({id:p.id, label:p.label, timestamp:p.timestamp, ann:p.ann, custom:p.custom, priorityOrder:p.priorityOrder, teams:p.teams, teamList:p.teamList, notes:p.notes, capmeta:p.capmeta});
+    finish(); return;
+  }
+  if (p.ANN) {
+    if (!confirm('Load full session export? This will replace all current data including version history.')) return;
+    ANN = p.ANN || {}; MAPPED = p.MAPPED || {}; customNodes = p.customNodes || []; versions = p.versions || []; priorityOrder = p.priorityOrder || [];
+    TEAMS = p.TEAMS || {}; teamList = p.teamList || []; NOTES = p.NOTES || {}; CAPMETA = p.CAPMETA || {}; ENGAGEMENT = p.ENGAGEMENT || {};
+    finish(); return;
+  }
+  alert('Unrecognised file. Expected a WOM assessment file, session export or snapshot.');
 }
 function importJSON(evt){
-  const file=evt.target.files[0];if(!file)return;
-  const reader=new FileReader();
-  reader.onload=e=>{
-    try{
-      const p=JSON.parse(e.target.result);
-      if(p.exportedAs==='snapshot'){
-        if(!confirm(`Load snapshot "${p.label}"? Your current annotations will be replaced.`)){evt.target.value='';return;}
-        ANN=JSON.parse(JSON.stringify(p.ann||{}));
-        MAPPED=JSON.parse(JSON.stringify(p.mapped||{}));
-        customNodes=JSON.parse(JSON.stringify(p.custom||[]));
-        priorityOrder=p.priorityOrder||[];
-        TEAMS=JSON.parse(JSON.stringify(p.teams||{}));
-        NOTES=JSON.parse(JSON.stringify(p.notes||{}));
-        if(p.teamList) p.teamList.forEach(t=>{if(!teamList.includes(t))teamList.push(t);});
-        teamList.sort((a,b)=>a.localeCompare(b));
-        if(!versions.find(v=>v.id===p.id)) versions.unshift({id:p.id,label:p.label,timestamp:p.timestamp,ann:p.ann,custom:p.custom,priorityOrder:p.priorityOrder,teams:p.teams,teamList:p.teamList,notes:p.notes});
-      } else {
-        if(!confirm('Load full session export? This will replace all current data including version history.')){evt.target.value='';return;}
-        ANN=p.ANN||{};MAPPED=p.MAPPED||{};customNodes=p.customNodes||[];versions=p.versions||[];priorityOrder=p.priorityOrder||[];
-        TEAMS=p.TEAMS||{};teamList=p.teamList||[];NOTES=p.NOTES||{};
-      }
-      buildRoot();updateStatus();saveState();refreshTeamFilter();refreshPanels();draw();
-      dismissLanding();
-    }catch(err){alert('Could not parse JSON file. Please check it is a valid WOM export or snapshot.');}
-    evt.target.value='';
-  };
+  const file = evt.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => { readSessionFile(e.target.result, dismissLanding); evt.target.value = ''; };
   reader.readAsText(file);
 }
+// ─── Engagement details (WOM) ─────────────────────────────────────────────
+const ENG_FIELDS = ['customer', 'date', 'facilitators', 'scope'];
+function openEngagement(){
+  closeMenus();
+  ENG_FIELDS.forEach(f => { document.getElementById('eg-' + f).value = ENGAGEMENT[f] || ''; });
+  document.getElementById('eng-modal').classList.add('show');
+}
+function closeEngagement(){ document.getElementById('eng-modal').classList.remove('show'); }
+function saveEngagement(){
+  ENG_FIELDS.forEach(f => { const v = document.getElementById('eg-' + f).value.trim(); if (v) ENGAGEMENT[f] = v; else delete ENGAGEMENT[f]; });
+  closeEngagement(); saveState(); renderEngagementTag();
+}
+function renderEngagementTag(){ const el = document.getElementById('engTag'); if (el) el.textContent = ENGAGEMENT.customer || ''; }
 function copyText(btn){
   const rows=getSummaryRows();
   let out='Workload Operational Model — Assessment\n'+'='.repeat(40)+'\n';
@@ -2002,7 +2166,8 @@ function gridCard(d){
   if(searchTerm && !name.toLowerCase().includes(searchTerm)) dim=true;
   if(TEAM_FILTER){ const m = TEAM_FILTER==='unassigned' ? !teams.length : teams.includes(TEAM_FILTER); if(!m) dim=true; }
   const marks=NOTES[key]?'✎':'';
-  return `<div class="gc ${lvl}${ann?' t-'+ann:''}${sel?' sel':''}${dim?' dim':''}${searchTerm&&!dim?' hit':''}" data-path="${escHtml(key)}" onclick="selectByPath(this.dataset.path)" title="${escHtml(name)}">`+
+  const imp=(CAPMETA[key]||{}).source==='imported';
+  return `<div class="gc ${lvl}${ann?' t-'+ann:''}${imp?' imp':''}${sel?' sel':''}${dim?' dim':''}${searchTerm&&!dim?' hit':''}" data-path="${escHtml(key)}" onclick="selectByPath(this.dataset.path)" title="${escHtml(name)}">`+
     `<span class="gc-name">${escHtml(name)}${d.data.readiness?'<span class="gc-star"> ★</span>':''}</span>`+
     (marks?`<span class="gc-marks">${marks}</span>`:'')+
     (st?`<span class="sb gc-badge" style="background:${st.c}" title="${st.l}">${st.i}</span>`:'')+
@@ -2378,6 +2543,7 @@ document.getElementById('landing').addEventListener('drop', e => {
   renderPerspBar();
   applyViewMode();
   loadState();
+  renderEngagementTag();
   buildRoot();
   draw();
   updateStatus();
@@ -2393,29 +2559,7 @@ const overlay=document.getElementById('page-drop-overlay');
 function handleFileDrop(file, fromLanding){
   if(!file||!file.name.endsWith('.json'))return;
   const reader=new FileReader();
-  reader.onload=e=>{
-    try{
-      const p=JSON.parse(e.target.result);
-      if(p.exportedAs==='snapshot'){
-        if(!confirm(`Load snapshot "${p.label}"? Your current annotations will be replaced.`))return;
-        ANN=JSON.parse(JSON.stringify(p.ann||{}));
-        MAPPED=JSON.parse(JSON.stringify(p.mapped||{}));
-        customNodes=JSON.parse(JSON.stringify(p.custom||[]));
-        priorityOrder=p.priorityOrder||[];
-        TEAMS=JSON.parse(JSON.stringify(p.teams||{}));
-        NOTES=JSON.parse(JSON.stringify(p.notes||{}));
-        if(p.teamList) p.teamList.forEach(t=>{if(!teamList.includes(t))teamList.push(t);});
-        teamList.sort((a,b)=>a.localeCompare(b));
-        if(!versions.find(v=>v.id===p.id)) versions.unshift({id:p.id,label:p.label,timestamp:p.timestamp,ann:p.ann,custom:p.custom,priorityOrder:p.priorityOrder,teams:p.teams,teamList:p.teamList,notes:p.notes});
-      } else {
-        if(!confirm('Load full session export? This will replace all current data including version history.'))return;
-        ANN=p.ANN||{};MAPPED=p.MAPPED||{};customNodes=p.customNodes||[];versions=p.versions||[];priorityOrder=p.priorityOrder||[];
-        TEAMS=p.TEAMS||{};teamList=p.teamList||[];NOTES=p.NOTES||{};
-      }
-      buildRoot();updateStatus();saveState();refreshTeamFilter();refreshPanels();draw();
-      if(fromLanding) dismissLanding();
-    }catch(err){alert('Could not read the file. Make sure it is a valid WOM snapshot or session export.');}
-  };
+  reader.onload=e=>readSessionFile(e.target.result, fromLanding?dismissLanding:null);
   reader.readAsText(file);
 }
 

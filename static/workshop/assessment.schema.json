@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rh-emea-launchteam.github.io/workload-ops-model/workshop/assessment.schema.json",
+  "title": "Workload Operational Model assessment file",
+  "description": "One record per capability, keyed by the capability id from data/capabilities.yaml. Written by Export > Assessment file in the workshop tool and loaded with Session > Load (replace or merge).",
+  "type": "object",
+  "required": ["format", "schemaVersion", "capabilities"],
+  "properties": {
+    "format": { "const": "wom-assessment" },
+    "schemaVersion": { "const": 2 },
+    "exported": { "type": "string", "format": "date-time" },
+    "engagement": {
+      "type": "object",
+      "properties": {
+        "customer": { "type": "string", "description": "Customer or engagement label" },
+        "date": { "type": "string", "description": "Session date (YYYY-MM-DD)" },
+        "facilitators": { "type": "string" },
+        "scope": { "type": "string", "description": "Teams, applications or platforms in scope; agreed goals" }
+      },
+      "additionalProperties": true
+    },
+    "capabilities": {
+      "type": "object",
+      "description": "Keyed by capability id (e.g. \"hermetic-builds\") or a custom topic id (\"custom-<slug>\").",
+      "additionalProperties": { "$ref": "#/$defs/record" }
+    },
+    "customTopics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "pillar", "level"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "pillar": { "type": "string", "description": "Area the topic is added to in the Full model" },
+          "group": { "type": "string" },
+          "level": { "enum": ["minimum", "operationalised", "advanced"] },
+          "desc": { "type": "string" }
+        }
+      }
+    },
+    "priorityOrder": { "type": "array", "items": { "type": "string" }, "description": "Capability ids in agreed priority order" },
+    "teamList": { "type": "array", "items": { "type": "string" } },
+    "snapshots": { "type": "array", "description": "Saved snapshots (internal format)" }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Capability name, for readability; ignored when the id is known" },
+        "status": { "enum": ["have", "planned", "risk", "not-considered", "not-relevant"] },
+        "note": { "type": "string" },
+        "teams": { "type": "array", "items": { "type": "string" } },
+        "evidence": {
+          "type": "array",
+          "description": "What supports the status: quotes, observations, documents",
+          "items": {
+            "oneOf": [
+              { "type": "string" },
+              {
+                "type": "object",
+                "required": ["text"],
+                "properties": {
+                  "text": { "type": "string" },
+                  "ref": { "type": "string", "description": "Where it came from" },
+                  "date": { "type": "string" }
+                }
+              }
+            ]
+          }
+        },
+        "mapped": { "type": "boolean" },
+        "source": { "type": "string", "description": "Who set the current status: \"facilitator\" (in the tool) or any other value, e.g. \"imported\". Non-facilitator items are shown as to review." },
+        "updated": { "type": "string", "format": "date-time", "description": "When the record last changed; on merge, the newer status wins" }
+      },
+      "additionalProperties": true
+    }
+  }
+}

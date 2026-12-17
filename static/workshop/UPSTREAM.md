@@ -75,6 +75,14 @@ by the Red Hat EMEA Ansible Launch Team.
     domain a capability belongs to; the CSV export gains Id and Perspectives columns.
   - Snapshots and the Reliance Map hand-off carry a `labels` map (id → name, area, group);
     `rm-app.js` uses it to label imported cards.
+  - **Assessment file (schemaVersion 2)**: Export → Assessment file writes engagement details and
+    one record per capability id (status, note, teams, evidence, source, updated); see
+    `assessment.schema.json`. `readSessionFile()` loads v2 files, v1 session exports and snapshots
+    (file picker and drag-and-drop). A v2 file loaded into a session with data asks Merge / Replace.
+    `CAPMETA` tracks per-capability source, last update and evidence; `touch()` marks facilitator
+    changes. Imported items show a dashed outline and an Imported badge until confirmed.
+    Session → Engagement details sets `ENGAGEMENT` (shown in the header).
+  - `rm-app.js` also loads assessment files (`fromAssessment()`).
 - `reliance-map/`: rebranded OMA → WOM, storage key `wom_reliance_map`, neutral sample item text.
 
 ## Pulling upstream fixes

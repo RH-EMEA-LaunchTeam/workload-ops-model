@@ -30,6 +30,30 @@ The capability grid draws on the [CNCF Secure Software Factory](https://github.c
 | `layouts/home.html`, `layouts/section.html` | Home page and section (chapter list) templates |
 | `.github/workflows/hugo.yml` | Builds on PRs and deploys to GitHub Pages on `main` |
 
+## Assessment file
+
+**Export → Assessment file** in the workshop tool saves a session as JSON: engagement details plus one record per capability, keyed by the capability `id` from `data/capabilities.yaml`.
+
+```json
+{
+  "format": "wom-assessment",
+  "schemaVersion": 2,
+  "engagement": { "customer": "Example", "date": "2026-12-17" },
+  "capabilities": {
+    "hermetic-builds": {
+      "name": "Hermetic Builds",
+      "status": "planned",
+      "note": "Pilot in one team next quarter.",
+      "evidence": [{ "text": "Builds still fetch from the internet.", "ref": "kick-off" }],
+      "source": "facilitator",
+      "updated": "2026-12-17T10:30:00Z"
+    }
+  }
+}
+```
+
+Statuses: `have`, `planned`, `risk`, `not-considered`, `not-relevant`. Loading a file into a session that already has data asks whether to **merge** (the newer status wins; notes, evidence and teams are combined) or **replace**. Records whose `source` is not `facilitator` are shown with a dashed outline until someone confirms or changes them. The full schema is in [`static/workshop/assessment.schema.json`](static/workshop/assessment.schema.json). Older session exports and snapshots still load.
+
 ## Building locally
 
 1. Install [Hugo](https://gohugo.io/installation/) (extended) and [Go](https://go.dev/doc/install).

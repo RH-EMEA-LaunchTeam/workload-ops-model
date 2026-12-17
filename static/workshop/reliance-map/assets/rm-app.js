@@ -1992,10 +1992,26 @@
         STATE = parsed;
         saveState(); renderApp(); return;
       }
+      if (parsed && parsed.format === "wom-assessment") { importOMASnapshot(fromAssessment(parsed)); return; }  // WOM: assessment file v2
       const ann = parsed.ann || parsed.ANN;
       if (ann && typeof ann === "object") { importOMASnapshot(parsed); return; }
       alert("Unrecognised file format — expected a Reliance Map export or a WOM snapshot.");
     } catch (e) { alert("Failed to parse JSON file."); }
+  }
+
+  // WOM: convert an assessment file (one record per capability id) to the snapshot shape below
+  function fromAssessment(p) {
+    const IN = { have: "done", planned: "planned", risk: "risk", "not-considered": "gap", "not-relevant": "na" };
+    const snap = { ann: {}, mapped: {}, teams: {}, notes: {}, labels: {}, priorityOrder: p.priorityOrder || [], teamList: p.teamList || [] };
+    Object.entries(p.capabilities || {}).forEach(([id, r]) => {
+      if (!r) return;
+      if (IN[r.status] || r.status) snap.ann[id] = IN[r.status] || r.status;
+      if (r.mapped) snap.mapped[id] = true;
+      if (r.teams) snap.teams[id] = r.teams;
+      if (r.note) snap.notes[id] = r.note;
+      snap.labels[id] = { name: r.name || id, area: "", group: "" };
+    });
+    return snap;
   }
 
   function importOMASnapshot(snap) {
